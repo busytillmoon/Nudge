@@ -7,9 +7,9 @@ export type SidebarDirectLink = {
 
 export const DOPAMYN_DIRECT_LINKS: SidebarDirectLink[] = [
   {
-    id: "new-agent",
-    label: "New Session",
-    href: "/agents?newAgent=1",
-    icon: "/icons/dopamyn-sidebar-11.svg",
+    id: "home",
+    label: "Home",
+    href: "/home",
+    icon: "/icons/dopamyn-sidebar-01.svg",
   },
 ];

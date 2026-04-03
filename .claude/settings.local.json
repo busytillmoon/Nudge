@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(rm -f tests/app/agents.page.dom.test.tsx tests/app/chat.page.dom.test.tsx tests/app/competitors-performance.page.dom.test.tsx tests/app/directory.page.dom.test.tsx tests/app/my-profile.page.dom.test.tsx tests/app/profile-dna.page.dom.test.tsx tests/app/profile-summary.page.redirect.test.tsx tests/app/projects-profile-dna.redirect.test.tsx tests/app/saved-by-you.page.dom.test.tsx tests/features/agent/search-common-followers-tool.test.ts tests/features/common-followers/handle-csv.test.ts)",
+      "Bash(rm -rf tests/features/directory tests/features/profile-dna)",
+      "Bash(npx next:*)"
+    ]
+  }
+}

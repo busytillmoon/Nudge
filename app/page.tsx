@@ -524,7 +524,7 @@ export default function LandingPage() {
         return true;
       })();
 
-      router.push(onboardingCompleted ? "/agents" : "/onboarding");
+      router.push("/home");
     }
   }, [isRedirecting, router, user?.onboarding_completed]);
 

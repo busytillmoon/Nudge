@@ -36,18 +36,7 @@ export default function OnboardingPage() {
     }
   }, [isAuthenticated, isLoading, router]);
 
-  // Redirect completed users directly to Agents before mounting onboarding flow
-  useEffect(() => {
-    if (
-      !isLoading &&
-      !userLoading &&
-      isAuthenticated &&
-      onboardingCompleted &&
-      !isEditing
-    ) {
-      router.replace("/agents");
-    }
-  }, [isAuthenticated, isEditing, isLoading, onboardingCompleted, router, userLoading]);
+  // Allow re-access to onboarding from /home button - no auto-redirect for completed users
 
   useEffect(() => {
     if (!isLoading) {
@@ -73,11 +62,6 @@ export default function OnboardingPage() {
   // Never mount onboarding flow before auth is confirmed.
   if (!isAuthenticated) {
     return <OnboardingStepLoader message="Signing you in..." />;
-  }
-
-  // Avoid mounting onboarding flow while redirecting a completed user.
-  if (onboardingCompleted && !isEditing) {
-    return <OnboardingStepLoader message="Redirecting..." />;
   }
 
   return (

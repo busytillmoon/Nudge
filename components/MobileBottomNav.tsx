@@ -71,12 +71,10 @@ export default function MobileBottomNav() {
           {/* Login/Profile */}
           {isAuthenticated && user ? (
             <Link
-              href="/profile-dna"
+              href="/home"
               className={cn(
                 "flex flex-col items-center justify-center p-3 rounded-lg transition-colors min-w-0 flex-1",
-                pathname?.startsWith("/profile-dna") ||
-                  pathname?.startsWith("/profile-summary") ||
-                  pathname?.startsWith("/my-profile")
+                pathname?.startsWith("/home")
                   ? "text-red"
                   : "text-primary-text hover:text-red"
               )}
@@ -167,7 +165,7 @@ export default function MobileBottomNav() {
               {isAuthenticated && user && (
                 <>
                   <Link
-                    href="/profile-dna"
+                    href="/home"
                     onClick={() => setIsMenuOpen(false)}
                     className={cn(
                       "flex items-center gap-3 px-4 py-3 rounded-lg transition-colors",
@@ -178,9 +176,7 @@ export default function MobileBottomNav() {
                         : "text-light-primary hover:bg-dark-quaternary/50"
                     )}
                   >
-                    {(pathname?.startsWith("/profile-dna") ||
-                      pathname?.startsWith("/profile-summary") ||
-                      pathname?.startsWith("/my-profile")) && (
+                    {(pathname?.startsWith("/home")) && (
                       <div className="absolute left-4 top-0 bottom-0 w-1 bg-accent-brand rounded-r-full"></div>
                     )}
                     <User className="w-6 h-6" />

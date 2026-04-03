@@ -89,7 +89,7 @@ export function OnboardingFlow({
 
           // Check if onboarding is already completed
           if (userData.onboardingCompleted && !editMode) {
-            router.replace("/agents");
+            router.replace("/data-room/target-users");
             return;
           }
 
@@ -195,7 +195,7 @@ export function OnboardingFlow({
       return;
     }
 
-    router.replace("/agents");
+    router.replace("/data-room/target-users");
     submitOnboardingData(state).catch((error) => {
       console.error("Failed to submit onboarding data:", error);
     });

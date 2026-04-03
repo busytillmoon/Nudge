@@ -11,6 +11,7 @@ import {
   type DopamynSettingsPageTabId,
 } from "@/features/settings/components/DopamynSettings";
 import { useRouter, useSearchParams } from "next/navigation";
+import { syncSidebarCollapsed } from "@/lib/sidebar-state";
 
 function getDefaultSettingsTab(
   tabParam: string | null,
@@ -46,6 +47,8 @@ export default function SettingsPage() {
   const searchParams = useSearchParams();
   const defaultTab = getDefaultSettingsTab(searchParams.get("tab"));
   const closeSettings = () => {
+    syncSidebarCollapsed(false);
+
     if (typeof window !== "undefined" && window.history.length > 1) {
       router.back();
       return;

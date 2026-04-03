@@ -138,7 +138,7 @@ type NavSection = {
   hideHeading?: boolean;
 };
 
-type ProductKey = "dopamyn" | "dopestudio";
+type ProductKey = "dopamyn";
 
 type SidebarRowState = {
   isActive?: boolean;
@@ -275,141 +275,32 @@ function filterConfigToDirectoryParams(
   };
 }
 
-const DOPAMYN_SECTIONS: NavSection[] = [
-  {
-    id: "my-data",
-    label: "My data",
-    headingOnly: true,
-    defaultOpen: true,
-    children: [
-      {
-        id: "profile-dna",
-        label: "Profile DNA",
-        href: "/profile-dna",
-        icon: "/icons/dopamyn-sidebar-01.svg",
-      },
-      {
-        id: "profile-reports",
-        label: "Reports",
-        href: "/profile-reports",
-        icon: "/icons/dopamyn-sidebar-12.svg",
-        children: [
-          {
-            id: "profile-reports-community",
-            label: "Community Quality",
-            href: "/data-room/community",
-            icon: "/icons/dopamyn-sidebar-02.svg",
-          },
-          {
-            id: "profile-reports-target-users",
-            label: "ICP Coverage",
-            href: "/data-room/target-users",
-            icon: "/icons/dopamyn-sidebar-10.svg",
-          },
-          {
-            id: "profile-reports-target-token-buyers",
-            label: "Target token buyers",
-            href: "/data-room/target-token-buyers",
-            icon: "/icons/tag-fill.svg",
-          },
-        ],
-      },
-    ],
-  },
-  {
-    id: "research",
-    label: "Research",
-    headingOnly: true,
-    defaultOpen: true,
-    children: [
-      {
-        id: "web3-directory",
-        label: "Web3 Directory",
-        href: "/directory",
-        icon: "/icons/dopamyn-sidebar-16.svg",
-        defaultOpen: true,
-        children: [
-          {
-            id: "web3-directory-all",
-            label: "All people",
-            href: "/directory/all",
-            icon: "/icons/dopamyn-sidebar-16.svg",
-          },
-          {
-            id: "web3-directory-companies",
-            label: "Employees of Web3 companies",
-            href: "/directory/companies",
-            icon: "/icons/dopamyn-sidebar-10.svg",
-          },
-        ],
-      },
-      {
-        id: "research-competitors",
-        label: "Competitors",
-        href: "/competitors/performance",
-        icon: "/icons/binoculars-fill.svg",
-      },
-      {
-        id: "research-events",
-        label: "Events",
-        href: "/events",
-        icon: "/icons/calendar.svg",
-      },
-    ],
-  },
-  {
-    id: "common-followers",
-    label: "Common followers",
-    href: "/common-followers",
-    icon: "/icons/camera-filters.svg",
-    defaultOpen: true,
-    children: [
-      {
-        id: "cf-list-fallback",
-        label: "No lists yet",
-        href: "/common-followers",
-        icon: "/icons/dopamyn-sidebar-15.svg",
-        disabled: true,
-        disabledReason: "No common followers lists yet",
-      },
-    ],
-  },
-  {
-    id: "audience-list",
-    label: "Audience list",
-    headingOnly: true,
-    defaultOpen: true,
-    children: [
-      {
-        id: "audience-create-new",
-        label: "Create new list",
-        href: "/saved-by-you?create=1",
-        icon: "/icons/dopamyn-sidebar-11.svg",
-      },
-    ],
-  },
-  {
-    id: "saved-by-you",
-    label: "Saved by you",
-    href: "/saved-by-you",
-    icon: "/icons/save.fill.svg",
-    defaultOpen: true,
-    children: [
-      {
-        id: "saved-list-fallback",
-        label: "Saved by you",
-        href: "/saved-by-you",
-        icon: "/icons/save.fill.svg",
-        disabled: true,
-        disabledReason: "No saved lists yet",
-      },
-    ],
-  },
-];
+const DOPAMYN_SECTIONS: NavSection[] = [];
 
 export const STUDIO_DIRECT_LINKS: NavLeaf[] = [];
 
 export const STUDIO_SECTIONS: NavSection[] = [
+  {
+    id: "icp-coverage",
+    label: "ICP Coverage",
+    headingOnly: true,
+    hideHeading: true,
+    defaultOpen: true,
+    children: [
+      {
+        id: "profile-reports-target-users",
+        label: "ICP Coverage",
+        href: "/data-room/target-users",
+        icon: "/icons/dopamyn-sidebar-10.svg",
+      },
+      {
+        id: "profile-reports-target-token-buyers",
+        label: "Target token buyers",
+        href: "/data-room/target-token-buyers",
+        icon: "/icons/tag-fill.svg",
+      },
+    ],
+  },
   {
     id: "studio-live-campaigns",
     label: "Live Campaigns",
@@ -537,7 +428,6 @@ export const STUDIO_SECTIONS: NavSection[] = [
 
 const PRODUCT_OPTIONS: Array<{ key: ProductKey; label: string }> = [
   { key: "dopamyn", label: "Dopamyn" },
-  { key: "dopestudio", label: "Dopamyn Studio" },
 ];
 
 const PRODUCT_LOGO_ASSETS: Record<
@@ -545,12 +435,6 @@ const PRODUCT_LOGO_ASSETS: Record<
   { src: string; alt: string; width: number; height: number }
 > = {
   dopamyn: {
-    src: "/icons/logo-dopestudio.svg",
-    alt: "Dopamyn Studio",
-    width: 112,
-    height: 18,
-  },
-  dopestudio: {
     src: "/icons/logo-dopamyn.svg",
     alt: "Dopamyn",
     width: 97,
@@ -569,14 +453,8 @@ const PRODUCT_NAV: Record<
 > = {
   dopamyn: {
     switcherTitle: "Dopamyn",
-    landingHref: "/agents",
+    landingHref: "/home",
     directLinks: DOPAMYN_DIRECT_LINKS,
-    sections: DOPAMYN_SECTIONS,
-  },
-  dopestudio: {
-    switcherTitle: "Dopamyn Studio",
-    landingHref: "/studio/campaigns?status=active",
-    directLinks: STUDIO_DIRECT_LINKS,
     sections: STUDIO_SECTIONS,
   },
 };
@@ -808,9 +686,7 @@ export default function Sidebar() {
   const [activeAgentSessionId, setActiveAgentSessionId] = useState<string | null>(null);
   const { isOpen: isMobileSidebarOpen, setIsOpen: setMobileSidebarOpen } = useMobileSidebar();
 
-  const [selectedProduct, setSelectedProduct] = useState<ProductKey>(
-    () => (pathname?.startsWith("/studio") ? "dopestudio" : "dopamyn")
-  );
+  const [selectedProduct, setSelectedProduct] = useState<ProductKey>("dopamyn");
   const isDesktopAnimating = openingAnimation?.mode === "desktop";
   const isMobileAnimating = openingAnimation?.mode === "mobile";
   const isMobileAnimatingClose =
@@ -933,49 +809,13 @@ export default function Sidebar() {
         return section;
       });
 
-    if (selectedProduct !== "dopamyn") {
-      return baseSections;
-    }
-
-    const activeAgentChildren: NavLeaf[] =
-      agentSessions.length > 0
-        ? agentSessions.slice(0, 8).map((session) => ({
-          id: `agent-session-${session.id}`,
-          label: session.title || "Agent session",
-          href: `/agents?agentSession=${encodeURIComponent(session.id)}`,
-          icon: "/icons/square-and-arrow-down-fill.svg",
-          createdAt: session.createdAt,
-        }))
-        : [
-          {
-            id: "agent-session-empty",
-            label: "No sessions yet",
-            href: "/agents",
-            icon: "/icons/square-and-arrow-down-fill.svg",
-            disabled: true,
-            disabledReason: "Send your first prompt to start a session",
-          },
-        ];
-
-    return [
-      {
-        id: "agents-active-sessions",
-        label: "Active Sessions",
-        href: "/agents",
-        icon: "/icons/save.fill.svg",
-        defaultOpen: agentSessions.length > 0,
-        children: activeAgentChildren,
-      },
-      ...baseSections,
-    ];
+    return baseSections;
   }, [
     activeSections,
     canAccessTargetTokenBuyers,
     savedLists,
     studioDrafts,
     watchlistsData?.watchlists,
-    selectedProduct,
-    agentSessions,
   ]);
 
   const closeMobile = useCallback(() => setMobileSidebarOpen(false), [setMobileSidebarOpen]);
@@ -1163,15 +1003,7 @@ export default function Sidebar() {
     }
   }, [selectedProduct]);
 
-  // Auto-switch product based on current route
-  useEffect(() => {
-    if (!pathname) return;
-    const shouldBeStudio = pathname.startsWith("/studio") || pathname.startsWith("/my-campaigns");
-    setSelectedProduct((prev) => {
-      const next: ProductKey = shouldBeStudio ? "dopestudio" : "dopamyn";
-      return prev !== next ? next : prev;
-    });
-  }, [pathname]);
+  // Single product - no auto-switch needed
 
   useEffect(() => {
     const onSidebarCollapseChange = (event: Event) => {
@@ -1319,11 +1151,8 @@ export default function Sidebar() {
     });
   };
 
-  const handleProductChange = (product: ProductKey) => {
-    if (product === selectedProduct) return;
-    setSelectedProduct(product);
-    closeMobile();
-    router.push(PRODUCT_NAV[product].landingHref);
+  const handleProductChange = (_product: ProductKey) => {
+    // Single product - no switching needed
   };
 
   const handleOpenSidebarNewListTypeDialog = useCallback(() => {

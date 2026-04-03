@@ -41,7 +41,7 @@ import { MobileSidebarTriggerButton, MobileTopBar } from "@/components/MobileTop
 import { useHeader } from "@/contexts/HeaderContext";
 import { useWalletDialog } from "@/contexts/WalletDialogContext";
 import dynamic from "next/dynamic";
-import AgentChatEntry from "@/features/agent/components/AgentChatEntry";
+// AgentChatEntry removed - agent pages deleted
 
 const MainNavNotification = dynamic(
   () =>
@@ -109,52 +109,14 @@ const EMPTY_NAVIGATION_HISTORY: NavigationHistoryState = {
 };
 
 const BREADCRUMB_TREE: BreadcrumbNode[] = [
-  { label: "Agents", href: "/agents" },
-  {
-    label: "Onboarding lab",
-    children: [{ label: "Test flow", href: "/onboarding-lab" }],
-  },
+  { label: "Home", href: "/home" },
   {
     label: "Profile reports",
     children: [
-      { label: "Community Quality", href: "/data-room/community" },
       { label: "ICP Coverage", href: "/data-room/target-users" },
       { label: "Target token buyers", href: "/data-room/target-token-buyers" },
-      {
-        label: "Competitors",
-        children: [
-          { label: "Competitive Gaps", href: "/competitors/performance" },
-          { label: "Audience", href: "/competitors/audience" },
-        ],
-      },
       { label: "Engagement", href: "/data-room/engagement" },
       { label: "Content", href: "/data-room/content" },
-    ],
-  },
-  { label: "Event calendar", href: "/research/event-calendar" },
-  {
-    label: "Web3 Directory",
-    href: "/directory",
-    children: [
-      { label: "All people", href: "/directory/all" },
-      {
-        label: "Employees of Web3 companies",
-        href: "/directory/companies",
-      },
-    ],
-  },
-  {
-    label: "Web3 Events",
-    href: "/events",
-  },
-  {
-    label: "Audience lists",
-    children: [
-      {
-        label: "Create new list",
-        href: "/audience-lists/templates?action=new-list",
-      },
-      { label: "Saved", href: "/saved-by-you" },
     ],
   },
   {
@@ -163,30 +125,6 @@ const BREADCRUMB_TREE: BreadcrumbNode[] = [
       { label: "New strategy", href: "/studio/workflows/new" },
       { label: "Drafts", href: "/studio/workflows?view=drafts" },
       { label: "Hosted by you", href: "/studio/workflows?view=hosted" },
-    ],
-  },
-  {
-    label: "Contacts",
-    children: [
-      { label: "Ongoing", href: "/contacts/ongoing" },
-      { label: "Waiting", href: "/contacts/waiting" },
-      { label: "Archive", href: "/contacts/archive" },
-    ],
-  },
-  {
-    label: "GTM",
-    children: [
-      { label: "My calendar", href: "/gtm/calendar" },
-      {
-        label: "Outreach",
-        href: "/gtm/outreach",
-        children: [
-          { label: "VCs / Funding", href: "/gtm/outreach/vcs-funding" },
-          { label: "My Network", href: "/gtm/outreach/my-network" },
-          { label: "People", href: "/gtm/outreach/people" },
-          { label: "Customers", href: "/gtm/outreach/customers" },
-        ],
-      },
     ],
   },
   {
@@ -204,16 +142,8 @@ const BREADCRUMB_TREE: BreadcrumbNode[] = [
       { label: "Creators", href: "/studio/creators" },
     ],
   },
-  {
-    label: "Saved by You",
-    href: "/saved-by-you",
-  },
   { label: "Communities", href: "/communities" },
   { label: "Projects", href: "/projects" },
-  { label: "Profile DNA", href: "/profile-dna" },
-  { label: "My Earnings", href: "/my-earnings" },
-  { label: "My Jobs", href: "/my-jobs" },
-  { label: "Inactive KOLs", href: "/inactive-kols" },
 ];
 
 /** Path segments to omit from breadcrumbs (e.g. "Research" parent) */
@@ -921,7 +851,7 @@ export default function NewHeader() {
             </div>
 
             <div className="ml-auto flex shrink-0 items-center gap-2">
-              {!isLoading && isAuthenticated && <AgentChatEntry />}
+              {/* AgentChatEntry removed */}
 
               {!isLandingRoute && (
                 <div className="topbar-control-surface inline-flex px-1.5">

@@ -25,8 +25,8 @@ const DURATION: Partial<Record<Status, number>> = {
 }
 
 const REDIRECT_URL: Partial<Record<Status, string>> = {
-  success_signin: '/',
-  success_signup: '/onboarding',
+  success_signin: '/home',
+  success_signup: '/home',
 }
 
 const STATUS_CONFIG: Record<Status, { headline: string; subtext: string }> = {
