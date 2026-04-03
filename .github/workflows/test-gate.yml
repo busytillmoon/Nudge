@@ -1,0 +1,72 @@
+name: Test Gate
+
+on:
+  pull_request:
+    paths:
+      - "app/**"
+      - "components/**"
+      - "features/**"
+      - "lib/**"
+      - "tests/**"
+      - "scripts/**"
+      - "vitest.config.*"
+      - "tsconfig*.json"
+      - "package.json"
+      - "pnpm-lock.yaml"
+  push:
+    branches:
+      - main
+      - master
+      - "codex/**"
+    paths:
+      - "app/**"
+      - "components/**"
+      - "features/**"
+      - "lib/**"
+      - "tests/**"
+      - "scripts/**"
+      - "vitest.config.*"
+      - "tsconfig*.json"
+      - "package.json"
+      - "pnpm-lock.yaml"
+  workflow_dispatch:
+
+jobs:
+  registry:
+    name: Validate test registry
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Validate test registry
+        run: node ./scripts/validate-test-registry.mjs
+
+  test:
+    name: Run tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10.28.2
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Run tests
+        if: github.event_name == 'pull_request'
+        run: pnpm vitest run
+
+      - name: Run tests with coverage
+        if: github.event_name != 'pull_request'
+        run: pnpm run test:ci

@@ -1,0 +1,49 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+/node_modules
+
+# next.js
+/.next/
+/out/
+.vscode
+.ami
+
+# production
+/build
+/coverage
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+#cursor
+.cursor
+
+#macos
+.DS_Store
+
+# env files
+.env*
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+reference-codes
+certificates
+# clerk configuration (can include secrets)
+/.clerk/
+
+
+# playwright
+.playwright
+.playwright-cli
+
+# Agent debug logs
+logs/

@@ -1,0 +1,23 @@
+# Dopamyn
+
+> Slow growth ain't dope.
+
+Dopamyn is the AI engine for creators and Web3 brands. We help projects track content performance, measure impact, and run automated on-chain reward campaigns. Creators can earn rewards for their Web3 and X (Twitter) activity.
+
+## Key Links
+
+- [Home](https://app.dopamyn.fun)
+- [Campaigns](https://app.dopamyn.fun/campaigns) - Active quests and earning opportunities
+
+## Core Features
+
+- **For Projects**: Launch campaigns, track mindshare, and automate rewards using AI-verified engagement.
+- **For Creators**: Connect X/Twitter, participate in campaigns, and get paid instantly in crypto.
+- **On-Chain**: Supports automated payouts on supported blockchains (Base and Solana).
+
+## Contact
+
+- **Twitter/X**: [@dopamyn_fun](https://x.com/dopamyn_fun)
+- **Telegram**: [@dopamynfun](https://t.me/dopamynfun)
+- **Email**: contact@dopamyn.fun
+

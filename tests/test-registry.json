@@ -1,0 +1,1974 @@
+{
+  "version": 1,
+  "lastUpdatedOn": "2026-04-03",
+  "cases": [
+    {
+      "id": "agent-analyze-top-tweets-resolves-own-handle-and-builds-context",
+      "addedOn": "2026-04-02",
+      "file": "tests/features/agent/analyze-tweets.test.ts",
+      "layer": "tool-unit",
+      "area": "agents",
+      "description": "The tweet analysis tool can resolve the authenticated user's handle, default to latest-first sorting, and turn fetched tweets into reply, DM, and style context."
+    },
+    {
+      "id": "agent-analyze-top-tweets-requires-handle-or-auth",
+      "addedOn": "2026-04-02",
+      "file": "tests/features/agent/analyze-tweets.test.ts",
+      "layer": "tool-unit",
+      "area": "agents",
+      "description": "The tweet analysis tool returns a clear validation error when neither an explicit handle nor authenticated account context is available."
+    },
+    {
+      "id": "agent-intent-router-fallback-routes-top-tweet-analysis",
+      "addedOn": "2026-04-02",
+      "file": "tests/features/agent/intent-router.test.ts",
+      "layer": "component-unit",
+      "area": "agents",
+      "description": "When structured intent routing fails, the fallback router still forces tweet analysis for requests that ask for account context for replies or DMs."
+    },
+    {
+      "id": "agents-page-ai-elements-lab-surface-renders",
+      "addedOn": "2026-03-27",
+      "file": "tests/app/agents.page.dom.test.tsx",
+      "layer": "page-smoke",
+      "area": "agents",
+      "description": "The Agents page switches to the dedicated AI elements lab when the surface query targets the manual QA route."
+    },
+    {
+      "id": "agents-page-inline-chat-shell-renders",
+      "addedOn": "2026-03-27",
+      "file": "tests/app/agents.page.dom.test.tsx",
+      "layer": "page-smoke",
+      "area": "agents",
+      "description": "The Agents route renders the transferred chat shell inline as a full page surface without duplicating the session rail inside the page."
+    },
+    {
+      "id": "agents-page-new-chat-query-clears-route-and-preserves-history",
+      "addedOn": "2026-03-27",
+      "file": "tests/app/agents.page.dom.test.tsx",
+      "layer": "page-smoke",
+      "area": "agents",
+      "description": "The special newAgent launch query clears back to /agents while preserving prior chat history in the shared app sidebar session store."
+    },
+    {
+      "id": "agents-page-restores-session-from-query",
+      "addedOn": "2026-03-27",
+      "file": "tests/app/agents.page.dom.test.tsx",
+      "layer": "page-smoke",
+      "area": "agents",
+      "description": "The inline Agents page restores a saved chat session when the agentSession query parameter targets stored history."
+    },
+    {
+      "id": "agent-chat-dialog-mobile-page-respects-light-theme-color",
+      "addedOn": "2026-03-31",
+      "file": "tests/features/agent/agent-chat-dialog.test.tsx",
+      "layer": "component-dom",
+      "area": "agents",
+      "description": "The mobile inline agent page keeps the light new-session theme chrome instead of forcing the custom dark mobile palette."
+    },
+    {
+      "id": "project-dna-route-maps-not-found",
+      "addedOn": "2026-03-26",
+      "file": "tests/app/api/project-dna.route.test.ts",
+      "layer": "route-contract",
+      "area": "project-dna",
+      "description": "The local Project DNA route returns a 404 when the upstream service has no summary for the requested handle."
+    },
+    {
+      "id": "project-dna-route-returns-normalized-summary",
+      "addedOn": "2026-03-26",
+      "file": "tests/app/api/project-dna.route.test.ts",
+      "layer": "route-contract",
+      "area": "project-dna",
+      "description": "The local Project DNA route returns the normalized summary payload produced by the upstream service adapter."
+    },
+    {
+      "id": "account-table-toolbar-mobile-actions-inline",
+      "addedOn": "2026-03-31",
+      "file": "tests/components/account-table-toolbar.dom.test.tsx",
+      "layer": "component-dom",
+      "area": "account-table",
+      "description": "On mobile, the account-table toolbar keeps the summary on the left while search and sort stay pinned on the right without adding a sort-prefix label to the trigger."
+    },
+    {
+      "id": "new-header-mobile-chat-style-layout",
+      "addedOn": "2026-03-31",
+      "file": "tests/components/new-header.dom.test.tsx",
+      "layer": "component-dom",
+      "area": "navigation",
+      "description": "On mobile app routes, the shared header matches the agents layout by keeping the sidebar trigger on the left, the profile trigger on the right, and removing the centered Dopamyn logo."
+    },
+    {
+      "id": "new-header-mobile-scroll-direction-visibility",
+      "addedOn": "2026-03-31",
+      "file": "tests/components/new-header.dom.test.tsx",
+      "layer": "component-dom",
+      "area": "navigation",
+      "description": "On mobile app routes, the shared header collapses after downward content scroll and restores once the user scrolls back up so sticky page content can reclaim the top offset."
+    },
+    {
+      "id": "sidebar-desktop-animation-anchors-left-dock",
+      "addedOn": "2026-03-31",
+      "file": "tests/components/sidebar-animation.test.ts",
+      "layer": "component-unit",
+      "area": "sidebar",
+      "description": "Desktop sidebar animations collapse back into a fixed left-side dock and reopen from that same dock instead of following the clicked trigger."
+    },
+    {
+      "id": "sidebar-mobile-animation-still-uses-trigger-anchor",
+      "addedOn": "2026-03-31",
+      "file": "tests/components/sidebar-animation.test.ts",
+      "layer": "component-unit",
+      "area": "sidebar",
+      "description": "Mobile sidebar animations still use the tapped trigger as their animation anchor while expanding and collapsing."
+    },
+    {
+      "id": "campaigns-page-action-filter-default-all-actions",
+      "addedOn": "2026-03-24",
+      "file": "tests/app/campaigns.page.dom.test.tsx",
+      "layer": "page-smoke",
+      "area": "campaign",
+      "description": "The campaigns filter row defaults the action pill to All actions when no action_filter query param is set."
+    },
+    {
+      "id": "campaigns-page-action-filter-select-dm-action",
+      "addedOn": "2026-03-24",
+      "file": "tests/app/campaigns.page.dom.test.tsx",
+      "layer": "page-smoke",
+      "area": "campaign",
+      "description": "Selecting DM action updates the URL with action_filter=dm_action while preserving existing campaign filters."
+    },
+    {
+      "id": "campaigns-page-concluded-toggle-disables-ended-campaigns",
+      "addedOn": "2026-03-24",
+      "file": "tests/app/campaigns.page.dom.test.tsx",
+      "layer": "page-smoke",
+      "area": "campaign",
+      "description": "Disabling the concluded-campaigns toggle removes status=all and returns to active-only query behavior."
+    },
+    {
+      "id": "campaigns-page-concluded-toggle-enables-ended-campaigns",
+      "addedOn": "2026-03-24",
+      "file": "tests/app/campaigns.page.dom.test.tsx",
+      "layer": "page-smoke",
+      "area": "campaign",
+      "description": "Enabling the concluded-campaigns toggle appends status=all while preserving existing filter params."
+    },
+    {
+      "id": "campaigns-page-default-active-without-concluded-toggle",
+      "addedOn": "2026-03-24",
+      "file": "tests/app/campaigns.page.dom.test.tsx",
+      "layer": "page-smoke",
+      "area": "campaign",
+      "description": "The campaigns page defaults to active-only behavior by keeping the concluded-campaign toggle off unless status=all is explicitly enabled."
+    },
+    {
+      "id": "campaigns-header-notifications-button-opens-encrypted-telegram-link",
+      "addedOn": "2026-04-01",
+      "file": "tests/features/campaign/quests-client.telegram.dom.test.tsx",
+      "layer": "component-dom",
+      "area": "campaign",
+      "description": "The campaigns header notification button encrypts the signed-in user's X handle and opens the Telegram bot deep link with the secure start payload."
+    },
+    {
+      "id": "campaigns-header-notifications-button-signin-handoff",
+      "addedOn": "2026-04-01",
+      "file": "tests/features/campaign/quests-client.telegram.dom.test.tsx",
+      "layer": "component-dom",
+      "area": "campaign",
+      "description": "The campaigns header notification button starts the X login flow instead of opening Telegram when the user is signed out."
+    },
+    {
+      "id": "quests-grid-participant-row-no-invisible-sf-symbol-img",
+      "addedOn": "2026-04-01",
+      "file": "tests/features/campaign/quests-grid.participant-row.dom.test.tsx",
+      "layer": "component-dom",
+      "area": "campaign",
+      "description": "Quest cards render the participant count row with a theme-colored icon instead of the white SF Symbol PNG that disappears on light backgrounds."
+    },
+    {
+      "id": "quests-grid-mobile-two-column-layout",
+      "addedOn": "2026-04-01",
+      "file": "tests/features/campaign/quests-grid.participant-row.dom.test.tsx",
+      "layer": "component-dom",
+      "area": "campaign",
+      "description": "The campaigns quest grid uses two columns at the default breakpoint so two cards appear per row on mobile-sized viewports."
+    },
+    {
+      "id": "quests-grid-event-style-card-hosted-by-winners",
+      "addedOn": "2026-04-01",
+      "file": "tests/features/campaign/quests-grid.participant-row.dom.test.tsx",
+      "layer": "component-dom",
+      "area": "campaign",
+      "description": "Quest cards use an event-style stack: hosted-by row, task details line, schedule row, and participants plus winners fraction."
+    },
+    {
+      "id": "quests-grid-wide-max-three-columns",
+      "addedOn": "2026-04-01",
+      "file": "tests/features/campaign/quests-grid.participant-row.dom.test.tsx",
+      "layer": "component-dom",
+      "area": "campaign",
+      "description": "The quests grid tops out at three columns on large viewports so wide screens do not show four cards per row."
+    },
+    {
+      "id": "chat-page-redirects-to-agents",
+      "addedOn": "2026-03-24",
+      "file": "tests/app/chat.page.dom.test.tsx",
+      "layer": "page-smoke",
+      "area": "agents",
+      "description": "The legacy chat route immediately redirects to the new Agents landing."
+    },
+    {
+      "id": "community-page-auth-error-recovery",
+      "addedOn": "2026-03-22",
+      "file": "tests/app/community.page.dom.test.tsx",
+      "layer": "page-smoke",
+      "area": "community",
+      "description": "The community page asks the user to sign in again when the analytics API rejects the current token."
+    },
+    {
+      "id": "community-page-next-action-module",
+      "addedOn": "2026-03-23",
+      "file": "tests/app/community.page.dom.test.tsx",
+      "layer": "page-smoke",
+      "area": "community",
+      "description": "The Community Quality page renders the next-action and agent-activity modules once live signals resolve."
+    },
+    {
+      "id": "community-page-recovery-state",
+      "addedOn": "2026-03-22",
+      "file": "tests/app/community.page.dom.test.tsx",
+      "layer": "page-smoke",
+      "area": "community",
+      "description": "The community page shows a recovery state with sign-in action instead of rendering a blank layout when no active handle is available."
+    },
+    {
+      "id": "community-page-twitter-handle-fallback",
+      "addedOn": "2026-03-22",
+      "file": "tests/app/community.page.dom.test.tsx",
+      "layer": "page-smoke",
+      "area": "community",
+      "description": "The community page falls back to the connected Clerk/X username when the backend user profile has not resolved an x_handle yet."
+    },
+    {
+      "id": "competitors-page-benchmark-fallback",
+      "addedOn": "2026-03-23",
+      "file": "tests/app/competitors-performance.page.dom.test.tsx",
+      "layer": "page-smoke",
+      "area": "competitors",
+      "description": "The Competitive Gaps page shows a guided benchmark setup state when no competitor watchlist is configured."
+    },
+    {
+      "id": "competitors-page-live-benchmark-summary",
+      "addedOn": "2026-03-23",
+      "file": "tests/app/competitors-performance.page.dom.test.tsx",
+      "layer": "page-smoke",
+      "area": "competitors",
+      "description": "The Competitive Gaps page renders the benchmark summary and proof layers when competitor data is available."
+    },
+    {
+      "id": "directory-page-guided-search-recovery",
+      "addedOn": "2026-03-24",
+      "file": "tests/app/directory.page.dom.test.tsx",
+      "layer": "page-smoke",
+      "area": "directory",
+      "description": "The directory landing page shows a visible recovery message when a prompt cannot be translated into a search."
+    },
+    {
+      "id": "directory-page-guided-search-redirect",
+      "addedOn": "2026-03-24",
+      "file": "tests/app/directory.page.dom.test.tsx",
+      "layer": "page-smoke",
+      "area": "directory",
+      "description": "The directory landing page turns a natural-language prompt into a guided search and opens the directory results route."
+    },
+    {
+      "id": "directory-page-intent-first-entry",
+      "addedOn": "2026-03-24",
+      "file": "tests/app/directory.page.dom.test.tsx",
+      "layer": "page-smoke",
+      "area": "directory",
+      "description": "The directory landing page leads with outcome-based entry points before exposing the lower-level view browser."
+    },
+    {
+      "id": "directory-table-mobile-single-scroll",
+      "addedOn": "2026-03-31",
+      "file": "tests/features/directory/directory-table-layout.test.ts",
+      "layer": "feature-unit",
+      "area": "directory",
+      "description": "On mobile, the directory table stops owning a vertical viewport scroll, drops the outer card shell, and removes the extra sticky subheader so the page can expand through the full table height with a single scroll."
+    },
+    {
+      "id": "directory-table-mobile-three-row-list-layout",
+      "addedOn": "2026-03-31",
+      "file": "tests/features/directory/directory-table.mobile.dom.test.tsx",
+      "layer": "component-dom",
+      "area": "directory",
+      "description": "On mobile, the directory results render as a three-row list where the name plus actions sit on the first row, About keeps a single dedicated line, follower metrics stay visible underneath, and secondary KPIs remain inside the more-actions menu."
+    },
+    {
+      "id": "directory-table-desktop-keeps-virtualized-scroll",
+      "addedOn": "2026-03-31",
+      "file": "tests/features/directory/directory-table-layout.test.ts",
+      "layer": "feature-unit",
+      "area": "directory",
+      "description": "On desktop, the directory table keeps its virtualized viewport scroll and flex fill behavior."
+    },
+    {
+      "id": "dm-actions-campaign-grouping",
+      "addedOn": "2026-03-26",
+      "file": "tests/app/dm-actions.page.dom.test.tsx",
+      "layer": "page-smoke",
+      "area": "dm-actions",
+      "description": "The DM actions page groups quick tasks into collapsible campaign cards with the DM All action in the campaign header."
+    },
+    {
+      "id": "dm-actions-dm-all-modal",
+      "addedOn": "2026-03-26",
+      "file": "tests/app/dm-actions.page.dom.test.tsx",
+      "layer": "page-smoke",
+      "area": "dm-actions",
+      "description": "Scheduling all DMs requires a destructive confirmation first, then opens the campaign batch modal with the campaign link preserved and the bulk progress state above the task table."
+    },
+    {
+      "id": "dm-actions-expand-slots-when-feed-shows-more-previews",
+      "addedOn": "2026-03-27",
+      "file": "tests/app/dm-actions.page.dom.test.tsx",
+      "layer": "page-smoke",
+      "area": "dm-actions",
+      "description": "Quick DM groups expand to one card per feed preview when available_targets undercounts the preview list instead of showing a single summary footnote."
+    },
+    {
+      "id": "dm-actions-fallback-avatar-image",
+      "addedOn": "2026-03-26",
+      "file": "tests/app/dm-actions.page.dom.test.tsx",
+      "layer": "page-smoke",
+      "area": "dm-actions",
+      "description": "DM task rows render a generated avatar image when the X account has no profile photo."
+    },
+    {
+      "id": "dm-actions-quick-task-auto-open",
+      "addedOn": "2026-03-26",
+      "file": "tests/app/dm-actions.page.dom.test.tsx",
+      "layer": "page-smoke",
+      "area": "dm-actions",
+      "description": "Starting a DM quick task reserves the preview target and opens the preset composer immediately."
+    },
+    {
+      "id": "dm-actions-quick-task-card-copy",
+      "addedOn": "2026-03-26",
+      "file": "tests/app/dm-actions.page.dom.test.tsx",
+      "layer": "page-smoke",
+      "area": "dm-actions",
+      "description": "The DM actions page surfaces a target-first quick task with explicit why and instant USDC copy."
+    },
+    {
+      "id": "dm-actions-earnings-card-always-visible",
+      "addedOn": "2026-04-02",
+      "file": "tests/app/dm-actions.page.dom.test.tsx",
+      "layer": "page-smoke",
+      "area": "dm-actions",
+      "description": "The DM actions page keeps the earnings card mounted and renders skeleton metrics while the earnings API request is loading."
+    },
+    {
+      "id": "directory-results-mobile-sticky-shell",
+      "addedOn": "2026-03-31",
+      "file": "tests/features/directory/directory-results-view.dom.test.tsx",
+      "layer": "feature-dom",
+      "area": "directory",
+      "description": "On mobile, the results view measures the table boundary so the title, filters, and toolbar row scroll away before the table header reaches its sticky state."
+    },
+    {
+      "id": "my-profile-page-dna-and-completion",
+      "addedOn": "2026-03-26",
+      "file": "tests/app/my-profile.page.dom.test.tsx",
+      "layer": "page-smoke",
+      "area": "my-profile",
+      "description": "The My Profile page renders the embedded Profile DNA view alongside the existing profile-completion checklist and intelligence sections."
+    },
+    {
+      "id": "my-profile-page-x-verification-flag",
+      "addedOn": "2026-03-26",
+      "file": "tests/app/my-profile.page.dom.test.tsx",
+      "layer": "page-smoke",
+      "area": "my-profile",
+      "description": "The My Profile header shows an icon-only X verification indicator and exposes the verified or not-verified label through the hover title on the icon."
+    },
+    {
+      "id": "profile-dna-page-default-project-fallback",
+      "addedOn": "2026-03-26",
+      "file": "tests/app/profile-dna.page.dom.test.tsx",
+      "layer": "page-smoke",
+      "area": "profile-dna",
+      "description": "The /profile-dna page falls back to dopamyn_fun when a logged-in handle is not available."
+    },
+    {
+      "id": "profile-dna-page-shows-loading-shell-before-handle-resolution",
+      "addedOn": "2026-03-28",
+      "file": "tests/app/profile-dna.page.dom.test.tsx",
+      "layer": "page-smoke",
+      "area": "profile-dna",
+      "description": "The Profile DNA entry page shows a loading shell while the signed-in handle is still resolving instead of flashing the dopamyn fallback handle."
+    },
+    {
+      "id": "profile-dna-page-uses-logged-in-handle",
+      "addedOn": "2026-03-26",
+      "file": "tests/app/profile-dna.page.dom.test.tsx",
+      "layer": "page-smoke",
+      "area": "auth",
+      "description": "The SSO callback hands off redirect completion to Clerk and navigates to the resolved destination."
+    },
+    {
+      "id": "sso-callback-signup-redirect",
+      "addedOn": "2026-03-31",
+      "file": "tests/app/sso-callback.page.dom.test.tsx",
+      "layer": "page-smoke",
+      "area": "auth",
+      "description": "The SSO callback sends newly created accounts to onboarding after the success handoff completes."
+    },
+    {
+      "id": "user-provider-retries-missing-clerk-token",
+      "addedOn": "2026-03-22",
+      "file": "tests/lib/auth/user-context.test.tsx",
+      "layer": "global-backend",
+      "area": "auth",
+      "description": "User bootstrap retries when Clerk reports an authenticated session before the session token is ready, then completes /api/auth/me once the token becomes available."
+    },
+    {
+      "id": "auth-oauth-redirects-absolute-origin",
+      "addedOn": "2026-03-22",
+      "file": "tests/lib/auth/oauth-redirects.test.ts",
+      "layer": "global-backend",
+      "area": "auth",
+      "description": "OAuth sign-in uses absolute callback URLs based on the active browser origin so localhost returns to the local callback page instead of relying on relative redirect resolution."
+    },
+    {
+      "id": "auth-oauth-redirects-relative-fallback",
+      "addedOn": "2026-03-22",
+      "file": "tests/lib/auth/oauth-redirects.test.ts",
+      "layer": "global-backend",
+      "area": "auth",
+      "description": "OAuth redirect URL generation falls back to relative paths when no browser origin is available."
+    },
+    {
+      "id": "auth-environment-loopback-detection",
+      "addedOn": "2026-03-22",
+      "file": "tests/lib/auth/environment.test.ts",
+      "layer": "global-backend",
+      "area": "auth",
+      "description": "Local auth environment helpers recognize localhost and other loopback hostnames."
+    },
+    {
+      "id": "auth-environment-production-key-detection",
+      "addedOn": "2026-03-22",
+      "file": "tests/lib/auth/environment.test.ts",
+      "layer": "global-backend",
+      "area": "auth",
+      "description": "Auth environment helpers distinguish production Clerk publishable keys from test keys."
+    },
+    {
+      "id": "auth-environment-localhost-production-block",
+      "addedOn": "2026-03-22",
+      "file": "tests/lib/auth/environment.test.ts",
+      "layer": "global-backend",
+      "area": "auth",
+      "description": "Local auth is blocked when localhost is paired with a production Clerk publishable key, and allowed for test keys."
+    },
+    {
+      "id": "auth-middleware-directory-dev-bypass",
+      "addedOn": "2026-03-22",
+      "file": "tests/lib/auth/middleware-routes.test.ts",
+      "layer": "global-backend",
+      "area": "auth",
+      "description": "Directory routes bypass Clerk auth in local development so directory pages can be tested without being redirected back to the landing page."
+    },
+    {
+      "id": "auth-middleware-directory-prod-protected",
+      "addedOn": "2026-03-22",
+      "file": "tests/lib/auth/middleware-routes.test.ts",
+      "layer": "global-backend",
+      "area": "auth",
+      "description": "The dev-only directory auth bypass stays disabled outside development and does not exempt unrelated protected routes."
+    },
+    {
+      "id": "auth-middleware-profile-summary-public",
+      "addedOn": "2026-03-25",
+      "file": "tests/lib/auth/middleware-routes.test.ts",
+      "layer": "global-backend",
+      "area": "auth",
+      "description": "Profile summary routes remain auth-optional, including the legacy /profile-dna path, so users do not fall through to 404 during Clerk session instability."
+    },
+    {
+      "id": "directory-companies-backend-total-count",
+      "addedOn": "2026-03-23",
+      "file": "tests/features/directory/companies-view.test.tsx",
+      "layer": "page-smoke",
+      "area": "directory",
+      "description": "The companies directory view uses the backend directory query and total_count directly instead of client-filtering rows and deriving a partial count."
+    },
+    {
+      "id": "profile-reports-founder-journey-layout",
+      "addedOn": "2026-03-23",
+      "file": "tests/app/profile-reports.page.dom.test.tsx",
+      "layer": "page-smoke",
+      "area": "profile-reports",
+      "description": "The reports hub keeps every founder-journey stage visible and renders the full report roadmap inside each stage section."
+    },
+    {
+      "id": "profile-reports-guided-setup-states",
+      "addedOn": "2026-03-23",
+      "file": "tests/app/profile-reports.page.dom.test.tsx",
+      "layer": "page-smoke",
+      "area": "profile-reports",
+      "description": "The reports hub keeps missing setup states contextual instead of falling back to a generic locked-report grid."
+    },
+    {
+      "id": "profile-reports-stage-rail-scroll-nav",
+      "addedOn": "2026-03-24",
+      "file": "tests/app/profile-reports.page.dom.test.tsx",
+      "layer": "page-smoke",
+      "area": "profile-reports",
+      "description": "The stage rail works as a page navigator and scrolls to the matching founder-journey section."
+    },
+    {
+      "id": "profile-reports-stage-rail-scroll-sync",
+      "addedOn": "2026-03-24",
+      "file": "tests/app/profile-reports.page.dom.test.tsx",
+      "layer": "page-smoke",
+      "area": "profile-reports",
+      "description": "The stage rail automatically follows the roadmap section in view as the user scrolls through the founder journey."
+    },
+    {
+      "id": "profile-reports-stage-section-expand-collapse",
+      "addedOn": "2026-03-24",
+      "file": "tests/app/profile-reports.page.dom.test.tsx",
+      "layer": "page-smoke",
+      "area": "profile-reports",
+      "description": "Each roadmap stage can collapse and expand its full report list without disappearing from the overall journey."
+    },
+    {
+      "id": "profile-reports-start-here-decision-loop",
+      "addedOn": "2026-03-23",
+      "file": "tests/app/profile-reports.page.dom.test.tsx",
+      "layer": "page-smoke",
+      "area": "profile-reports",
+      "description": "The reports hub gives onboarded users a compact KPI brief without losing the underlying journey structure."
+    },
+    {
+      "id": "profile-reports-topic-hover-detail",
+      "addedOn": "2026-03-24",
+      "file": "tests/app/profile-reports.page.dom.test.tsx",
+      "layer": "page-smoke",
+      "area": "profile-reports",
+      "description": "Educational topic detail appears on hover and collapses automatically when the pointer leaves the report card."
+    },
+    {
+      "id": "profile-summary-page-redirects-to-profile-dna",
+      "addedOn": "2026-03-26",
+      "file": "tests/app/profile-summary.page.redirect.test.tsx",
+      "layer": "page-smoke",
+      "area": "profile-summary",
+      "description": "The legacy /profile-summary route redirects to /profile-dna so stale links land on the canonical Profile DNA page."
+    },
+    {
+      "id": "project-dna-page-falls-back-to-backend-source-rows",
+      "addedOn": "2026-03-28",
+      "file": "tests/app/project-dna.page.dom.test.tsx",
+      "layer": "page-smoke",
+      "area": "profile-dna",
+      "description": "The Profile DNA page renders source cards from backend source-row metadata when the live dossier does not embed tweet references directly."
+    },
+    {
+      "id": "project-dna-page-onboarding-categories-from-api",
+      "addedOn": "2026-03-25",
+      "file": "tests/app/project-dna.page.dom.test.tsx",
+      "layer": "page-smoke",
+      "area": "profile-dna",
+      "description": "The Profile DNA page merges system and onboarding values into source-aware Profile facts rows, including user-priority conflict handling."
+    },
+    {
+      "id": "project-dna-page-onboarding-missing-state-cta",
+      "addedOn": "2026-03-25",
+      "file": "tests/app/project-dna.page.dom.test.tsx",
+      "layer": "page-smoke",
+      "area": "profile-dna",
+      "description": "When user-input fields are missing, the Profile DNA page marks rows as Missing and provides direct onboarding edit links."
+    },
+    {
+      "id": "project-dna-page-prefers-live-project-summary",
+      "addedOn": "2026-03-26",
+      "file": "tests/app/project-dna.page.dom.test.tsx",
+      "layer": "page-smoke",
+      "area": "profile-dna",
+      "description": "The Profile DNA page replaces the local fallback summary with the live handle-based payload returned by the local API adapter."
+    },
+    {
+      "id": "project-dna-page-sources-reference-links",
+      "addedOn": "2026-03-25",
+      "file": "tests/app/project-dna.page.dom.test.tsx",
+      "layer": "page-smoke",
+      "area": "profile-dna",
+      "description": "The Profile DNA page renders source references with tweet links under the Sources category."
+    },
+    {
+      "id": "project-dna-page-wikipedia-text-layout",
+      "addedOn": "2026-03-25",
+      "file": "tests/app/project-dna.page.dom.test.tsx",
+      "layer": "page-smoke",
+      "area": "profile-dna",
+      "description": "The Profile DNA page uses a Wikipedia-style two-lane text layout with a merged Profile facts section and in-page contents index."
+    },
+    {
+      "id": "projects-page-renders-project-summary",
+      "addedOn": "2026-03-26",
+      "file": "tests/app/projects-profile-dna.redirect.test.tsx",
+      "layer": "page-smoke",
+      "area": "project",
+      "description": "The /projects/[project_name] route remains a separate project analytics surface and renders its own project page client for the requested slug."
+    },
+    {
+      "id": "quest-details-tab-profile-refresh",
+      "addedOn": "2026-03-26",
+      "file": "tests/app/quest-details-tab.profile-refresh.dom.test.tsx",
+      "layer": "page-smoke",
+      "area": "campaigns",
+      "description": "The quest details not-eligible banner exposes a profile refresh action only when the eligibility blocker is an account-verification requirement."
+    },
+    {
+      "id": "saved-by-you-create-overlay-cancel-returns-origin",
+      "addedOn": "2026-03-24",
+      "file": "tests/app/saved-by-you.page.dom.test.tsx",
+      "layer": "page-smoke",
+      "area": "saved-by-you",
+      "description": "Canceling the create-list overlay launched from query state returns users to their origin route instead of staying on Saved by You."
+    },
+    {
+      "id": "saved-by-you-create-overlay-static-selection-stays-in-create-flow",
+      "addedOn": "2026-03-24",
+      "file": "tests/app/saved-by-you.page.dom.test.tsx",
+      "layer": "page-smoke",
+      "area": "saved-by-you",
+      "description": "Selecting a list type from the create-list overlay keeps the user in the creation flow and does not redirect back to the origin route."
+    },
+    {
+      "id": "settings-page-overlay-shell",
+      "addedOn": "2026-03-28",
+      "file": "tests/app/settings.page.dom.test.tsx",
+      "layer": "page-smoke",
+      "area": "settings",
+      "description": "The settings route renders as a centered overlay with a blurred backdrop instead of an inline page section."
+    },
+    {
+      "id": "settings-page-signout-footer",
+      "addedOn": "2026-03-28",
+      "file": "tests/app/settings.page.dom.test.tsx",
+      "layer": "page-smoke",
+      "area": "settings",
+      "description": "The settings page renders a footer sign-out button and routes it through the shared logout action."
+    },
+    {
+      "id": "sidebar-agents-section-shows-new-and-active-sessions",
+      "addedOn": "2026-03-27",
+      "file": "tests/app/sidebar.create-list-overlay.dom.test.tsx",
+      "layer": "page-smoke",
+      "area": "navigation",
+      "description": "On the Agents route, the sidebar shows New Session and active session links, and session rows render without a leading chat icon."
+    },
+    {
+      "id": "sidebar-studio-outreach-link-order",
+      "addedOn": "2026-04-03",
+      "file": "tests/app/sidebar.create-list-overlay.dom.test.tsx",
+      "layer": "component-dom",
+      "area": "navigation",
+      "description": "On studio routes, the sidebar shows the outreach tab directly below DM Actions and Reply Actions and highlights it on the canonical route."
+    },
+    {
+      "id": "sidebar-create-list-opens-inline-overlay-without-navigation",
+      "addedOn": "2026-03-24",
+      "file": "tests/app/sidebar.create-list-overlay.dom.test.tsx",
+      "layer": "page-smoke",
+      "area": "navigation",
+      "description": "Sidebar create-list action opens the overlay on the current page without navigating to the Saved by You route."
+    },
+    {
+      "id": "sidebar-directory-landing-defers-shell-data-fetches",
+      "addedOn": "2026-03-27",
+      "file": "tests/app/sidebar.create-list-overlay.dom.test.tsx",
+      "layer": "page-smoke",
+      "area": "navigation",
+      "description": "The directory landing defers sidebar audiences, watchlists, and profile-access queries until the user expands the related sections."
+    },
+    {
+      "id": "sidebar-new-session-active-on-agents-landing",
+      "addedOn": "2026-03-27",
+      "file": "tests/app/sidebar.create-list-overlay.dom.test.tsx",
+      "layer": "page-smoke",
+      "area": "navigation",
+      "description": "On the plain /agents landing route with no selected chat session, the New Session direct link stays highlighted in the sidebar."
+    },
+    {
+      "id": "sidebar-parent-row-click-expands-section-with-children",
+      "addedOn": "2026-03-24",
+      "file": "tests/app/sidebar.create-list-overlay.dom.test.tsx",
+      "layer": "page-smoke",
+      "area": "navigation",
+      "description": "Clicking a sidebar parent row with nested items expands that section on first click."
+    },
+    {
+      "id": "sidebar-profile-dna-active-on-profile-dna",
+      "addedOn": "2026-03-26",
+      "file": "tests/app/sidebar.create-list-overlay.dom.test.tsx",
+      "layer": "page-smoke",
+      "area": "navigation",
+      "description": "The Profile DNA direct link stays highlighted on the canonical /profile-dna route."
+    },
+    {
+      "id": "sso-callback-success-redirect",
+      "addedOn": "2026-03-22",
+      "file": "tests/app/sso-callback.page.dom.test.tsx",
+      "layer": "page-smoke",
+      "area": "auth",
+      "description": "The SSO callback hands off redirect completion to Clerk and navigates to the resolved destination."
+    },
+    {
+      "id": "sso-callback-timeout-failure",
+      "addedOn": "2026-03-22",
+      "file": "tests/app/sso-callback.page.dom.test.tsx",
+      "layer": "page-smoke",
+      "area": "auth",
+      "description": "The SSO callback keeps the user on the callback page with a visible retry action when Clerk never completes the session handoff."
+    },
+    {
+      "id": "studio-hosts-account-kpis",
+      "addedOn": "2026-03-27",
+      "file": "tests/app/studio-discovery.page.dom.test.tsx",
+      "layer": "page-smoke",
+      "area": "studio-hosts",
+      "description": "The campaign hosts page shows followers and smart-follower KPIs beside the account column and keeps the X action before expand."
+    },
+    {
+      "id": "studio-hosts-toolbar-row",
+      "addedOn": "2026-03-26",
+      "file": "tests/app/studio-discovery.page.dom.test.tsx",
+      "layer": "page-smoke",
+      "area": "studio-hosts",
+      "description": "The hosts page uses the directory-style summary, search, and sort toolbar row above the table."
+    },
+    {
+      "id": "studio-participants-account-kpis",
+      "addedOn": "2026-03-27",
+      "file": "tests/app/studio-discovery.page.dom.test.tsx",
+      "layer": "page-smoke",
+      "area": "studio-participants",
+      "description": "The participants page shows followers and smart-follower KPIs beside the account column and keeps the X action before expand."
+    },
+    {
+      "id": "studio-participants-toolbar-row",
+      "addedOn": "2026-03-26",
+      "file": "tests/app/studio-discovery.page.dom.test.tsx",
+      "layer": "page-smoke",
+      "area": "studio-participants",
+      "description": "The participants page uses the directory-style summary, search, and sort toolbar row above the table."
+    },
+    {
+      "id": "xdm-page-connected-profiles-dropdown",
+      "addedOn": "2026-03-25",
+      "file": "tests/app/studio-integrations-xdm.page.dom.test.tsx",
+      "layer": "page-smoke",
+      "area": "xdm",
+      "description": "The X DM workspace header shows a connected-profile dropdown with per-account daily limits and a connect-another action when X DM accounts are already linked."
+    },
+    {
+      "id": "xdm-page-rate-window-display-limit",
+      "addedOn": "2026-03-26",
+      "file": "tests/app/studio-integrations-xdm.page.dom.test.tsx",
+      "layer": "page-smoke",
+      "area": "xdm",
+      "description": "The X DM watch normalizes oversized backend rate-limit windows into the 15-send frontend cap while preserving the used message count."
+    },
+    {
+      "id": "xdm-page-rate-window-past-reset-preserves-remaining",
+      "addedOn": "2026-03-26",
+      "file": "tests/app/studio-integrations-xdm.page.dom.test.tsx",
+      "layer": "page-smoke",
+      "area": "xdm",
+      "description": "The X DM watch keeps the frontend remaining counts when a consumed backend window reports a reset timestamp that is already in the past."
+    },
+    {
+      "id": "studio-outreach-page-renders-hero-shell",
+      "addedOn": "2026-04-03",
+      "file": "tests/app/studio-outreach.page.dom.test.tsx",
+      "layer": "page-smoke",
+      "area": "studio",
+      "description": "The outreach route renders the peer-DM hero with the headline, CTAs, and KPI cards shown in the studio landing design."
+    },
+    {
+      "id": "studio-outreach-create-step-one-layout",
+      "addedOn": "2026-04-03",
+      "file": "tests/app/studio-outreach.page.dom.test.tsx",
+      "layer": "page-smoke",
+      "area": "studio",
+      "description": "The outreach create route starts with a two-column step-one layout that combines the reused audience picker and a tabbed outreach-message composer."
+    },
+    {
+      "id": "studio-outreach-create-step-two-pricing-summary",
+      "addedOn": "2026-04-03",
+      "file": "tests/app/studio-outreach.page.dom.test.tsx",
+      "layer": "page-smoke",
+      "area": "studio",
+      "description": "Once recipients and a message are set, the outreach create flow shows the recipient count, outreach pricing, 10% service fee, and full total on step two."
+    },
+    {
+      "id": "subscription-page-signin-gate",
+      "addedOn": "2026-03-22",
+      "file": "tests/app/subscription.page.dom.test.tsx",
+      "layer": "page-smoke",
+      "area": "subscription",
+      "description": "The subscription page shows the sign-in gate and invokes login when the user is unauthenticated."
+    },
+    {
+      "id": "subscription-page-success-toast",
+      "addedOn": "2026-03-22",
+      "file": "tests/app/subscription.page.dom.test.tsx",
+      "layer": "page-smoke",
+      "area": "subscription",
+      "description": "The subscription page consumes success query params, refreshes the user, and raises a success toast."
+    },
+    {
+      "id": "target-users-kpi-gap-actions",
+      "addedOn": "2026-03-23",
+      "file": "tests/app/target-users.page.dom.test.tsx",
+      "layer": "page-smoke",
+      "area": "target-users",
+      "description": "The ICP Coverage page keeps one primary next-action CTA and updates that CTA when the selected ranked action changes."
+    },
+    {
+      "id": "new-header-theme-toggle-respects-resolved-theme",
+      "addedOn": "2026-03-28",
+      "file": "tests/components/new-header-theme.test.ts",
+      "layer": "component-unit",
+      "area": "header",
+      "description": "The header theme toggle label and next mode follow the resolved active theme so dark system mode offers a switch to light mode."
+    },
+    {
+      "id": "action-campaigns-unlimited-limit-does-not-block",
+      "addedOn": "2026-03-24",
+      "file": "tests/features/action-campaigns/limits.test.ts",
+      "layer": "feature-unit",
+      "area": "action-campaigns",
+      "description": "Action campaign limit logic treats zero or missing max_actions_per_user values as unlimited instead of blocking the campaign card."
+    },
+    {
+      "id": "action-campaigns-unlimited-limit-keeps-remaining-open-after-execute",
+      "addedOn": "2026-03-24",
+      "file": "tests/features/action-campaigns/limits.test.ts",
+      "layer": "feature-unit",
+      "area": "action-campaigns",
+      "description": "Optimistic action-campaign updates keep unlimited campaigns open by preserving a null remaining-actions value after each execute."
+    },
+    {
+      "id": "schedule-all-result-data-empty-array",
+      "addedOn": "2026-03-27",
+      "file": "tests/features/action-campaigns/schedule-all-result-data.test.ts",
+      "layer": "feature-unit",
+      "area": "action-campaigns",
+      "description": "Schedule-all payload parsing omits recipient_handles when the backend sends an empty array."
+    },
+    {
+      "id": "schedule-all-result-data-objects",
+      "addedOn": "2026-03-27",
+      "file": "tests/features/action-campaigns/schedule-all-result-data.test.ts",
+      "layer": "feature-unit",
+      "area": "action-campaigns",
+      "description": "Schedule-all payload parsing maps object-shaped handle entries via author_handle and related fields."
+    },
+    {
+      "id": "schedule-all-result-data-strings",
+      "addedOn": "2026-03-27",
+      "file": "tests/features/action-campaigns/schedule-all-result-data.test.ts",
+      "layer": "feature-unit",
+      "area": "action-campaigns",
+      "description": "Schedule-all success payload parsing extracts job_id, scheduled_count, and string recipient_handles arrays."
+    },
+    {
+      "id": "agent-chat-dialog-auto-resubmits-after-tool-results",
+      "addedOn": "2026-03-30",
+      "file": "tests/features/agent/agent-chat-dialog.test.tsx",
+      "layer": "feature-unit",
+      "area": "agent",
+      "description": ""
+    },
+    {
+      "id": "agent-chat-dialog-does-not-list-empty-placeholder-sessions",
+      "addedOn": "2026-03-28",
+      "file": "tests/features/agent/agent-chat-dialog.test.tsx",
+      "layer": "feature-ui",
+      "area": "agent",
+      "description": "The agent dialog removes empty placeholder sessions from the rail and does not persist a blank New Chat row before any message content exists."
+    },
+    {
+      "id": "agent-chat-dialog-keeps-current-session-workflow",
+      "addedOn": "2026-03-27",
+      "file": "tests/features/agent/agent-chat-dialog.test.tsx",
+      "layer": "feature-ui",
+      "area": "agent",
+      "description": "The agent chat dialog restores saved sessions through the session store without changing the current chat workflow."
+    },
+    {
+      "id": "agent-chat-dialog-renders-ai-elements-assistant-flow",
+      "addedOn": "2026-03-30",
+      "file": "tests/features/agent/agent-chat-dialog.test.tsx",
+      "layer": "feature-unit",
+      "area": "agent",
+      "description": ""
+    },
+    {
+      "id": "agent-chat-dialog-renders-tool-only-response-inline",
+      "addedOn": "2026-03-30",
+      "file": "tests/features/agent/agent-chat-dialog.test.tsx",
+      "layer": "feature-unit",
+      "area": "agent",
+      "description": ""
+    },
+    {
+      "id": "agent-chat-entry-click-routes-to-agents-page",
+      "addedOn": "2026-03-27",
+      "file": "tests/features/agent/agent-chat-entry.test.tsx",
+      "layer": "feature-unit",
+      "area": "agents",
+      "description": "The Ask AI header trigger routes users into the full /agents page instead of opening an inline overlay."
+    },
+    {
+      "id": "agent-chat-entry-shortcut-routes-to-agents-page",
+      "addedOn": "2026-03-27",
+      "file": "tests/features/agent/agent-chat-entry.test.tsx",
+      "layer": "feature-unit",
+      "area": "agents",
+      "description": "The Ask AI keyboard shortcut routes users into the full /agents page instead of toggling a local chat dialog."
+    },
+    {
+      "id": "agent-chat-route-saved-list-tool-choice",
+      "addedOn": "2026-03-27",
+      "file": "tests/features/agent/agent-chat-route.test.ts",
+      "layer": "backend-contract",
+      "area": "agent",
+      "description": "The agent chat route deterministically forces the DM draft tool when the user asks to message people in a saved list."
+    },
+    {
+      "id": "agent-chat-route-smart-follower-tool-choice",
+      "addedOn": "2026-03-30",
+      "file": "tests/features/agent/agent-chat-route.test.ts",
+      "layer": "feature-unit",
+      "area": "agent",
+      "description": ""
+    },
+    {
+      "id": "agent-chat-route-stream-error-shape",
+      "addedOn": "2026-03-26",
+      "file": "tests/features/agent/agent-chat-route.test.ts",
+      "layer": "backend-contract",
+      "area": "agent",
+      "description": "The agent chat route returns the AI transport errorText shape when stream setup fails before UI streaming starts."
+    },
+    {
+      "id": "agent-route-streams-tool-loop-agent-ui-messages",
+      "addedOn": "2026-03-27",
+      "file": "tests/features/agent/agent-chat-route.test.ts",
+      "layer": "route-contract",
+      "area": "agent",
+      "description": "The agent chat route forwards UI messages and request-scoped options into the ToolLoopAgent stream response."
+    },
+    {
+      "id": "agent-route-strips-unknown-tool-parts-before-streaming",
+      "addedOn": "2026-03-27",
+      "file": "tests/features/agent/agent-chat-route.test.ts",
+      "layer": "route-contract",
+      "area": "agent",
+      "description": "The agent chat route drops malformed stored tool parts before replaying message history into the ToolLoopAgent."
+    },
+    {
+      "id": "agent-smart-followers-dm-draft-high-volume-warning",
+      "addedOn": "2026-03-27",
+      "file": "tests/features/agent/agent-dm-draft-batch-card.test.tsx",
+      "layer": "feature-unit",
+      "area": "agent",
+      "description": "The follower draft card surfaces the exact over-100 warning when a high-volume DM batch is prepared."
+    },
+    {
+      "id": "agent-smart-followers-dm-draft-reject-before-send",
+      "addedOn": "2026-03-26",
+      "file": "tests/features/agent/agent-dm-draft-batch-card.test.tsx",
+      "layer": "feature-unit",
+      "area": "agent",
+      "description": "The follower draft card can be rejected before any DM job is created, leaving the send path untouched."
+    },
+    {
+      "id": "agent-smart-followers-dm-draft-send-reject-actions",
+      "addedOn": "2026-03-26",
+      "file": "tests/features/agent/agent-dm-draft-batch-card.test.tsx",
+      "layer": "feature-unit",
+      "area": "agent",
+      "description": "The follower draft card sends through the existing bulk DM path only after user approval and allows the user to reject the draft."
+    },
+    {
+      "id": "agent-session-store-accepts-json-created-at-values",
+      "addedOn": "2026-03-27",
+      "file": "tests/features/agent/agent-session-store.test.ts",
+      "layer": "feature-unit",
+      "area": "agent",
+      "description": "Session history sanitization accepts JSON-string createdAt values so reopened chats can replay stored messages."
+    },
+    {
+      "id": "agent-session-store-drops-unknown-tool-parts",
+      "addedOn": "2026-03-27",
+      "file": "tests/features/agent/agent-session-store.test.ts",
+      "layer": "feature-unit",
+      "area": "agent",
+      "description": "Malformed or non-terminal tool parts are stripped from persisted agent history so broken tool calls do not poison future turns."
+    },
+    {
+      "id": "agent-session-store-local-roundtrip",
+      "addedOn": "2026-03-27",
+      "file": "tests/features/agent/agent-session-store.test.ts",
+      "layer": "feature-unit",
+      "area": "agent",
+      "description": "The local agent session store supports save, list, load, and delete operations for chat sessions."
+    },
+    {
+      "id": "agent-session-store-preserves-tool-parts",
+      "addedOn": "2026-03-27",
+      "file": "tests/features/agent/agent-session-store.test.ts",
+      "layer": "feature-unit",
+      "area": "agent",
+      "description": "Agent session serialization preserves step-start and tool invocation parts across reloads."
+    },
+    {
+      "id": "agent-session-store-prunes-empty-placeholder-sessions",
+      "addedOn": "2026-03-28",
+      "file": "tests/features/agent/agent-session-store.test.ts",
+      "layer": "feature-unit",
+      "area": "agent",
+      "description": "Local agent session persistence prunes blank New Chat placeholders and only keeps sessions with saved message content."
+    },
+    {
+      "id": "agent-session-store-title-derived-from-first-user-message",
+      "addedOn": "2026-03-27",
+      "file": "tests/features/agent/agent-session-store.test.ts",
+      "layer": "feature-unit",
+      "area": "agent",
+      "description": "Agent session titles remain derived from the first user message text."
+    },
+    {
+      "id": "agent-tool-result-card-follower-quality",
+      "addedOn": "2026-03-30",
+      "file": "tests/features/agent/agent-tool-result-card.test.tsx",
+      "layer": "feature-unit",
+      "area": "agent",
+      "description": ""
+    },
+    {
+      "id": "agent-tool-result-card-follower-quality-summary",
+      "addedOn": "2026-03-30",
+      "file": "tests/features/agent/agent-tool-result-card.test.tsx",
+      "layer": "feature-unit",
+      "area": "agent",
+      "description": ""
+    },
+    {
+      "id": "ai-elements-lab-inline-mode-omits-page-chrome",
+      "addedOn": "2026-03-27",
+      "file": "tests/features/agent/ai-elements-lab.test.tsx",
+      "layer": "feature-ui",
+      "area": "agent",
+      "description": "The inline AI elements showcase reuses the full component inventory without the standalone lab page controls."
+    },
+    {
+      "id": "ai-elements-lab-renders-all-component-badges",
+      "addedOn": "2026-03-27",
+      "file": "tests/features/agent/ai-elements-lab.test.tsx",
+      "layer": "feature-ui",
+      "area": "agent",
+      "description": "The dedicated AI elements lab renders badges for every covered ai-elements primitive so the hardcoded manual QA surface stays complete."
+    },
+    {
+      "id": "agent-forced-tool-choice-keeps-dm-flow-for-investor-followup",
+      "addedOn": "2026-03-28",
+      "file": "tests/features/agent/dopamyn-agent.test.ts",
+      "layer": "feature-unit",
+      "area": "agent",
+      "description": "The agent forces the DM draft tool for investor-targeting follow-ups before the first model action in the turn."
+    },
+    {
+      "id": "agent-observability-emits-request-and-step-metadata",
+      "addedOn": "2026-03-27",
+      "file": "tests/features/agent/dopamyn-agent.test.ts",
+      "layer": "feature-unit",
+      "area": "agent",
+      "description": "The agent call configuration attaches request, session, and user metadata to telemetry settings."
+    },
+    {
+      "id": "agent-prepare-call-builds-request-scoped-tools",
+      "addedOn": "2026-03-27",
+      "file": "tests/features/agent/dopamyn-agent.test.ts",
+      "layer": "feature-unit",
+      "area": "agent",
+      "description": "The Dopamyn agent builds request-scoped tools that honor the forwarded auth header for protected actions."
+    },
+    {
+      "id": "agent-prepare-call-injects-runtime-context-into-instructions",
+      "addedOn": "2026-03-27",
+      "file": "tests/features/agent/dopamyn-agent.test.ts",
+      "layer": "feature-unit",
+      "area": "agent",
+      "description": "The Dopamyn agent instructions include the current user profile and account context for each request."
+    },
+    {
+      "id": "agent-prepare-step-disables-write-tool-follow-up-chains",
+      "addedOn": "2026-03-27",
+      "file": "tests/features/agent/dopamyn-agent.test.ts",
+      "layer": "feature-unit",
+      "area": "agent",
+      "description": "After a successful guarded write tool call, the agent disables further write-tool chaining and falls back to summarization-safe tools."
+    },
+    {
+      "id": "agent-prepare-step-forces-smart-follower-dm-drafts",
+      "addedOn": "2026-03-27",
+      "file": "tests/features/agent/dopamyn-agent.test.ts",
+      "layer": "feature-unit",
+      "area": "agent",
+      "description": "Follower outreach prompts deterministically force the smart-follower DM draft tool on the first agent step."
+    },
+    {
+      "id": "agent-prepare-step-keeps-dm-draft-flow-across-clarification-turn",
+      "addedOn": "2026-03-28",
+      "file": "tests/features/agent/dopamyn-agent.test.ts",
+      "layer": "feature-unit",
+      "area": "agent",
+      "description": "The agent keeps the DM draft routing active when the user answers audience-targeting follow-up questions for an earlier outreach request."
+    },
+    {
+      "id": "agent-prepare-step-keeps-dm-draft-flow-across-split-clarification-turn",
+      "addedOn": "2026-03-28",
+      "file": "tests/features/agent/dopamyn-agent.test.ts",
+      "layer": "feature-unit",
+      "area": "agent",
+      "description": "The agent keeps the DM draft routing active when the assistant asks for audience split and campaign clarification before drafting outreach."
+    },
+    {
+      "id": "hardcoded-ui-elements-normalizes-typed-prompt-variants",
+      "addedOn": "2026-03-27",
+      "file": "tests/features/agent/hardcoded-ui-elements.test.ts",
+      "layer": "feature-unit",
+      "area": "agent",
+      "description": "The hardcoded AI-elements replay accepts normalized typed prompt variants such as gonzo rocks with extra punctuation."
+    },
+    {
+      "id": "hardcoded-ui-elements-prompts-match-aliases",
+      "addedOn": "2026-03-27",
+      "file": "tests/features/agent/hardcoded-ui-elements.test.ts",
+      "layer": "feature-unit",
+      "area": "agent",
+      "description": "The local hardcoded AI-elements replay accepts every configured alias prompt in a case-insensitive way."
+    },
+    {
+      "id": "hardcoded-ui-elements-staging-host-allowed-in-production-builds",
+      "addedOn": "2026-03-27",
+      "file": "tests/features/agent/hardcoded-ui-elements.test.ts",
+      "layer": "feature-unit",
+      "area": "agent",
+      "description": "The hardcoded AI-elements replay remains enabled on the staging host even when the app is running a production build."
+    },
+    {
+      "id": "hardcoded-ui-elements-transcript-builds-staged-assistant-parts",
+      "addedOn": "2026-03-27",
+      "file": "tests/features/agent/hardcoded-ui-elements.test.ts",
+      "layer": "feature-unit",
+      "area": "agent",
+      "description": "The hardcoded AI-elements replay transcript keeps its staged assistant tool and text parts deterministic for inline playback."
+    },
+    {
+      "id": "agent-intent-router-fallback-preserves-dm-draft",
+      "addedOn": "2026-03-28",
+      "file": "tests/features/agent/intent-router.test.ts",
+      "layer": "feature-unit",
+      "area": "agent",
+      "description": "When structured intent generation fails, the intent router falls back to DM draft routing for clear outreach requests."
+    },
+    {
+      "id": "agent-intent-router-resolves-dm-draft-workflow",
+      "addedOn": "2026-03-28",
+      "file": "tests/features/agent/intent-router.test.ts",
+      "layer": "feature-unit",
+      "area": "agent",
+      "description": "The structured intent router classifies discovery-plus-outreach requests into the DM draft workflow."
+    },
+    {
+      "id": "agent-dm-draft-accepts-null-optional-inputs",
+      "addedOn": "2026-03-27",
+      "file": "tests/features/agent/prepare-smart-follower-dm-drafts.test.ts",
+      "layer": "feature-unit",
+      "area": "agent",
+      "description": "The DM draft tool accepts null for unused optional string inputs in model-generated tool calls."
+    },
+    {
+      "id": "agent-dm-draft-directory-ignores-quality-score-filters",
+      "addedOn": "2026-03-27",
+      "file": "tests/features/agent/prepare-smart-follower-dm-drafts.test.ts",
+      "layer": "feature-unit",
+      "area": "agent",
+      "description": "The DM draft tool removes quality-score filters from directory recipient lookups and sorts the results by follower count instead."
+    },
+    {
+      "id": "agent-dm-draft-explicit-handles",
+      "addedOn": "2026-03-27",
+      "file": "tests/features/agent/prepare-smart-follower-dm-drafts.test.ts",
+      "layer": "feature-unit",
+      "area": "agent",
+      "description": "The DM draft tool accepts exact X handles, normalizes and deduplicates them, and drafts the shared outreach message without running recipient discovery."
+    },
+    {
+      "id": "agent-dm-draft-fails-when-generation-returns-empty",
+      "addedOn": "2026-03-28",
+      "file": "tests/features/agent/prepare-smart-follower-dm-drafts.test.ts",
+      "layer": "feature-unit",
+      "area": "agent",
+      "description": "The DM draft tool returns an explicit error instead of generic fallback copy when message generation returns no text."
+    },
+    {
+      "id": "agent-dm-draft-generates-from-user-hints",
+      "addedOn": "2026-03-27",
+      "file": "tests/features/agent/prepare-smart-follower-dm-drafts.test.ts",
+      "layer": "feature-unit",
+      "area": "agent",
+      "description": "The DM draft tool includes user messaging hints in the generation prompt when drafting a shared DM template."
+    },
+    {
+      "id": "agent-dm-draft-limit-clamps-to-500",
+      "addedOn": "2026-03-27",
+      "file": "tests/features/agent/prepare-smart-follower-dm-drafts.test.ts",
+      "layer": "feature-unit",
+      "area": "agent",
+      "description": "The DM draft tool caps requests above 500 down to the 500-recipient maximum and emits the over-100 warning."
+    },
+    {
+      "id": "agent-dm-draft-limit-requires-explicit-count",
+      "addedOn": "2026-03-27",
+      "file": "tests/features/agent/prepare-smart-follower-dm-drafts.test.ts",
+      "layer": "feature-unit",
+      "area": "agent",
+      "description": "The DM draft tool refuses to prepare a batch until the user explicitly says how many DMs to prepare."
+    },
+    {
+      "id": "agent-dm-draft-saved-list-by-name",
+      "addedOn": "2026-03-27",
+      "file": "tests/features/agent/prepare-smart-follower-dm-drafts.test.ts",
+      "layer": "feature-unit",
+      "area": "agent",
+      "description": "The DM draft tool can resolve a saved list by name, fetch its members, and prepare the shared DM batch for that saved audience."
+    },
+    {
+      "id": "agent-dm-draft-smart-followers-source",
+      "addedOn": "2026-03-27",
+      "file": "tests/features/agent/prepare-smart-follower-dm-drafts.test.ts",
+      "layer": "feature-unit",
+      "area": "agent",
+      "description": "The DM draft tool can target the user's smart followers by calling the follower list endpoint with the smart segment and smart-desc sorting."
+    },
+    {
+      "id": "agent-dm-draft-surfaces-readable-generation-errors",
+      "addedOn": "2026-03-28",
+      "file": "tests/features/agent/prepare-smart-follower-dm-drafts.test.ts",
+      "layer": "feature-unit",
+      "area": "agent",
+      "description": "The DM draft tool surfaces nested backend generation failures as readable text instead of stringifying them as object placeholders."
+    },
+    {
+      "id": "agent-dm-draft-uses-user-template",
+      "addedOn": "2026-03-27",
+      "file": "tests/features/agent/prepare-smart-follower-dm-drafts.test.ts",
+      "layer": "feature-unit",
+      "area": "agent",
+      "description": "The DM draft tool uses an explicit user-provided message template directly and skips template generation."
+    },
+    {
+      "id": "agent-generic-dm-draft-directory-filters",
+      "addedOn": "2026-03-27",
+      "file": "tests/features/agent/prepare-smart-follower-dm-drafts.test.ts",
+      "layer": "feature-unit",
+      "area": "agent",
+      "description": "The DM draft tool resolves recipients from directory-style filters and drafts one shared message for the matched audience."
+    },
+    {
+      "id": "agent-smart-followers-dm-draft-default-objective",
+      "addedOn": "2026-03-26",
+      "file": "tests/features/agent/prepare-smart-follower-dm-drafts.test.ts",
+      "layer": "feature-unit",
+      "area": "agent",
+      "description": "Follower DM draft preparation still returns a reviewable draft batch when the user only gives a short prompt and no explicit outreach objective."
+    },
+    {
+      "id": "agent-smart-followers-dm-draft-top-20",
+      "addedOn": "2026-03-26",
+      "file": "tests/features/agent/prepare-smart-follower-dm-drafts.test.ts",
+      "layer": "feature-unit",
+      "area": "agent",
+      "description": "Follower DM draft preparation resolves the current handle, pulls the top 20 followers, and returns a single shared DM template for review."
+    },
+    {
+      "id": "agent-search-audience-tool-accepts-short-id-alias",
+      "addedOn": "2026-03-28",
+      "file": "tests/features/agent/search-audience-tool.test.ts",
+      "layer": "feature-unit",
+      "area": "agent",
+      "description": "The saved-list lookup tool accepts short_id-only model outputs and synthesizes a usable summary for navigation."
+    },
+    {
+      "id": "agent-search-common-followers-tool-accepts-array-filters",
+      "addedOn": "2026-03-27",
+      "file": "tests/features/agent/search-common-followers-tool.test.ts",
+      "layer": "feature-unit",
+      "area": "agent",
+      "description": "The common-followers tool accepts array-style filter rules and normalizes them into common-followers query params."
+    },
+    {
+      "id": "agent-search-common-followers-tool-preserves-flat-filter-maps",
+      "addedOn": "2026-03-27",
+      "file": "tests/features/agent/search-common-followers-tool.test.ts",
+      "layer": "feature-unit",
+      "area": "agent",
+      "description": "The common-followers tool keeps legacy flat filter maps working while coercing primitive values into query-safe strings."
+    },
+    {
+      "id": "agent-system-prompt-smart-follower-dm-routing",
+      "addedOn": "2026-03-26",
+      "file": "tests/features/agent/system-prompt.test.ts",
+      "layer": "feature-unit",
+      "area": "agent",
+      "description": "The agent system prompt explicitly routes filtered-audience DM requests into the reviewable draft-batch tool instead of plain content generation."
+    },
+    {
+      "id": "audiences-create-list-launch-href-includes-origin",
+      "addedOn": "2026-03-24",
+      "file": "tests/features/audiences/new-list-launch.test.ts",
+      "layer": "feature-unit",
+      "area": "audiences",
+      "description": "Create-list launch URLs include the current route as an encoded origin so the modal can return users to their prior page."
+    },
+    {
+      "id": "audiences-create-list-origin-sanitization",
+      "addedOn": "2026-03-24",
+      "file": "tests/features/audiences/new-list-launch.test.ts",
+      "layer": "feature-unit",
+      "area": "audiences",
+      "description": "Create-list origin resolution strips overlay params and rejects unsafe external origins before redirecting on cancel."
+    },
+    {
+      "id": "audiences-sidebar-expansion-default-collapsed",
+      "addedOn": "2026-03-24",
+      "file": "tests/features/audiences/sidebar-saved-lists.test.ts",
+      "layer": "feature-unit",
+      "area": "audiences",
+      "description": "Sidebar expansion state defaults to collapsed for sections and expandable child groups on first load."
+    },
+    {
+      "id": "audiences-sidebar-expansion-preserves-existing-toggles",
+      "addedOn": "2026-03-24",
+      "file": "tests/features/audiences/sidebar-saved-lists.test.ts",
+      "layer": "feature-unit",
+      "area": "audiences",
+      "description": "Sidebar expansion state rebuilding preserves sections the user has already manually expanded."
+    },
+    {
+      "id": "audiences-sidebar-pinned-preview-only-for-collapsed-saved-by-you",
+      "addedOn": "2026-03-24",
+      "file": "tests/features/audiences/sidebar-saved-lists.test.ts",
+      "layer": "feature-unit",
+      "area": "audiences",
+      "description": "Pinned saved lists preview appears only for the collapsed Saved by You section and excludes unpinned items."
+    },
+    {
+      "id": "audiences-sidebar-show-all-label-includes-total-saved-list-count",
+      "addedOn": "2026-03-24",
+      "file": "tests/features/audiences/sidebar-saved-lists.test.ts",
+      "layer": "feature-unit",
+      "area": "audiences",
+      "description": "Show-all control label includes the total number of saved lists."
+    },
+    {
+      "id": "campaigns-action-filter-default-all-actions",
+      "addedOn": "2026-03-24",
+      "file": "tests/features/campaign/action-filter.test.ts",
+      "layer": "feature-unit",
+      "area": "campaign",
+      "description": "Campaign action filtering returns all campaigns when the action filter is unset or all."
+    },
+    {
+      "id": "campaigns-action-filter-dm-action-match",
+      "addedOn": "2026-03-24",
+      "file": "tests/features/campaign/action-filter.test.ts",
+      "layer": "feature-unit",
+      "area": "campaign",
+      "description": "Campaign action filtering includes campaigns marked with dm_service when DM action is selected."
+    },
+    {
+      "id": "campaigns-action-filter-reply-action-match",
+      "addedOn": "2026-03-24",
+      "file": "tests/features/campaign/action-filter.test.ts",
+      "layer": "feature-unit",
+      "area": "campaign",
+      "description": "Campaign action filtering includes campaigns with reply/reply_or_quote tasks when Reply action is selected."
+    },
+    {
+      "id": "campaigns-ends-in-countdown-ended-state",
+      "addedOn": "2026-03-25",
+      "file": "tests/features/campaign/countdown.test.ts",
+      "layer": "feature-unit",
+      "area": "campaign",
+      "description": "Countdown labels resolve to Ended when the campaign deadline has already passed."
+    },
+    {
+      "id": "campaigns-ends-in-countdown-hours-and-minutes",
+      "addedOn": "2026-03-25",
+      "file": "tests/features/campaign/countdown.test.ts",
+      "layer": "feature-unit",
+      "area": "campaign",
+      "description": "Active campaign countdown labels display hour and minute precision for longer-running campaigns."
+    },
+    {
+      "id": "campaigns-ends-in-countdown-minutes-and-seconds",
+      "addedOn": "2026-03-25",
+      "file": "tests/features/campaign/countdown.test.ts",
+      "layer": "feature-unit",
+      "area": "campaign",
+      "description": "Active campaign countdown labels show minute and second precision near campaign end."
+    },
+    {
+      "id": "campaign-dm-service-omits-max-actions-limit",
+      "addedOn": "2026-03-24",
+      "file": "tests/features/campaign/dm-service.test.ts",
+      "layer": "feature-unit",
+      "area": "campaign",
+      "description": "DM service campaign payloads omit max_actions_per_user so action campaigns are created without a frontend-imposed participation cap."
+    },
+    {
+      "id": "common-followers-handle-csv-header-and-dedupe",
+      "addedOn": "2026-03-22",
+      "file": "tests/features/common-followers/handle-csv.test.ts",
+      "layer": "feature-unit",
+      "area": "common-followers",
+      "description": "CSV parsing honors handle headers, normalizes URLs and @handles, and deduplicates repeated rows."
+    },
+    {
+      "id": "common-followers-handle-csv-invalid-rows",
+      "addedOn": "2026-03-22",
+      "file": "tests/features/common-followers/handle-csv.test.ts",
+      "layer": "feature-unit",
+      "area": "common-followers",
+      "description": "CSV parsing counts invalid rows without dropping valid handles from the same upload."
+    },
+    {
+      "id": "directory-api-auth-required-error",
+      "addedOn": "2026-03-22",
+      "file": "tests/features/directory/api-auth.test.ts",
+      "layer": "feature-unit",
+      "area": "directory",
+      "description": "Directory API helpers raise a dedicated missing-session error so directory pages can fail fast instead of staying in a loading skeleton."
+    },
+    {
+      "id": "directory-api-auth-retry-policy",
+      "addedOn": "2026-03-22",
+      "file": "tests/features/directory/api-auth.test.ts",
+      "layer": "feature-unit",
+      "area": "directory",
+      "description": "Directory API retries stop immediately for authentication failures and allow only a single retry for non-auth upstream errors."
+    },
+    {
+      "id": "directory-assistant-catalog-ignores-malformed-events",
+      "addedOn": "2026-03-26",
+      "file": "tests/features/directory/assistant-catalog.test.ts",
+      "layer": "feature-unit",
+      "area": "directory",
+      "description": "Malformed event and mega-event rows are ignored so partial upstream payload corruption does not collapse the assistant catalog."
+    },
+    {
+      "id": "directory-assistant-catalog-merges-filter-options",
+      "addedOn": "2026-03-26",
+      "file": "tests/features/directory/assistant-catalog.test.ts",
+      "layer": "feature-unit",
+      "area": "directory",
+      "description": "The assistant catalog merges common-followers and event filter payloads into the live options sent to the agent chat and search tools."
+    },
+    {
+      "id": "directory-assistant-catalog-static-only-is-not-usable",
+      "addedOn": "2026-03-26",
+      "file": "tests/features/directory/assistant-catalog.test.ts",
+      "layer": "feature-unit",
+      "area": "directory",
+      "description": "Static fallback-only options do not count as a usable assistant catalog, so the live loader keeps retrying instead of accepting an empty dynamic catalog."
+    },
+    {
+      "id": "directory-assistant-href-targets-results-view",
+      "addedOn": "2026-03-24",
+      "file": "tests/features/directory/assistant-shared.test.ts",
+      "layer": "feature-unit",
+      "area": "directory",
+      "description": "Assistant-built directory searches open the results route so the generated filters actually render in the directory UI."
+    },
+    {
+      "id": "directory-chat-filter-route-missing-query",
+      "addedOn": "2026-03-28",
+      "file": "tests/features/directory/chat-filter-route.test.ts",
+      "layer": "backend-contract",
+      "area": "directory",
+      "description": "The directory chat-filter route returns 400 when the user submits an empty natural-language query."
+    },
+    {
+      "id": "directory-chat-filter-route-rejects-field-level-catalog-gaps",
+      "addedOn": "2026-03-28",
+      "file": "tests/features/directory/chat-filter-route.test.ts",
+      "layer": "backend-contract",
+      "area": "directory",
+      "description": "The directory chat-filter route rejects strict categorical filters when the requested field catalog is unavailable."
+    },
+    {
+      "id": "directory-chat-filter-route-rejects-hidden-fields",
+      "addedOn": "2026-03-28",
+      "file": "tests/features/directory/chat-filter-route.test.ts",
+      "layer": "backend-contract",
+      "area": "directory",
+      "description": "The directory chat-filter route rejects generated filters for fields that are not exposed to assistant-driven directory search."
+    },
+    {
+      "id": "directory-companies-backend-total-count",
+      "addedOn": "2026-03-23",
+      "file": "tests/features/directory/companies-view.test.tsx",
+      "layer": "page-smoke",
+      "area": "directory",
+      "description": "The companies directory view uses the backend directory query and total_count directly instead of client-filtering rows and deriving a partial count."
+    },
+    {
+      "id": "directory-query-validation-max-depth",
+      "addedOn": "2026-03-22",
+      "file": "tests/features/directory/query-engine/validation.test.ts",
+      "layer": "backend-contract",
+      "area": "directory-query-engine",
+      "description": "Nested filter groups deeper than the supported maximum are rejected."
+    },
+    {
+      "id": "directory-query-validation-missing-dependency",
+      "addedOn": "2026-03-22",
+      "file": "tests/features/directory/query-engine/validation.test.ts",
+      "layer": "backend-contract",
+      "area": "directory-query-engine",
+      "description": "Dependent fields are rejected unless their prerequisite field is also active."
+    },
+    {
+      "id": "directory-query-validation-numeric-bounds",
+      "addedOn": "2026-03-22",
+      "file": "tests/features/directory/query-engine/validation.test.ts",
+      "layer": "backend-contract",
+      "area": "directory-query-engine",
+      "description": "Numeric validators reject inverted bounds and percentage values outside 0-100."
+    },
+    {
+      "id": "directory-query-validation-reference-account",
+      "addedOn": "2026-03-22",
+      "file": "tests/features/directory/query-engine/validation.test.ts",
+      "layer": "backend-contract",
+      "area": "directory-query-engine",
+      "description": "Reference-account filters fail validation when the payload omits a reference account id."
+    },
+    {
+      "id": "directory-query-validation-valid-payload",
+      "addedOn": "2026-03-22",
+      "file": "tests/features/directory/query-engine/validation.test.ts",
+      "layer": "backend-contract",
+      "area": "directory-query-engine",
+      "description": "Valid query payloads pass structural and semantic validation."
+    },
+    {
+      "id": "directory-search-tool-drops-speculative-assumptions",
+      "addedOn": "2026-03-26",
+      "file": "tests/features/directory/search-directory-tool.test.ts",
+      "layer": "feature-unit",
+      "area": "directory",
+      "description": "Speculative model assumptions are stripped from successful directory tool responses so only tool-generated broadening notes remain visible."
+    },
+    {
+      "id": "directory-search-tool-rejects-field-level-catalog-gaps",
+      "addedOn": "2026-03-28",
+      "file": "tests/features/directory/search-directory-tool.test.ts",
+      "layer": "feature-unit",
+      "area": "directory",
+      "description": "The directory search tool rejects strict categorical filters when that field's catalog is missing even if other dynamic catalogs loaded."
+    },
+    {
+      "id": "directory-search-tool-rejects-hidden-fields",
+      "addedOn": "2026-03-28",
+      "file": "tests/features/directory/search-directory-tool.test.ts",
+      "layer": "feature-unit",
+      "area": "directory",
+      "description": "The directory search tool rejects hidden fields that are outside the assistant-exposed directory surface."
+    },
+    {
+      "id": "directory-search-tool-rejects-missing-tags-catalog",
+      "addedOn": "2026-03-26",
+      "file": "tests/features/directory/search-directory-tool.test.ts",
+      "layer": "feature-unit",
+      "area": "directory",
+      "description": "The directory search tool rejects tag filters when the dynamic tags catalog is unavailable so the agent does not guess unsupported categorical values."
+    },
+    {
+      "id": "directory-search-tool-rejects-unsupported-catalog-values",
+      "addedOn": "2026-03-26",
+      "file": "tests/features/directory/search-directory-tool.test.ts",
+      "layer": "feature-unit",
+      "area": "directory",
+      "description": "The agent directory search tool rejects categorical values that are not present in the current catalog instead of silently broadening the request."
+    },
+    {
+      "id": "events-country-flag-explicit-country",
+      "addedOn": "2026-03-22",
+      "file": "tests/features/events/countryFlag.test.ts",
+      "layer": "feature-unit",
+      "area": "events",
+      "description": "Country names and alpha-2 codes resolve to the expected flag emoji."
+    },
+    {
+      "id": "events-country-flag-location-fallback",
+      "addedOn": "2026-03-22",
+      "file": "tests/features/events/countryFlag.test.ts",
+      "layer": "feature-unit",
+      "area": "events",
+      "description": "When country is missing, mapped cities still resolve to a country flag."
+    },
+    {
+      "id": "profile-dna-model-priority-gap",
+      "addedOn": "2026-03-24",
+      "file": "tests/features/profile-dna/model.test.ts",
+      "layer": "feature-unit",
+      "area": "profile-dna",
+      "description": "Profile DNA synthesis prioritizes missing persona, market, and audience context when the profile is still thin."
+    },
+    {
+      "id": "profile-dna-model-ready-execution",
+      "addedOn": "2026-03-24",
+      "file": "tests/features/profile-dna/model.test.ts",
+      "layer": "feature-unit",
+      "area": "profile-dna",
+      "description": "Profile DNA synthesis marks richly populated profiles as ready for execution and surfaces a strong headline."
+    },
+    {
+      "id": "icp-coverage-actions-priority-and-steps",
+      "addedOn": "2026-03-25",
+      "file": "tests/features/profile-reports/icp-coverage.test.ts",
+      "layer": "feature-unit",
+      "area": "target-users",
+      "description": "ICP Coverage actions are sorted by computed priority and renumbered into a stable two-digit step sequence."
+    },
+    {
+      "id": "icp-coverage-blockers-derived-copy",
+      "addedOn": "2026-03-25",
+      "file": "tests/features/profile-reports/icp-coverage.test.ts",
+      "layer": "feature-unit",
+      "area": "target-users",
+      "description": "ICP Coverage blocker copy reflects the formatted coverage metrics produced by the snapshot stats."
+    },
+    {
+      "id": "icp-coverage-stats-clamp-invalid-rates",
+      "addedOn": "2026-03-25",
+      "file": "tests/features/profile-reports/icp-coverage.test.ts",
+      "layer": "feature-unit",
+      "area": "target-users",
+      "description": "ICP Coverage stats clamp invalid rate inputs and prevent negative untouched-account counts."
+    },
+    {
+      "id": "icp-coverage-stats-default-snapshot",
+      "addedOn": "2026-03-25",
+      "file": "tests/features/profile-reports/icp-coverage.test.ts",
+      "layer": "feature-unit",
+      "area": "target-users",
+      "description": "ICP Coverage stat outputs match the expected baseline rates and untouched-account gap for the default snapshot."
+    },
+    {
+      "id": "project-profile-summary-dopamyn-seed-stays-available",
+      "addedOn": "2026-03-27",
+      "file": "tests/features/project/profile-summary.test.ts",
+      "layer": "feature-unit",
+      "area": "project",
+      "description": "The Dopamyn seeded project summary remains available for the canonical dopamyn_fun handle."
+    },
+    {
+      "id": "project-profile-summary-unknown-handle-does-not-clone-dopamyn",
+      "addedOn": "2026-03-27",
+      "file": "tests/features/project/profile-summary.test.ts",
+      "layer": "feature-unit",
+      "area": "project",
+      "description": "Unknown Profile DNA handles get an empty public summary shell instead of inheriting Dopamyn's seeded project summary."
+    },
+    {
+      "id": "project-dna-api-normalizes-legacy-dossier-shape",
+      "addedOn": "2026-03-28",
+      "file": "tests/features/project/project-dna-api.test.ts",
+      "layer": "feature-unit",
+      "area": "project-dna",
+      "description": "The Project DNA adapter flattens the old backend dossier shape into the page model and preserves upstream source metadata."
+    },
+    {
+      "id": "project-dna-api-normalizes-service-summary",
+      "addedOn": "2026-03-26",
+      "file": "tests/features/project/project-dna-api.test.ts",
+      "layer": "feature-unit",
+      "area": "project-dna",
+      "description": "The Project DNA adapter normalizes the Railway payload into the frontend Profile DNA summary shape and preserves one_line_description."
+    },
+    {
+      "id": "project-dna-api-route-fetcher-uses-local-proxy",
+      "addedOn": "2026-03-26",
+      "file": "tests/features/project/project-dna-api.test.ts",
+      "layer": "feature-unit",
+      "area": "project-dna",
+      "description": "The client-side Project DNA fetcher requests the local Next API proxy route instead of calling Railway directly."
+    },
+    {
+      "id": "xdm-bulk-dm-audience-defaults-hide-personalization",
+      "addedOn": "2026-03-25",
+      "file": "tests/features/xdm/bulk-dm-dialog.test.tsx",
+      "layer": "feature-unit",
+      "area": "xdm",
+      "description": "The bulk DM audience flow auto-seeds Legend as the fallback for author and Twitter placeholders and no longer opens the personalization drawer."
+    },
+    {
+      "id": "lib-auth-error-core-phrases",
+      "addedOn": "2026-03-22",
+      "file": "tests/lib/auth-error.test.ts",
+      "layer": "global-backend",
+      "area": "auth",
+      "description": "Authentication error detection treats invalid credentials, missing auth, expired tokens, and HTTP 401 variants as auth failures."
+    },
+    {
+      "id": "lib-auth-error-empty-message",
+      "addedOn": "2026-03-22",
+      "file": "tests/lib/auth-error.test.ts",
+      "layer": "global-backend",
+      "area": "auth",
+      "description": "Authentication error detection returns false for empty or missing messages."
+    },
+    {
+      "id": "auth-environment-localhost-production-block",
+      "addedOn": "2026-03-22",
+      "file": "tests/lib/auth/environment.test.ts",
+      "layer": "global-backend",
+      "area": "auth",
+      "description": "Local auth is blocked when localhost is paired with a production Clerk publishable key, and allowed for test keys."
+    },
+    {
+      "id": "auth-environment-loopback-detection",
+      "addedOn": "2026-03-22",
+      "file": "tests/lib/auth/environment.test.ts",
+      "layer": "global-backend",
+      "area": "auth",
+      "description": "Local auth environment helpers recognize localhost and other loopback hostnames."
+    },
+    {
+      "id": "auth-environment-production-key-detection",
+      "addedOn": "2026-03-22",
+      "file": "tests/lib/auth/environment.test.ts",
+      "layer": "global-backend",
+      "area": "auth",
+      "description": "Auth environment helpers distinguish production Clerk publishable keys from test keys."
+    },
+    {
+      "id": "auth-middleware-directory-dev-bypass",
+      "addedOn": "2026-03-22",
+      "file": "tests/lib/auth/middleware-routes.test.ts",
+      "layer": "global-backend",
+      "area": "auth",
+      "description": "Directory routes bypass Clerk auth in local development so directory pages can be tested without being redirected back to the landing page."
+    },
+    {
+      "id": "auth-middleware-directory-prod-protected",
+      "addedOn": "2026-03-22",
+      "file": "tests/lib/auth/middleware-routes.test.ts",
+      "layer": "global-backend",
+      "area": "auth",
+      "description": "The dev-only directory auth bypass stays disabled outside development and does not exempt unrelated protected routes."
+    },
+    {
+      "id": "auth-middleware-profile-summary-public",
+      "addedOn": "2026-03-25",
+      "file": "tests/lib/auth/middleware-routes.test.ts",
+      "layer": "global-backend",
+      "area": "auth",
+      "description": "Profile summary routes remain auth-optional, including the legacy /profile-dna path, so users do not fall through to 404 during Clerk session instability."
+    },
+    {
+      "id": "auth-oauth-redirects-absolute-origin",
+      "addedOn": "2026-03-22",
+      "file": "tests/lib/auth/oauth-redirects.test.ts",
+      "layer": "global-backend",
+      "area": "auth",
+      "description": "OAuth sign-in uses absolute callback URLs based on the active browser origin so localhost returns to the local callback page instead of relying on relative redirect resolution."
+    },
+    {
+      "id": "auth-oauth-redirects-relative-fallback",
+      "addedOn": "2026-03-22",
+      "file": "tests/lib/auth/oauth-redirects.test.ts",
+      "layer": "global-backend",
+      "area": "auth",
+      "description": "OAuth redirect URL generation falls back to relative paths when no browser origin is available."
+    },
+    {
+      "id": "user-provider-retries-missing-clerk-token",
+      "addedOn": "2026-03-22",
+      "file": "tests/lib/auth/user-context.test.tsx",
+      "layer": "global-backend",
+      "area": "auth",
+      "description": "User bootstrap retries when Clerk reports an authenticated session before the session token is ready, then completes /api/auth/me once the token becomes available."
+    },
+    {
+      "id": "sidebar-nav-excludes-legacy-chat",
+      "addedOn": "2026-03-27",
+      "file": "tests/lib/sidebar-nav.test.ts",
+      "layer": "feature-unit",
+      "area": "navigation",
+      "description": "The Dopamyn primary sidebar removes the redundant legacy Chat direct link so the agent workspace only appears once in the left rail."
+    },
+    {
+      "id": "sidebar-nav-excludes-profile-dna",
+      "addedOn": "2026-03-25",
+      "file": "tests/lib/sidebar-nav.test.ts",
+      "layer": "feature-unit",
+      "area": "navigation",
+      "description": "The Dopamyn primary sidebar removes Profile DNA from direct links so it can be grouped under the My data section."
+    },
+    {
+      "id": "sidebar-nav-keeps-new-session-entry",
+      "addedOn": "2026-03-27",
+      "file": "tests/lib/sidebar-nav.test.ts",
+      "layer": "feature-unit",
+      "area": "navigation",
+      "description": "The Dopamyn primary sidebar keeps New Session as the single direct entry point into the shared agents workspace."
+    },
+    {
+      "id": "lib-x-handle-formatting",
+      "addedOn": "2026-03-22",
+      "file": "tests/lib/x-handle.test.ts",
+      "layer": "shared-unit",
+      "area": "x-handle",
+      "description": "Formatted X handles always include exactly one leading @ when a handle exists."
+    },
+    {
+      "id": "lib-x-handle-normalization",
+      "addedOn": "2026-03-22",
+      "file": "tests/lib/x-handle.test.ts",
+      "layer": "shared-unit",
+      "area": "x-handle",
+      "description": "X handles are trimmed and stripped of leading @ symbols before downstream use."
+    },
+    {
+      "id": "lib-x-handle-validation",
+      "addedOn": "2026-03-22",
+      "file": "tests/lib/x-handle.test.ts",
+      "layer": "shared-unit",
+      "area": "x-handle",
+      "description": "Handle validation accepts X-safe usernames and rejects spaces or overlong handles."
+    },
+    {
+      "id": "agent-dm-draft-excludes-recently-contacted-directory-recipients",
+      "addedOn": "2026-03-30",
+      "file": "tests/features/agent/prepare-smart-follower-dm-drafts.test.ts",
+      "layer": "feature-unit",
+      "area": "agent",
+      "description": "The DM draft tool loads synced DM history exclusions before finalizing directory-targeted recipients so repeated outreach requests can skip yesterday's contacted handles."
+    },
+    {
+      "id": "agent-dm-history-overview-summarizes-synced-jobs-and-replies",
+      "addedOn": "2026-03-30",
+      "file": "tests/features/agent/analyze-dm-history.test.ts",
+      "layer": "feature-unit",
+      "area": "agent",
+      "description": "The DM intelligence tool summarizes synced scheduled jobs, pending messages, and recent reply activity from the current XDM snapshot."
+    },
+    {
+      "id": "agent-dm-history-thread-loads-recipient-conversation",
+      "addedOn": "2026-03-30",
+      "file": "tests/features/agent/analyze-dm-history.test.ts",
+      "layer": "feature-unit",
+      "area": "agent",
+      "description": "The DM intelligence tool returns the latest synced thread details for a specific recipient handle including directionality and reply state."
+    },
+    {
+      "id": "agent-intent-router-fallback-routes-dm-analysis",
+      "addedOn": "2026-03-30",
+      "file": "tests/features/agent/intent-router.test.ts",
+      "layer": "feature-unit",
+      "area": "agent",
+      "description": "Intent routing falls back to the DM intelligence tool when scheduled-DM and reply-analysis questions cannot be classified by the structured model."
+    },
+    {
+      "id": "agent-dm-history-caps-history-fetch-limit",
+      "addedOn": "2026-03-31",
+      "file": "tests/features/agent/analyze-dm-history.test.ts",
+      "layer": "feature-unit",
+      "area": "agent",
+      "description": "The DM intelligence overview caps synced history fetches to the backend-supported maximum so chat-history reads do not fail validation on an oversized limit."
+    },
+    {
+      "id": "agent-dm-history-no-connected-dm-access-empty-state",
+      "addedOn": "2026-03-31",
+      "file": "tests/features/agent/analyze-dm-history.test.ts",
+      "layer": "feature-unit",
+      "area": "agent",
+      "description": "The DM intelligence tool returns a truthful empty-state summary instead of failing when no X account with DM access is connected and no synced DM data is available."
+    },
+    {
+      "id": "agent-tool-result-card-renders-generic-cta",
+      "addedOn": "2026-03-31",
+      "file": "tests/features/agent/agent-tool-result-card.test.tsx",
+      "layer": "feature-ui",
+      "area": "agent",
+      "description": "Generic tool CTA metadata renders a reusable action button in the agent tool card and routes navigation through the shared handler."
+    },
+    {
+      "id": "agent-prepare-step-dm-draft-workflow-keeps-analysis-and-content-tools",
+      "addedOn": "2026-04-01",
+      "file": "tests/features/agent/dopamyn-agent.test.ts",
+      "layer": "feature-unit",
+      "area": "agent",
+      "description": "DM draft workflows keep DM analysis and content generation tools available so the model can compose analyze, generate, and draft steps without a hard-coded workflow."
+    },
+    {
+      "id": "agent-dm-draft-rejects-self-recipient",
+      "addedOn": "2026-04-01",
+      "file": "tests/features/agent/prepare-smart-follower-dm-drafts.test.ts",
+      "layer": "feature-unit",
+      "area": "agent",
+      "description": "The DM draft tool rejects batches that target the same X handle as the sending account so reply flows cannot accidentally draft self-DMs."
+    },
+    {
+      "id": "agent-generate-content-dm-template-defaults-to-single-draft",
+      "addedOn": "2026-04-01",
+      "file": "tests/features/agent/generate-content.test.ts",
+      "layer": "feature-unit",
+      "area": "agent",
+      "description": "DM template generation defaults to one strong draft and formats the backend prompt as a single final answer unless the user explicitly asks for alternatives."
+    },
+    {
+      "id": "agent-generate-content-infers-topic-from-context",
+      "addedOn": "2026-04-01",
+      "file": "tests/features/agent/generate-content.test.ts",
+      "layer": "feature-unit",
+      "area": "agent",
+      "description": "The content generation tool can synthesize a topic from rich DM-thread context so reply drafting does not fail when the model omits a separate topic field."
+    },
+    {
+      "id": "agent-generate-content-requires-topic-or-context",
+      "addedOn": "2026-04-01",
+      "file": "tests/features/agent/generate-content.test.ts",
+      "layer": "feature-unit",
+      "area": "agent",
+      "description": "The content generation tool returns a clear error when neither a topic nor enough context is supplied to generate content."
+    }
+  ]
+}

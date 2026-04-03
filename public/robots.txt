@@ -1,0 +1,6 @@
+User-agent: *
+Disallow: /my-profile/
+Disallow: /my-earnings/
+Allow: /
+
+Sitemap: https://www.dopamyn.fun/sitemap.xml
