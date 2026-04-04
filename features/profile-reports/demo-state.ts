@@ -110,6 +110,93 @@ export const ICP_COVERAGE_SNAPSHOT: IcpCoverageSnapshot = {
   deltaPctPoints: 1.3,
 };
 
+export type IcpCoverageTopMatch = {
+  handle: string;
+  avatarInitial: string;
+  followersLabel: string;
+  matchPct: number;
+};
+
+/** Sample top ICP rows for the actionable coverage layout (demo data). */
+export const ICP_COVERAGE_TOP_MATCHES: IcpCoverageTopMatch[] = [
+  {
+    handle: "vitalik_dev",
+    avatarInitial: "V",
+    followersLabel: "142K",
+    matchPct: 98,
+  },
+  {
+    handle: "solana_builder",
+    avatarInitial: "S",
+    followersLabel: "89K",
+    matchPct: 96,
+  },
+  {
+    handle: "defi_analyst",
+    avatarInitial: "D",
+    followersLabel: "54K",
+    matchPct: 94,
+  },
+  {
+    handle: "growth_ops_maya",
+    avatarInitial: "M",
+    followersLabel: "32K",
+    matchPct: 92,
+  },
+  {
+    handle: "nft_strategist",
+    avatarInitial: "N",
+    followersLabel: "28K",
+    matchPct: 91,
+  },
+  {
+    handle: "zk_researcher",
+    avatarInitial: "Z",
+    followersLabel: "19K",
+    matchPct: 90,
+  },
+];
+
+/** Demo token-buyer segment rows — same shape as ICP matches, different accounts. */
+export const TOKEN_BUYER_TOP_MATCHES: IcpCoverageTopMatch[] = [
+  {
+    handle: "whale_watch_eth",
+    avatarInitial: "W",
+    followersLabel: "210K",
+    matchPct: 99,
+  },
+  {
+    handle: "token_maxi_alex",
+    avatarInitial: "A",
+    followersLabel: "76K",
+    matchPct: 97,
+  },
+  {
+    handle: "dex_trader_mia",
+    avatarInitial: "M",
+    followersLabel: "48K",
+    matchPct: 95,
+  },
+  {
+    handle: "airdrop_hunter_jo",
+    avatarInitial: "J",
+    followersLabel: "41K",
+    matchPct: 93,
+  },
+  {
+    handle: "l2_rotator",
+    avatarInitial: "L",
+    followersLabel: "29K",
+    matchPct: 92,
+  },
+  {
+    handle: "perps_sam",
+    avatarInitial: "S",
+    followersLabel: "22K",
+    matchPct: 90,
+  },
+];
+
 const ICP_ACTION_BLUEPRINTS: Array<
   Omit<IcpCoverageAction, "priority" | "reportId"> & {
     score: (snapshot: IcpCoverageSnapshot) => number;

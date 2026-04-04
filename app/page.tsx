@@ -16,6 +16,8 @@ import { useRouter, useSearchParams } from "next/navigation";
 import LogoFullIcon from "@/public/icons/LogoFullIcon";
 import { useToast } from "@/hooks/use-toast";
 import { useHeader } from "@/contexts/HeaderContext";
+import { HackathonEthccCampaignCard } from "@/components/hackathon-ethcc-campaign-card";
+import { getClerkLocalDevSetupMessage } from "@/lib/auth/environment";
 
 type WorkspaceCardItem = {
   type: string;
@@ -487,9 +489,21 @@ export default function LandingPage() {
   const hasShownLoginFailedToastRef = useRef(false);
   const [mounted, setMounted] = useState(false);
   const [heroActionIndex, setHeroActionIndex] = useState(0);
+  const [clerkLocalDevMessage, setClerkLocalDevMessage] = useState<
+    string | null
+  >(null);
 
   useEffect(() => {
     setMounted(true);
+  }, []);
+
+  useEffect(() => {
+    setClerkLocalDevMessage(
+      getClerkLocalDevSetupMessage({
+        publishableKey: process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY,
+        hostname: window.location.hostname,
+      }),
+    );
   }, []);
 
   useEffect(() => {
@@ -555,6 +569,18 @@ export default function LandingPage() {
     }
   }, [router, searchParams, toast]);
 
+  const handleLoginClick = () => {
+    if (clerkLocalDevMessage) {
+      toast({
+        title: "Sign-in unavailable in this environment",
+        description: clerkLocalDevMessage,
+        variant: "destructive",
+      });
+      return;
+    }
+    login();
+  };
+
   if (isAuthenticated && (twitterLoading || userLoading || isRedirecting)) {
     return (
       <div className="fixed inset-0 z-50 flex items-center justify-center bg-primary-bg">
@@ -575,6 +601,20 @@ export default function LandingPage() {
       <section className="relative z-10 h-full overflow-visible px-4 pb-0 pt-4 md:px-6 md:pt-6">
         <div className="mx-auto flex h-full w-full max-w-6xl flex-col">
           <div className="flex h-full min-h-0 flex-1 flex-col items-center pt-6 text-center md:pt-9 lg:pt-10">
+            {clerkLocalDevMessage ? (
+              <div
+                role="alert"
+                className="mb-4 w-full max-w-xl rounded-2xl border border-amber-500/35 bg-amber-500/[0.12] px-4 py-3 text-left shadow-sm dark:border-amber-400/25 dark:bg-amber-400/[0.08]"
+              >
+                <p className="font-heading text-sm font-semibold text-primary-text">
+                  Local sign-in is blocked or misconfigured
+                </p>
+                <p className="mt-1.5 font-body text-xs leading-relaxed text-secondary-text">
+                  {clerkLocalDevMessage}
+                </p>
+              </div>
+            ) : null}
+
             <div
               className={cn(
                 "flex items-center justify-center transition-all duration-700 ease-out",
@@ -645,7 +685,7 @@ export default function LandingPage() {
               )}
             >
               <Button
-                onClick={login}
+                onClick={handleLoginClick}
                 disabled={
                   isProcessing || twitterLoading || userLoading || isRedirecting
                 }
@@ -697,6 +737,17 @@ export default function LandingPage() {
                 Join Telegram
                 <TgIcon width={15} height={15} />
               </a>
+            </div>
+
+            <div
+              className={cn(
+                "mt-10 flex w-full justify-center px-2 transition-all duration-700 ease-out [transition-delay:480ms]",
+                mounted
+                  ? "opacity-100 translate-y-0"
+                  : "opacity-0 translate-y-4",
+              )}
+            >
+              <HackathonEthccCampaignCard />
             </div>
 
             <div

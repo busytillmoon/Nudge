@@ -1,8 +1,10 @@
 import {
+  getClerkLocalDevSetupMessage,
   isLocalAuthBlockedOnLocalhost,
   isLoopbackHostname,
   isProductionClerkPublishableKey,
   LOCALHOST_PRODUCTION_CLERK_MESSAGE,
+  MISSING_CLERK_PUBLISHABLE_KEY_MESSAGE,
 } from "@/lib/auth/environment";
 
 describe("auth environment guards", () => {
@@ -35,5 +37,32 @@ describe("auth environment guards", () => {
     ).toBe(false);
 
     expect(LOCALHOST_PRODUCTION_CLERK_MESSAGE).toContain("pk_live");
+  });
+
+  it("[auth-environment-clerk-local-setup-message] surfaces missing key and localhost production key issues", () => {
+    expect(getClerkLocalDevSetupMessage({ publishableKey: "", hostname: "localhost" })).toBe(
+      MISSING_CLERK_PUBLISHABLE_KEY_MESSAGE,
+    );
+    expect(
+      getClerkLocalDevSetupMessage({ publishableKey: "   ", hostname: "localhost" }),
+    ).toBe(MISSING_CLERK_PUBLISHABLE_KEY_MESSAGE);
+    expect(
+      getClerkLocalDevSetupMessage({
+        publishableKey: "pk_live_xxxxxxxxxxxxxxxx",
+        hostname: "localhost",
+      }),
+    ).toBe(LOCALHOST_PRODUCTION_CLERK_MESSAGE);
+    expect(
+      getClerkLocalDevSetupMessage({
+        publishableKey: "pk_test_xxxxxxxxxxxxxxxx",
+        hostname: "localhost",
+      }),
+    ).toBeNull();
+    expect(
+      getClerkLocalDevSetupMessage({
+        publishableKey: "pk_test_xxxxxxxxxxxxxxxx",
+        hostname: "app.example.com",
+      }),
+    ).toBeNull();
   });
 });

@@ -71,6 +71,30 @@ export const getServiceFeeLabel = (): string => {
   return `${(SERVICE_FEE_PERCENT * 100).toFixed(0)}%`;
 };
 
+/**
+ * Privy React SDK validates `appId` as a string of exactly 25 characters.
+ * When `.env.local` is missing `NEXT_PUBLIC_PRIVY_APP_ID`, local dev would pass `""` and crash.
+ * This placeholder satisfies the length check so the app can boot; set a real app ID from
+ * https://dashboard.privy.io for working wallet flows.
+ */
+export const PRIVY_APP_ID_DEV_PLACEHOLDER = "cldev_localhost_plc_xxxxx";
+
+export function resolvePrivyAppId(
+  envValue: string | undefined,
+  nodeEnv: string | undefined,
+): string {
+  const trimmed = envValue?.trim() ?? "";
+  if (trimmed.length === 25) return trimmed;
+  if (nodeEnv === "development" && trimmed === "") {
+    return PRIVY_APP_ID_DEV_PLACEHOLDER;
+  }
+  return trimmed;
+}
+
+export function isPrivyAppIdWellFormed(appId: string): boolean {
+  return typeof appId === "string" && appId.length === 25;
+}
+
 export {
   SERVICE_FEE_PERCENT,
   MIN_REWARD_POOL,

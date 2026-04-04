@@ -1,425 +1,325 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
-import { ArrowUpRight } from "@/components/icons";
-import { Badge } from "@/components/ui/badge";
+import { useMemo } from "react";
+import { MessageCircle } from "@/components/icons";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
-import { PageHeader } from "@/components/ui/page-header";
-import { cn } from "@/lib/utils";
 import {
   ICP_COVERAGE_SNAPSHOT,
+  ICP_COVERAGE_TOP_MATCHES,
   buildIcpCoverageActions,
-  buildIcpCoverageBlockers,
-  buildIcpCoverageStats,
-  formatCompact,
   formatFull,
-  formatPercent,
+  type IcpCoverageTopMatch,
 } from "@/features/profile-reports/demo-state";
+import { cn } from "@/lib/utils";
 
-const ICP_ACTIVITY_LOG = [
-  {
-    id: "icp-log-1",
-    status: "Completed",
-    timeLabel: "Today, 08:40",
-    title: "Warm ICP list refreshed",
-    detail:
-      "The reachable segment was rescored so the next warm sprint only includes qualified accounts.",
-    impact: "The next DM sprint can start immediately.",
-  },
-  {
-    id: "icp-log-2",
-    status: "Recommended",
-    timeLabel: "Today, 09:15",
-    title: "Reply wave prioritized",
-    detail:
-      "The highest-likelihood reply targets were ranked from the current coverage gap.",
-    impact: "Expected to widen ICP reach outside the warm segment.",
-  },
-  {
-    id: "icp-log-3",
-    status: "Queued",
-    timeLabel: "Today, 10:00",
-    title: "Proof-content sprint drafted",
-    detail:
-      "Content themes were aligned to the pain points showing up across untouched ICP accounts.",
-    impact: "Improves conversion quality before scaling paid or creator distribution.",
-  },
+const PREVIEW_COUNT = 5;
+
+function IcpFunnelBarRow({
+  label,
+  value,
+  barWidthPct,
+  barClassName,
+  trackOnly = false,
+}: {
+  label: string;
+  value: number;
+  barWidthPct: number;
+  /** Tailwind fill color classes; omit when `trackOnly` (Warm row — grey track only). */
+  barClassName?: string;
+  /** When true, only the grey track is shown (original ICP card — Warm stage). */
+  trackOnly?: boolean;
+}) {
+  const w = Math.min(100, Math.max(2, barWidthPct));
+  return (
+    <div className="space-y-1.5">
+      <div className="flex items-baseline justify-between gap-3">
+        <span className="text-sm font-medium text-primary-text">{label}</span>
+        <span className="tabular-nums text-sm font-semibold text-primary-text">{formatFull(value)}</span>
+      </div>
+      <div className="h-2 w-full overflow-hidden rounded-full bg-secondary-bg">
+        {!trackOnly && barClassName ? (
+          <div
+            className={cn("h-full min-w-[2px] rounded-full", barClassName)}
+            style={{ width: `${w}%` }}
+          />
+        ) : null}
+      </div>
+    </div>
+  );
+}
+
+/** Warm ICP summary + funnel bars + primary CTA — project hero and standalone ICP page. */
+export function IcpCoverageSummaryCardWithCta({
+  className,
+  ctaTestId = "icp-primary-cta",
+}: {
+  className?: string;
+  ctaTestId?: string;
+}) {
+  const selectedAction = useMemo(
+    () => buildIcpCoverageActions(ICP_COVERAGE_SNAPSHOT)[0],
+    [],
+  );
+
+  const snap = ICP_COVERAGE_SNAPSHOT;
+  const warm = snap.warmAccounts;
+  const contacted = snap.contactedAccounts;
+  const replied = snap.repliedAccounts;
+  const engaged = snap.engagedAccounts;
+  const followers = snap.totalFollowers;
+  const addressable = snap.totalAddressableUsers;
+  const untouchedGap = Math.max(0, addressable - warm);
+
+  const icpFollowerPct = (warm / Math.max(followers, 1)) * 100;
+  const icpFollowerPctLabel =
+    icpFollowerPct >= 10 ? icpFollowerPct.toFixed(1) : icpFollowerPct.toFixed(2);
+
+  const funnelMax = Math.max(warm, 1);
+  const contactedBarPct = (contacted / funnelMax) * 100;
+  const repliedBarPct = (replied / funnelMax) * 100;
+  const engagedBarPct = (engaged / funnelMax) * 100;
+
+  const summaryAria = `Warm ICP accounts ${formatFull(warm)}, ${icpFollowerPctLabel} percent of ${formatFull(followers)} followers. Untouched ICP gap ${formatFull(untouchedGap)} accounts. Funnel: warm ${formatFull(warm)}, contacted ${formatFull(contacted)}, replied ${formatFull(replied)}, engaged ${formatFull(engaged)}.`;
+
+  return (
+    <div className={cn("flex w-full max-w-[min(100vw-1.5rem,400px)] flex-col gap-5", className)} data-testid="icp-coverage-summary-card">
+      <div
+        className="rounded-[28px] border border-subtle-border bg-primary-card p-6 shadow-[0_8px_32px_rgba(25,28,29,0.08)] sm:p-8 dark:shadow-[0_12px_36px_rgba(0,0,0,0.28)]"
+        role="region"
+        aria-label={summaryAria}
+      >
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 sm:gap-8">
+          <div>
+            <p className="text-xs font-medium text-tertiary-text">Warm ICP accounts</p>
+            <p className="mt-1 text-3xl font-semibold tabular-nums tracking-tight text-primary-text">
+              {formatFull(warm)}
+            </p>
+            <p className="mt-2 text-sm leading-snug text-secondary-text">
+              {icpFollowerPctLabel}% of the current follower base matches the ICP.
+            </p>
+          </div>
+          <div>
+            <p className="text-xs font-medium text-tertiary-text">Untouched ICP gap</p>
+            <p className="mt-1 text-3xl font-semibold tabular-nums tracking-tight text-primary-text">
+              {formatFull(untouchedGap)}
+            </p>
+            <p className="mt-2 text-sm leading-snug text-secondary-text">
+              Accounts still outside your current reach.
+            </p>
+          </div>
+        </div>
+
+        <div className="mt-8 space-y-5 border-t border-subtle-border pt-6">
+          <IcpFunnelBarRow label="Warm" value={warm} barWidthPct={0} trackOnly />
+          <IcpFunnelBarRow
+            label="Contacted"
+            value={contacted}
+            barWidthPct={contactedBarPct}
+            barClassName="bg-orange-500"
+          />
+          <IcpFunnelBarRow
+            label="Replied"
+            value={replied}
+            barWidthPct={repliedBarPct}
+            barClassName="bg-amber-400"
+          />
+          <IcpFunnelBarRow
+            label="Engaged"
+            value={engaged}
+            barWidthPct={engagedBarPct}
+            barClassName="bg-green-600"
+          />
+        </div>
+      </div>
+
+      <Button
+        asChild
+        size="default"
+        variant="default"
+        className="h-12 w-full rounded-full px-4 text-[14px] font-medium"
+      >
+        <Link data-testid={ctaTestId} href={selectedAction.ctaHref}>
+          Start outreach
+        </Link>
+      </Button>
+    </div>
+  );
+}
+
+const titleClassName =
+  "text-3xl font-semibold tracking-tight text-primary-text sm:text-4xl";
+
+/** Short demo openers aligned to DM task row copy weight. */
+const SUGGESTED_DM_SNIPPETS: string[] = [
+  "Warm intro on your latest roadmap and one question about distribution partners.",
+  "Congrats on the launch thread — quick note on how we help teams like yours scale reach.",
+  "Saw your take on infra costs; sharing a tight one-pager if you are open to a DM.",
+  "Following your GTM posts — would love a short async read on our ICP overlap.",
+  "Quick ask: who owns growth tooling on your side? Happy to keep this to two lines.",
 ];
 
-function normalizeHandle(handle?: string | null) {
-  return (handle ?? "").trim().replace(/^@/, "");
+export const TOKEN_BUYER_DM_SNIPPETS: string[] = [
+  "Open with their last trade thesis — offer a tight read on liquidity and listing cadence.",
+  "Reference the token they boosted last month; ask if they want early allocation context.",
+  "Short congrats on the vault milestone, then one line on how you support active holders.",
+  "They post charts daily — lead with a specific indicator callout, not a generic pitch.",
+  "Ask how they think about vesting cliffs this quarter; share your buyer FAQ if they reply.",
+];
+
+function suggestedDmFromSnippets(
+  snippets: string[],
+  row: IcpCoverageTopMatch,
+  index: number,
+): string {
+  return (
+    snippets[index % snippets.length] ??
+    `High-fit match (${row.matchPct}%) — open with a specific compliment on their recent work.`
+  );
+}
+
+/** Same grid as project DM rows; pass alternate `suggestedDmSnippets` for token-buyer copy. */
+export function IcpCoverageDmTable({
+  rows,
+  suggestedDmSnippets = SUGGESTED_DM_SNIPPETS,
+}: {
+  rows: IcpCoverageTopMatch[];
+  suggestedDmSnippets?: string[];
+}) {
+  return (
+    <div
+      className="overflow-hidden rounded-xl border border-subtle-border bg-primary-card"
+      aria-label="Suggested DM outreach rows"
+    >
+      <div
+        className={cn(
+          "hidden border-b border-[var(--table-row-border)] bg-secondary-bg/50 px-4 py-2 sm:grid",
+          "grid-cols-[18%_34%_14%_14%_20%] text-xs font-medium uppercase tracking-wide text-tertiary-text",
+        )}
+      >
+        <span>Account</span>
+        <span>Suggested DM</span>
+        <span className="text-center">Match</span>
+        <span className="text-center">Audience</span>
+        <span className="text-right">Action</span>
+      </div>
+      <div>
+        {rows.map((row, index) => {
+          const isLast = index === rows.length - 1;
+          return (
+            <div
+              key={row.handle}
+              className={cn(
+                "group border-subtle-border sm:grid sm:grid-cols-[18%_34%_14%_14%_20%] sm:items-center sm:gap-0",
+                !isLast && "border-b border-[var(--table-row-border)]",
+              )}
+            >
+              <div className="flex items-center gap-2.5 px-4 py-3 sm:py-2.5">
+                <Avatar className="h-7 w-7 shrink-0 sm:h-6 sm:w-6">
+                  <AvatarFallback className="bg-secondary-card text-[11px] font-semibold text-primary-text">
+                    {row.avatarInitial}
+                  </AvatarFallback>
+                </Avatar>
+                <p className="truncate text-sm font-medium leading-none text-primary-text sm:text-[13px]">
+                  @{row.handle}
+                </p>
+              </div>
+              <div className="px-4 pb-3 sm:py-2.5 sm:pb-2.5">
+                <p className="line-clamp-2 text-sm font-medium italic leading-snug text-secondary-text sm:text-[13px] sm:leading-5">
+                  {suggestedDmFromSnippets(suggestedDmSnippets, row, index)}
+                </p>
+              </div>
+              <div className="grid grid-cols-2 gap-2 px-4 pb-2 sm:contents sm:p-0">
+                <div className="sm:px-4 sm:py-2.5">
+                  <p className="text-xs text-tertiary-text sm:hidden">Match</p>
+                  <p className="text-sm font-medium tabular-nums text-primary-text sm:text-center sm:text-[13px]">
+                    {row.matchPct}%
+                  </p>
+                </div>
+                <div className="sm:px-4 sm:py-2.5">
+                  <p className="text-xs text-tertiary-text sm:hidden">Audience</p>
+                  <p className="text-sm font-medium text-primary-text sm:text-center sm:text-[13px]">
+                    {row.followersLabel}
+                  </p>
+                </div>
+              </div>
+              <div
+                className={cn(
+                  "flex justify-end px-4 pb-3 sm:py-2.5 sm:pb-2.5",
+                  "opacity-100 sm:opacity-0 sm:transition-opacity sm:duration-150",
+                  "sm:group-hover:opacity-100 sm:group-focus-within:opacity-100",
+                )}
+              >
+                <Button
+                  asChild
+                  size="icon"
+                  variant="default"
+                  className="h-9 w-9 shrink-0 sm:hidden"
+                >
+                  <Link href="/studio/dm-actions" aria-label="Open DM workflow">
+                    <MessageCircle className="h-4 w-4" aria-hidden />
+                  </Link>
+                </Button>
+                <Button
+                  asChild
+                  size="sm"
+                  variant="default"
+                  className="hidden h-9 px-3 text-[12px] font-medium sm:ml-auto sm:inline-flex"
+                >
+                  <Link href="/studio/dm-actions">DM</Link>
+                </Button>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
 }
 
 export function IcpCoveragePage({
-  handle,
-  reportTitle = "ICP Coverage",
-  reportDescription,
+  handle: _handle,
 }: {
   handle?: string | null;
-  reportTitle?: string;
-  reportDescription?: string;
 }) {
-  const [selectedActionId, setSelectedActionId] = useState<string | null>(null);
-  const normalizedHandle = normalizeHandle(handle);
-  const handleLabel = normalizedHandle ? `@${normalizedHandle}` : null;
-
-  const stats = useMemo(() => buildIcpCoverageStats(ICP_COVERAGE_SNAPSHOT), []);
-  const blockers = useMemo(
-    () => buildIcpCoverageBlockers(ICP_COVERAGE_SNAPSHOT),
-    [],
-  );
-  const rankedActions = useMemo(
-    () => buildIcpCoverageActions(ICP_COVERAGE_SNAPSHOT),
-    [],
+  const total = ICP_COVERAGE_SNAPSHOT.totalAddressableUsers;
+  const contacted = ICP_COVERAGE_SNAPSHOT.contactedAccounts;
+  const reachedPct = Math.max(
+    0,
+    Math.round((contacted / Math.max(total, 1)) * 100),
   );
 
-  useEffect(() => {
-    if (!selectedActionId && rankedActions[0]) {
-      setSelectedActionId(rankedActions[0].id);
-    }
-  }, [rankedActions, selectedActionId]);
-
-  const selectedAction =
-    rankedActions.find((action) => action.id === selectedActionId) ?? rankedActions[0];
-
-  const railSegments = [
-    {
-      id: "warm",
-      label: "Warm",
-      value: ICP_COVERAGE_SNAPSHOT.warmAccounts,
-      width: `${Math.max(stats.coverageRate, 2)}%`,
-      tone: "from-[#0b65c2] to-[#4e97f4]",
-    },
-    {
-      id: "contacted",
-      label: "Contacted",
-      value: ICP_COVERAGE_SNAPSHOT.contactedAccounts,
-      width: `${Math.max(stats.contactCoverageRate, 2)}%`,
-      tone: "from-[#ff6156] to-[#ff8a7b]",
-    },
-    {
-      id: "replied",
-      label: "Replied",
-      value: ICP_COVERAGE_SNAPSHOT.repliedAccounts,
-      width: `${Math.max(stats.replyCoverageRate, 2)}%`,
-      tone: "from-[#f3a51c] to-[#f9c96d]",
-    },
-    {
-      id: "engaged",
-      label: "Engaged",
-      value: ICP_COVERAGE_SNAPSHOT.engagedAccounts,
-      width: `${Math.max(stats.engagementRate, 2)}%`,
-      tone: "from-[#16a34a] to-[#5ed38b]",
-    },
-  ];
-
-  const pageTitle = handleLabel ? `${handleLabel} ${reportTitle}` : reportTitle;
-  const pageDescription = handleLabel
-    ? reportDescription ??
-      `Measure how much of ${handleLabel}'s ideal market is already within reach, then launch the action most likely to close the gap.`
-    : reportDescription ??
-      "Measure how much of the ideal market is already within reach, then launch the action most likely to close the gap.";
+  const previewRows = ICP_COVERAGE_TOP_MATCHES.slice(0, PREVIEW_COUNT);
 
   return (
-    <div className="page-stack">
-      <PageHeader
-        title={pageTitle}
-        description={pageDescription}
-        action={
-          handleLabel ? (
-            <Badge variant="red">Campaign host {handleLabel}</Badge>
-          ) : (
-            <Badge variant="red">Flagship report</Badge>
-          )
-        }
-      />
-
-      <section className="surface-card-strong relative overflow-hidden rounded-[30px] p-6 sm:p-7">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 opacity-90"
-          style={{
-            background:
-              "radial-gradient(circle at top right, rgba(255,97,86,0.12), transparent 32%), radial-gradient(circle at bottom left, rgba(11,101,194,0.09), transparent 30%)",
-          }}
-        />
-
-        <div className="relative">
-          <div className="flex flex-wrap items-center gap-2">
-            <Badge variant="subtle">
-              Segment: {ICP_COVERAGE_SNAPSHOT.segmentLabel}
-            </Badge>
-            <Badge variant="blue">
-              ICP coverage {formatPercent(stats.coverageRate)}
-            </Badge>
-            <Badge variant="green">
-              +{ICP_COVERAGE_SNAPSHOT.deltaPctPoints.toFixed(1)} pts vs last 7d
-            </Badge>
-          </div>
-
-          <div className="mt-8 grid gap-4 xl:grid-cols-[minmax(0,1.15fr)_320px]">
-            <div>
-              <div className="flex flex-wrap items-end gap-3">
-                <p className="text-6xl leading-none font-heading font-medium tracking-[-0.04em] text-primary-text sm:text-7xl">
-                  {formatCompact(ICP_COVERAGE_SNAPSHOT.totalAddressableUsers)}
-                </p>
-                <p className="pb-2 text-base text-secondary-text">
-                  reachable {ICP_COVERAGE_SNAPSHOT.segmentLabel.toLowerCase()}
-                </p>
-              </div>
-
-              <p className="mt-5 max-w-2xl text-base leading-7 text-secondary-text">
-                Coverage is moving, but the ICP gap is still dominated by warm accounts that have never been contacted and a wide untouched market outside the current follower graph.
-              </p>
-
-              <div className="mt-8 rounded-[28px] border border-subtle-border bg-primary-card/80 p-5 sm:p-6">
-                <div className="flex flex-wrap items-start justify-between gap-4">
-                  <div>
-                    <p className="text-sm text-secondary-text">Warm ICP accounts</p>
-                    <p className="mt-2 text-3xl font-heading font-medium text-primary-text">
-                      {formatFull(ICP_COVERAGE_SNAPSHOT.warmAccounts)}
-                    </p>
-                    <p className="mt-2 text-sm text-secondary-text">
-                      {formatPercent(stats.followerFitRate)} of the current follower base matches the ICP.
-                    </p>
-                  </div>
-
-                  <div className="text-left sm:text-right">
-                    <p className="text-sm text-secondary-text">Untouched ICP gap</p>
-                    <p className="mt-2 text-3xl font-heading font-medium text-primary-text">
-                      {formatFull(stats.untouchedAccounts)}
-                    </p>
-                    <p className="mt-2 text-sm text-secondary-text">
-                      Accounts still outside your current reach.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="mt-6 space-y-3">
-                  {railSegments.map((segment) => (
-                    <div key={segment.id}>
-                      <div className="flex items-center justify-between gap-3 text-sm">
-                        <span className="text-primary-text">{segment.label}</span>
-                        <span className="text-secondary-text">
-                          {formatFull(segment.value)}
-                        </span>
-                      </div>
-                      <div className="mt-2 h-3 overflow-hidden rounded-full bg-subtle-bg">
-                        <div
-                          className={cn(
-                            "h-full rounded-full bg-gradient-to-r",
-                            segment.tone,
-                          )}
-                          style={{ width: segment.width }}
-                        />
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            <div className="rounded-[28px] border border-subtle-border bg-primary-card/80 p-5">
-              <p className="text-sm text-secondary-text">North-star KPI</p>
-              <p className="mt-4 text-5xl font-heading font-medium tracking-[-0.05em] text-primary-text">
-                {formatPercent(stats.coverageRate)}
-              </p>
-              <p className="mt-3 text-sm leading-6 text-secondary-text">
-                ICP coverage = warm ICP accounts divided by the total addressable market.
-              </p>
-
-              <div className="mt-5 grid gap-3">
-                <div className="rounded-2xl border border-subtle-border bg-secondary-bg/70 p-4">
-                  <p className="text-sm text-secondary-text">Contact coverage</p>
-                  <p className="mt-2 text-2xl font-heading font-medium text-primary-text">
-                    {formatPercent(stats.contactCoverageRate)}
-                  </p>
-                </div>
-                <div className="rounded-2xl border border-subtle-border bg-secondary-bg/70 p-4">
-                  <p className="text-sm text-secondary-text">Reply coverage</p>
-                  <p className="mt-2 text-2xl font-heading font-medium text-primary-text">
-                    {formatPercent(stats.replyCoverageRate)}
-                  </p>
-                </div>
-                <div className="rounded-2xl border border-subtle-border bg-secondary-bg/70 p-4">
-                  <p className="text-sm text-secondary-text">Engaged ICP accounts</p>
-                  <p className="mt-2 text-2xl font-heading font-medium text-primary-text">
-                    {formatFull(ICP_COVERAGE_SNAPSHOT.engagedAccounts)}
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="section-surface">
-        <div className="flex flex-wrap items-start justify-between gap-3">
-          <div>
-            <Badge variant="red">Next best action</Badge>
-            <h2 className="mt-4 text-2xl font-heading font-medium text-primary-text">
-              {selectedAction.title}
-            </h2>
-            <p className="mt-2 max-w-3xl text-sm leading-6 text-secondary-text">
-              {selectedAction.description}
-            </p>
-          </div>
-          <Badge variant="subtle">{selectedAction.step}</Badge>
-        </div>
-
-        <div className="mt-6 grid gap-3 sm:grid-cols-3">
-          <article className="rounded-2xl border border-subtle-border bg-secondary-bg/70 p-4">
-            <p className="text-xs font-medium uppercase tracking-[0.08em] text-tertiary-text">
-              Expected lift
-            </p>
-            <p className="mt-2 text-sm font-medium text-primary-text">
-              {selectedAction.expectedLift}
-            </p>
-          </article>
-          <article className="rounded-2xl border border-subtle-border bg-secondary-bg/70 p-4 sm:col-span-2">
-            <p className="text-xs font-medium uppercase tracking-[0.08em] text-tertiary-text">
-              Why now
-            </p>
-            <p className="mt-2 text-sm leading-6 text-secondary-text">
-              {selectedAction.blocker}
-            </p>
-          </article>
-        </div>
-
-        <div className="mt-6">
-          <p className="text-sm font-medium text-primary-text">Why this is next</p>
-          <ul className="mt-3 space-y-2 text-sm leading-6 text-secondary-text">
-            {blockers.map((blocker) => (
-              <li key={blocker} className="flex gap-2">
-                <span aria-hidden="true" className="text-tertiary-text">
-                  *
-                </span>
-                <span>{blocker}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div className="mt-6 flex flex-wrap gap-2">
-          <Button asChild size="lg">
-            <Link data-testid="icp-primary-cta" href={selectedAction.ctaHref}>
-              {selectedAction.ctaLabel}
-              <ArrowUpRight className="h-4 w-4" />
-            </Link>
-          </Button>
-
-          <Button asChild size="lg" variant="outline">
-            <Link href="/agents">
-              Open execution chat
-              <ArrowUpRight className="h-4 w-4" />
-            </Link>
-          </Button>
-        </div>
-      </section>
-
-      <section>
-        <div className="section-heading">
-          <h2 className="section-title">Other ranked actions</h2>
-          <p className="section-subtitle">
-            Keep one action in motion. Switch only when priority changes.
+    <div className="page-stack mx-auto max-w-3xl px-4 py-8 sm:py-10">
+      <div className="flex flex-col gap-10 lg:flex-row lg:items-start lg:justify-between lg:gap-12">
+        <div className="min-w-0 flex-1 text-center lg:text-left">
+          <h1 className={titleClassName}>
+            You have {formatFull(total)} accounts to reach
+          </h1>
+          <p className="mt-2 text-sm text-secondary-text sm:text-base">They match your target</p>
+          <p className="mt-6 text-sm text-secondary-text">
+            ~{reachedPct}% of your audience reached
           </p>
         </div>
+        <IcpCoverageSummaryCardWithCta className="shrink-0 self-center lg:self-start" />
+      </div>
 
-        <div className="mt-3 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
-          {rankedActions.map((action) => {
-            const Icon = action.icon;
-            const isSelected = action.id === selectedAction?.id;
-
-            return (
-              <button
-                key={action.id}
-                data-testid="icp-action-card"
-                type="button"
-                onClick={() => setSelectedActionId(action.id)}
-                className={cn(
-                  "section-surface text-left transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red/20",
-                  isSelected
-                    ? "border-red/25 bg-red-bg/10 shadow-[var(--shadow-md)]"
-                    : "hover:-translate-y-0.5 hover:border-primary-border hover:shadow-[var(--shadow-md)]",
-                )}
-              >
-                <div className="flex items-center justify-between gap-3">
-                  <div className="flex min-w-0 items-center gap-3">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-subtle-bg text-primary-text">
-                      <Icon className="h-4 w-4" />
-                    </div>
-                    <div className="min-w-0">
-                      <p className="truncate text-sm font-medium text-primary-text">
-                        {action.title}
-                      </p>
-                      <p className="text-xs text-tertiary-text">
-                        {action.channel}
-                      </p>
-                    </div>
-                  </div>
-                  <Badge variant={isSelected ? "red" : "subtle"}>
-                    {action.step}
-                  </Badge>
-                </div>
-                <p className="mt-3 text-sm leading-6 text-secondary-text">
-                  {action.expectedLift}
-                </p>
-              </button>
-            );
-          })}
-        </div>
-      </section>
-
-      <section>
-        <details className="section-surface group">
-          <summary className="flex cursor-pointer list-none items-center justify-between gap-3">
-            <div>
-              <h2 className="section-title">Recent activity</h2>
-              <p className="section-subtitle">
-                Supporting context from the agent layer.
-              </p>
-            </div>
-            <Badge variant="subtle">{ICP_ACTIVITY_LOG.length} updates</Badge>
-          </summary>
-
-          <div className="mt-4 grid gap-3 xl:grid-cols-3">
-            {ICP_ACTIVITY_LOG.map((item) => (
-              <article
-                key={item.id}
-                className="rounded-2xl border border-subtle-border bg-secondary-bg/60 p-4"
-              >
-                <div className="flex items-center justify-between gap-3">
-                  <Badge
-                    variant={
-                      item.status === "Completed"
-                        ? "green"
-                        : item.status === "Queued"
-                          ? "yellow"
-                          : "blue"
-                    }
-                  >
-                    {item.status}
-                  </Badge>
-                  <span className="text-xs text-tertiary-text">
-                    {item.timeLabel}
-                  </span>
-                </div>
-
-                <h3 className="mt-3 text-base font-heading font-medium text-primary-text">
-                  {item.title}
-                </h3>
-                <p className="mt-2 text-sm leading-6 text-secondary-text">
-                  {item.detail}
-                </p>
-                <p className="mt-3 text-sm font-medium text-primary-text">
-                  {item.impact}
-                </p>
-              </article>
-            ))}
-          </div>
-        </details>
-      </section>
+      <ul className="mt-10 space-y-2.5 text-left text-sm" aria-label="Sample accounts">
+          {previewRows.map((row) => (
+            <li
+              key={row.handle}
+              className="flex items-center justify-between gap-4 border-b border-subtle-border/70 py-2.5 first:pt-0 last:border-0"
+            >
+              <span className="font-medium text-primary-text">@{row.handle}</span>
+              <span className="shrink-0 text-xs font-semibold uppercase tracking-wide text-tertiary-text">
+                DM
+              </span>
+            </li>
+          ))}
+      </ul>
     </div>
   );
 }

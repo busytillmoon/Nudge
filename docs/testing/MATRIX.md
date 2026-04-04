@@ -29,7 +29,7 @@ Every domain below needs route or contract coverage for auth, validation, succes
 | `agent` | call option validation, auth forwarding, stream response shape, tool-loop fallback handling |
 | `ai` | auth/credential failures, stream parsing, fallback responses |
 | `audiences` | CRUD validation, ownership, restore/update flows |
-| `auth` | profile/session refresh, identity response shape |
+| `auth` | profile/session refresh, identity response shape, Privy `NEXT_PUBLIC_PRIVY_APP_ID` length/placement validation |
 | `brands` | detail/list success, not-found handling |
 | `campaign` | token/payment setup, create/list flows |
 | `cashtag` | filter validation, leaderboard/heatmap mapping |
@@ -118,6 +118,8 @@ Routes:
 
 Primary focus:
 
+- signed-out landing shows the EthCC-style hackathon campaign preview card (Pulse Hydration) with funding progress and join link to `/events`
+- signed-out landing surfaces Clerk local-dev misconfiguration (missing publishable key or `pk_live` on localhost) via banner and sign-in toast
 - redirect/auth gates
 - success/cancel query params
 - first-time onboarding flow
@@ -189,6 +191,7 @@ Primary focus:
 - tab/state routing
 - message or action scheduling
 - empty queues and failure states
+- Reply Actions demo layout and compose-to-verified dummy flow when the reply feed is empty, including campaign-brief-first ordering, quoted post inline without an outer X-style card shell, and theme-styled reply composer (no Cancel/footer chrome row, no decorative toolbar icons) (`tests/app/studio-reply-actions.page.dom.test.tsx`)
 
 ### Data room and analytics
 
@@ -210,8 +213,9 @@ Primary focus:
 - KPI-to-action summary modules
 - loading/error recovery
 - job polling and stale-state handling
-- route-param handoff for project-specific tabbed views
-- tab switching across ICP coverage, target token buyers, and live campaigns
+- route-param handoff for project-specific stacked sections (no tab bar)
+- vertical layout: shared coverage hero with ICP summary card (warm/gap + funnel bars) + Start outreach, then tabbed ICP Coverage / Token buyers audience tables, then live campaigns as compact rows; DM row actions hover-reveal on `sm+`, icon-only below `sm`; no View accounts CTA on these flows
+- ICP coverage as a two-column prepare flow: left = live offer + message previews + Continue; right = impact KPIs + top matches; Prepare/Dashboard stepper (`tests/app/target-users.page.dom.test.tsx`)
 
 ### Campaigns and claims
 
@@ -236,6 +240,7 @@ Primary focus:
 
 Routes:
 
+- `/home`
 - `/studio/brands`
 - `/studio/brands/[handle]`
 - `/studio/campaigns`
@@ -258,6 +263,7 @@ Primary focus:
 - wizard progression and validation
 - draft/edit/create flows
 - task and workflow state transitions
+- `/home` campaign host grid (project cards, reward totals, low-pool warning styling, title-row urgency label) and List your project onboarding (`tests/app/home.page.dom.test.tsx`)
 
 ## Incremental maintenance rule
 

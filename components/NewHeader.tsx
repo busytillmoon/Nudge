@@ -631,7 +631,7 @@ export default function NewHeader() {
   };
 
   const mobileHeaderRightContent = isLandingRoute ? null : isLoading ? (
-    <div className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-black/8 bg-[color-mix(in_srgb,var(--primary-bg)_72%,white_28%)] shadow-[0_10px_24px_rgba(15,23,42,0.08)] dark:border-white/10 dark:bg-[color-mix(in_srgb,var(--primary-bg)_88%,white_10%)] dark:shadow-[0_14px_28px_rgba(0,0,0,0.22)]">
+    <div className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-black/8 bg-[color-mix(in_srgb,var(--primary-bg)_72%,white_28%)] shadow-[0_10px_24px_rgba(15,23,42,0.08)] dark:border-white/[0.06] dark:bg-[color-mix(in_srgb,var(--primary-bg)_88%,white_10%)] dark:shadow-[0_14px_28px_rgba(0,0,0,0.22)]">
       <div className="h-8 w-8 rounded-full bg-dark-secondary animate-pulse" />
     </div>
   ) : !isAuthenticated ? (

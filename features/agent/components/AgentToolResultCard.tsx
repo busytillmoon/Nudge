@@ -494,7 +494,7 @@ export function ToolResultCard({
       : summaryMessage;
 
   return (
-    <div className="mt-4 w-full min-w-0 space-y-4 rounded-[20px] border border-subtle-border bg-primary-card p-4">
+    <div className="compose-inset-card-pad mt-4 w-full min-w-0 space-y-4 rounded-[20px] border border-subtle-border bg-primary-card">
       {/* Header */}
       <div className="flex flex-wrap items-center gap-2">
         <Badge

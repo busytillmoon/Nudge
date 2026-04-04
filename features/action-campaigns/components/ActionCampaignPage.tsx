@@ -49,6 +49,7 @@ import {
 import { ConnectDmButton } from "@/features/xdm/components";
 import { useXdmStatus, useXdmJob } from "@/features/xdm/api";
 import { CampaignErrorBoundary } from "@/features/action-campaigns/components/CampaignErrorBoundary";
+import { ReplyGuyTasksDemo } from "@/features/action-campaigns/components/ReplyGuyTasksDemo";
 import Dropdown from "@/components/dropdown-2";
 import { useUser } from "@/lib/auth/context/user-context";
 import { getBestProfileImageUrl } from "@/lib/profile-image";
@@ -451,7 +452,7 @@ function DmSyntheticHandleRow({
   const accountLabel = placeholder ? "Additional recipient" : `@${handle}`;
 
   return (
-    <div className="overflow-hidden rounded-xl border border-subtle-border bg-primary-card shadow-[0_2px_8px_rgba(0,0,0,0.07),0_1px_2px_rgba(0,0,0,0.04)]">
+    <div className="overflow-hidden rounded-xl border border-subtle-border bg-primary-card shadow-[0_2px_8px_rgba(0,0,0,0.07),0_1px_2px_rgba(0,0,0,0.04)] dark:shadow-[0_4px_20px_rgba(0,0,0,0.35),0_1px_0_rgba(255,255,255,0.03)_inset]">
       <DmTaskRowSurface reservationExpiresAt={undefined} isLast>
         <div className="min-w-0 px-4 py-2.5">
           <div className="flex min-w-0 items-center gap-2.5">
@@ -553,7 +554,7 @@ const PAGE_COPY: Record<
   x_reply: {
     title: "Reply Actions",
     description:
-      "Pick eligible reply campaigns, reserve a tweet target, post reply through connected X account, and earn per action.",
+      "Pick eligible reply campaigns, reserve a tweet target, post through your connected X account, and earn per action.",
   },
 };
 
@@ -1257,6 +1258,7 @@ function aggregateDmQuickTaskPageStats(
 export function ActionCampaignPage({ actionKind }: ActionCampaignPageProps) {
   const copy = PAGE_COPY[actionKind];
   const [isHowItWorksOpen, setIsHowItWorksOpen] = useState(false);
+  const [isHowItWorksReplyOpen, setIsHowItWorksReplyOpen] = useState(false);
   const [isEarningsReportOpen, setIsEarningsReportOpen] = useState(false);
   const [expandedEarningsCampaigns, setExpandedEarningsCampaigns] = useState<Set<string>>(new Set());
   const { toast } = useToast();
@@ -2043,6 +2045,14 @@ export function ActionCampaignPage({ actionKind }: ActionCampaignPageProps) {
               <PageHeaderIconChip iconSrc="/icons/dopamyn-sidebar-03.svg" />
               {copy.title}
             </span>
+          ) : actionKind === "x_reply" ? (
+            <span className="flex items-center gap-2.5">
+              <PageHeaderIconChip
+                iconSrc="/icons/dopamyn-sidebar-04.svg"
+                className="bg-red/10 text-red"
+              />
+              {copy.title}
+            </span>
           ) : (
             copy.title
           )
@@ -2050,10 +2060,14 @@ export function ActionCampaignPage({ actionKind }: ActionCampaignPageProps) {
         description={
           <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
             {copy.description}
-            {actionKind === "x_dm" && (
+            {(actionKind === "x_dm" || actionKind === "x_reply") && (
               <button
                 type="button"
-                onClick={() => setIsHowItWorksOpen(true)}
+                onClick={() =>
+                  actionKind === "x_dm"
+                    ? setIsHowItWorksOpen(true)
+                    : setIsHowItWorksReplyOpen(true)
+                }
                 className="inline-flex items-center gap-1 text-xs font-medium text-red hover:underline underline-offset-2"
               >
                 <InfoIcon className="h-3.5 w-3.5" />
@@ -2117,6 +2131,15 @@ export function ActionCampaignPage({ actionKind }: ActionCampaignPageProps) {
                 </>
               )}
             </div>
+          ) : actionKind === "x_reply" ? (
+            <div className="w-full md:w-auto md:shrink-0">
+              <div className="flex flex-col items-end gap-1 text-right">
+                <p className="text-[13px] font-body font-medium leading-4 text-secondary-text">
+                  Remaining replies
+                </p>
+                <p className="text-[16px] font-body leading-5 text-primary-text">8 / 12</p>
+              </div>
+            </div>
           ) : null
         }
       />
@@ -2125,7 +2148,7 @@ export function ActionCampaignPage({ actionKind }: ActionCampaignPageProps) {
         <div
           data-testid="dm-earnings-card"
           aria-busy={showDmEarningsSkeleton ? true : undefined}
-          className="rounded-2xl border border-subtle-border bg-floating-surface-soft-bg p-4 shadow-[0_10px_30px_rgba(25,28,29,0.05),0_2px_8px_rgba(25,28,29,0.04)]"
+          className="rounded-2xl border border-subtle-border bg-floating-surface-soft-bg p-4 shadow-[0_10px_30px_rgba(25,28,29,0.05),0_2px_8px_rgba(25,28,29,0.04)] dark:shadow-[0_20px_48px_rgba(0,0,0,0.42),0_2px_10px_rgba(0,0,0,0.28),inset_0_1px_0_rgba(255,255,255,0.04)]"
         >
           <div className="flex items-center justify-between">
             <p className="text-sm font-semibold text-primary-text">Your DM Earnings</p>
@@ -2287,11 +2310,15 @@ export function ActionCampaignPage({ actionKind }: ActionCampaignPageProps) {
             {(error as Error).message || "Failed to load action campaigns."}
           </div>
         ) : mergedCampaigns.length === 0 ? (
-          <div className="rounded-xl border border-subtle-border bg-primary-card p-8 text-center">
-            <p className="text-sm text-secondary-text">
-              No eligible {actionKind === "x_dm" ? "DM" : "reply"} actions right now.
-            </p>
-          </div>
+          actionKind === "x_reply" ? (
+            <ReplyGuyTasksDemo />
+          ) : (
+            <div className="rounded-xl border border-subtle-border bg-primary-card p-8 text-center">
+              <p className="text-sm text-secondary-text">
+                No eligible DM actions right now.
+              </p>
+            </div>
+          )
         ) : actionKind === "x_dm" ? (
           <div aria-label="Quick DM campaign groups" className="space-y-4">
             {sortedDmCampaignGroups.map((group) => {
@@ -2525,7 +2552,7 @@ export function ActionCampaignPage({ actionKind }: ActionCampaignPageProps) {
                       className={cn(
                         "overflow-hidden rounded-xl",
                         !reservation &&
-                        "border border-subtle-border bg-primary-card shadow-[0_2px_8px_rgba(0,0,0,0.07),0_1px_2px_rgba(0,0,0,0.04)]"
+                        "border border-subtle-border bg-primary-card shadow-[0_2px_8px_rgba(0,0,0,0.07),0_1px_2px_rgba(0,0,0,0.04)] dark:shadow-[0_4px_20px_rgba(0,0,0,0.35),0_1px_0_rgba(255,255,255,0.03)_inset]"
                       )}
                     >
                       <DmTaskRowSurface
@@ -2817,7 +2844,7 @@ export function ActionCampaignPage({ actionKind }: ActionCampaignPageProps) {
                       className={cn(
                         "overflow-hidden rounded-xl",
                         !reservation &&
-                        "border border-subtle-border bg-primary-card shadow-[0_2px_8px_rgba(0,0,0,0.07),0_1px_2px_rgba(0,0,0,0.04)]"
+                        "border border-subtle-border bg-primary-card shadow-[0_2px_8px_rgba(0,0,0,0.07),0_1px_2px_rgba(0,0,0,0.04)] dark:shadow-[0_4px_20px_rgba(0,0,0,0.35),0_1px_0_rgba(255,255,255,0.03)_inset]"
                       )}
                     >
                       <DmTaskRowSurface
@@ -2986,9 +3013,8 @@ export function ActionCampaignPage({ actionKind }: ActionCampaignPageProps) {
               return (
                 <div
                   key={group.key}
-                  className="relative overflow-hidden rounded-2xl border border-subtle-border bg-floating-surface-soft-bg shadow-[0_10px_30px_rgba(25,28,29,0.05),0_2px_8px_rgba(25,28,29,0.04)]"
+                  className="relative overflow-hidden rounded-2xl border border-subtle-border bg-floating-surface-soft-bg shadow-[0_10px_30px_rgba(25,28,29,0.05),0_2px_8px_rgba(25,28,29,0.04)] dark:shadow-[0_20px_48px_rgba(0,0,0,0.42),0_2px_10px_rgba(0,0,0,0.28),inset_0_1px_0_rgba(255,255,255,0.04)]"
                 >
-                  <div className="absolute bottom-5 left-0 top-5 w-1 rounded-r-full bg-red" />
                   <div className="flex flex-wrap items-center gap-3 px-4 py-3">
                     <button
                       type="button"
@@ -3078,7 +3104,7 @@ export function ActionCampaignPage({ actionKind }: ActionCampaignPageProps) {
                   </div>
 
                   {!isCollapsed ? (
-                    <div className="space-y-2.5 px-4 pb-4">{groupRowElements}</div>
+                    <div className="space-y-4 px-4 pb-4">{groupRowElements}</div>
                   ) : null}
                 </div>
               );
@@ -3374,6 +3400,70 @@ export function ActionCampaignPage({ actionKind }: ActionCampaignPageProps) {
             size="sm"
             className="mt-1 w-full"
             onClick={() => setIsHowItWorksOpen(false)}
+          >
+            Got it
+          </Button>
+        </DialogContent>
+      </Dialog>
+
+      <Dialog open={isHowItWorksReplyOpen} onOpenChange={setIsHowItWorksReplyOpen}>
+        <DialogContent className="border-0 bg-tertiary-bg sm:max-w-[480px]">
+          <DialogHeader>
+            <DialogTitle>How Reply Actions Work</DialogTitle>
+            <DialogDescription>
+              Reserve a public tweet, post your reply from your connected X account, and earn when the
+              action is verified.
+            </DialogDescription>
+          </DialogHeader>
+
+          <div className="space-y-5 py-2">
+            {[
+              {
+                icon: <SearchIcon className="h-5 w-5 text-red" />,
+                title: "Read the row",
+                description:
+                  "Each row shows the target post, suggested reply copy, the USDC reward, and time left.",
+              },
+              {
+                icon: <UserCheckIcon className="h-5 w-5 text-red" />,
+                title: "Reserve the target",
+                description:
+                  "Tap the action button to lock that tweet or participant so nobody else can claim it while you complete the task.",
+              },
+              {
+                icon: <MessageSquareIcon className="h-5 w-5 text-red" />,
+                title: "Post on X",
+                description:
+                  "Open the post, reply in your voice (light edits are fine), and submit through the flow so we can attribute the action.",
+              },
+              {
+                icon: <DollarSignIcon className="h-5 w-5 text-red" />,
+                title: "Get paid",
+                description:
+                  "When the campaign rules are satisfied, rewards move to your balance according to the campaign timing.",
+              },
+            ].map((step, index) => (
+              <div key={index} className="flex gap-3">
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-subtle-border bg-secondary-bg">
+                  {step.icon}
+                </div>
+                <div className="min-w-0">
+                  <p className="text-sm font-semibold text-primary-text">
+                    {index + 1}. {step.title}
+                  </p>
+                  <p className="mt-0.5 text-xs leading-relaxed text-secondary-text">
+                    {step.description}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <Button
+            type="button"
+            size="sm"
+            className="mt-1 w-full"
+            onClick={() => setIsHowItWorksReplyOpen(false)}
           >
             Got it
           </Button>

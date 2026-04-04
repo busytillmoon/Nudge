@@ -29,4 +29,10 @@ describe("Sidebar sections", () => {
       ]),
     );
   });
+
+  it("[sidebar-sections-hide-leaderboard-your-campaigns] omits the Leaderboard and Your campaigns groups from the studio sidebar configuration", () => {
+    const sectionIds = STUDIO_SECTIONS.map((section) => section.id);
+    expect(sectionIds).not.toContain("studio-community");
+    expect(sectionIds).not.toContain("studio-your-campaigns");
+  });
 });

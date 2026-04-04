@@ -95,7 +95,7 @@ export function SearchResultCard({
   const hasPreviewRows = previewItems.length > 0;
 
   return (
-    <div className="mt-4 w-full min-w-0 space-y-4 rounded-[20px] border border-subtle-border bg-primary-card p-4">
+    <div className="compose-inset-card-pad mt-4 w-full min-w-0 space-y-4 rounded-[20px] border border-subtle-border bg-primary-card">
       {/* Source badge */}
       <div className="flex flex-wrap gap-2">
         <Badge
