@@ -26,7 +26,9 @@ export interface ChainConfig {
   gasLimit?: number;
   chainId?: number;
   // Token addresses
-  tokens: {};
+  tokens: {
+    usdc: string;
+  };
   // Additional metadata
   explorerUrl?: string;
   isTestnet?: boolean;
@@ -34,38 +36,6 @@ export interface ChainConfig {
 
 export const CHAIN_CONFIGS: Record<string, ChainConfig> = {
   
-  "hedera-testnet": {
-    id: "hedera-testnet",
-    name: "Hedera Testnet",
-    type: ChainType.EVM,
-    rpcUrl:
-      process.env.NEXT_PUBLIC_HEDERA_TESTNET_RPC_URL ||
-      "https://testnet.hashio.io/api",
-    nativeCurrency: {
-      name: "HBAR",
-      symbol: "HBAR",
-      decimals: 18,
-    },
-    logo: "/icons/hedera.svg",
-    questContract: {
-      address:
-        process.env.NEXT_PUBLIC_HEDERA_TESTNET_QUEST_CONTRACT_ADDRESS ||
-        "0x072D1B3cEED61001418Ea3cB9b39406683Dfa7D2",
-      abi: null,
-    },
-    gasLimit: 8000000,
-    chainId: parseInt(process.env.NEXT_PUBLIC_HEDERA_TESTNET_CHAIN_ID || "296"),
-    tokens: {
-      usdc:
-        process.env.NEXT_PUBLIC_HEDERA_TESTNET_USDC_ADDRESS ||
-        "0x0000000000000000000000000000000000068cda",
-      whbar:
-        process.env.NEXT_PUBLIC_HEDERA_TESTNET_WHBAR_ADDRESS ||
-        "0xb1F616b8134F602c3Bb465fB5b5e6565cCAd37Ed",
-    },
-    explorerUrl: "https://hashscan.io/testnet",
-    isTestnet: true,
-  },
   "base-mainnet": {
     id: "base-mainnet",
     name: "Base",

@@ -9,7 +9,6 @@ import { useToast } from "@/hooks/use-toast";
 import { generateIcp, getIcpDirectoryFilters, getIcpJobStatus } from "../../api";
 import { saveHackathonIcpSession, updateHackathonDirectoryFilters } from "../../icp-session";
 import { OnboardingHeader } from "../OnboardingHeader";
-import { ProjectDiscoveryOutreachFlow } from "./ProjectDiscoveryOutreachFlow";
 import DopamynIcon from "@/public/icons/DopamynIcon";
 
 interface ProjectDiscoveryChatStepProps {
@@ -376,16 +375,8 @@ export function ProjectDiscoveryChatStep({
             </div>
             <div className="mt-6 grid gap-3 xl:grid-cols-2">{personas.map((persona: any, index: number) => <article key={persona.persona_id ?? index} className="rounded-[24px] border border-subtle-border bg-primary-card/80 p-4"><div className="flex flex-wrap gap-2">{text(persona.conversion_likelihood) ? <Badge variant="green">{persona.conversion_likelihood} conversion</Badge> : null}{text(persona.estimated_audience_size) ? <Badge variant="subtle">{persona.estimated_audience_size} audience</Badge> : null}</div>{text(persona.persona_label) ? <h4 className="mt-3 text-sm font-semibold text-primary-text">{persona.persona_label}</h4> : null}{text(persona.description) ? <p className="mt-2 text-sm leading-6 text-secondary-text">{persona.description}</p> : null}{list(persona.pain_points).length > 0 ? <ul className="mt-4 space-y-2 text-sm leading-6 text-secondary-text">{list(persona.pain_points).slice(0, 3).map((item) => <li key={item} className="flex gap-2"><span className="text-tertiary-text">*</span><span>{item}</span></li>)}</ul> : null}<div className="mt-4 flex flex-wrap gap-2">{list(persona.behavioral_signals?.twitter_bio_keywords).slice(0, 5).map((item) => <Badge key={item} variant="subtle">{item}</Badge>)}</div></article>)}</div>
             <div className="mt-6 grid gap-3 lg:grid-cols-[1fr_1fr]"><section className="rounded-[24px] border border-subtle-border bg-primary-card/80 p-4"><h3 className="text-base font-heading font-medium text-primary-text">Primary channels</h3><div className="mt-3 grid gap-3">{channels.map((channel: any, index: number) => <article key={channel.channel ?? index} className="rounded-[20px] border border-subtle-border bg-secondary-bg/70 p-3">{text(channel.channel) ? <p className="text-sm font-semibold text-primary-text">{channel.channel}</p> : null}{text(channel.rationale) ? <p className="mt-2 text-sm leading-6 text-secondary-text">{channel.rationale}</p> : null}</article>)}</div><div className="mt-4 flex flex-wrap gap-2">{keywords.map((item) => <Badge key={item} variant="blue">{item}</Badge>)}</div></section><section className="rounded-[24px] border border-subtle-border bg-primary-card/80 p-4"><h3 className="text-base font-heading font-medium text-primary-text">Segments to avoid</h3><div className="mt-3 grid gap-3">{antiIcp.map((segment: any, index: number) => <article key={segment.label ?? index} className="rounded-[20px] border border-subtle-border bg-secondary-bg/70 p-3">{text(segment.label) ? <p className="text-sm font-semibold text-primary-text">{segment.label}</p> : null}{text(segment.description) ? <p className="mt-2 text-sm leading-6 text-secondary-text">{segment.description}</p> : null}{list(segment.why_not_target).length > 0 ? <ul className="mt-3 space-y-2 text-sm leading-6 text-secondary-text">{list(segment.why_not_target).slice(0, 2).map((item) => <li key={item} className="flex gap-2"><span className="text-tertiary-text">*</span><span>{item}</span></li>)}</ul> : null}</article>)}</div></section></div>
+            <div className="mt-6 flex justify-end"><Button onClick={() => onComplete({ handle: icpResult.handle })} variant="primary" className="onboarding-btn onboarding-btn-primary min-w-[220px]">Continue</Button></div>
           </div></div></div></div> : null}
-
-          {showIcpResponse && icpResult ? (
-            <ProjectDiscoveryOutreachFlow
-              handle={icpResult.handle}
-              accountCount={
-                directoryFilters.status === "ready" ? directoryFilters.accountCount : null
-              }
-            />
-          ) : null}
         </div>
       </div>
     </div>

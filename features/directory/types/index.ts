@@ -309,7 +309,6 @@ export interface DirectoryFilterParams {
   current_company_none?: string;
   handleSearchKey?: string;
   bioSearchKey?: string;
-  bioSearchKeyAny?: string;
   searchKey?: string;
   megaEventId?: string;
   eventId?: string;

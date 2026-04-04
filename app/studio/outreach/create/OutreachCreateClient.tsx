@@ -44,21 +44,21 @@ const MESSAGE_TEMPLATES = [
     title: "Direct intro",
     description: "A short introduction for relevant creators or partners.",
     body:
-      "Hey {{handle}}, love the work you're doing. We're opening a focused campaign and thought you could be a strong fit. Open to a quick look?",
+      "Hey {{handle}}, love the work you're doing around {{topic}}. We're opening a focused campaign and thought you could be a strong fit. Open to a quick look?",
   },
   {
     id: "beta-invite",
     title: "Beta invite",
     description: "Invite people into an early campaign or product push.",
     body:
-      "Hi {{handle}}, we're inviting a small group into our next outreach wave. If you're interested, I can share the brief and expected outcomes.",
+      "Hi {{handle}}, we're inviting a small group into our next outreach wave for {{product}}. If you're interested, I can share the brief and expected outcomes.",
   },
   {
     id: "collab-angle",
     title: "Collab angle",
     description: "Lead with a value exchange instead of a generic pitch.",
     body:
-      "Hey {{handle}}, reaching out because your audience feels like a strong fit for who we're trying to reach. We'd love to explore a simple collab if the angle feels relevant to you.",
+      "Hey {{handle}}, reaching out because your audience overlaps with the people we're trying to reach for {{campaign}}. We'd love to explore a simple collab if the angle feels relevant to you.",
   },
 ] as const;
 

@@ -144,7 +144,14 @@ export function OnboardingFlow({
     }));
   };
 
-  const buildProjectHref = (handle: string) => `/project/${encodeURIComponent(handle)}`;
+  const buildIcpCoverageHref = (handle: string) => {
+    const params = new URLSearchParams({
+      source: "hackathon",
+      handle,
+    });
+
+    return `/data-room/target-users?${params.toString()}`;
+  };
 
   const handleComplete = (submittedState: OnboardingState, resolvedHandle?: string) => {
     if (testMode) {
@@ -156,7 +163,9 @@ export function OnboardingFlow({
     if (editMode) {
       router.replace(origin || "/settings?tab=general");
     } else {
-      router.replace(resolvedHandle ? buildProjectHref(resolvedHandle) : "/project/twitter-handle");
+      router.replace(
+        resolvedHandle ? buildIcpCoverageHref(resolvedHandle) : "/data-room/target-users"
+      );
     }
   };
 

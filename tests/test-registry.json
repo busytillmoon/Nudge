@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastUpdatedOn": "2026-04-05",
+  "lastUpdatedOn": "2026-04-04",
   "cases": [
     {
       "id": "agent-analyze-top-tweets-resolves-own-handle-and-builds-context",
@@ -2088,7 +2088,7 @@
       "file": "tests/app/onboarding.page.dom.test.tsx",
       "layer": "page-smoke",
       "area": "onboarding",
-      "description": "The onboarding page blocks continue until both project fields are provided, then keeps the user in the inline Dopamyn chat after the live ICP coverage is ready without showing a second Continue CTA."
+      "description": "The onboarding page blocks continue until both project fields are provided, then keeps the user in the inline Dopamyn chat until the live ICP coverage is ready."
     },
     {
       "id": "onboarding-page-project-icp-cache-hit-redirect",
@@ -2105,30 +2105,6 @@
       "layer": "page-smoke",
       "area": "onboarding",
       "description": "The onboarding page keeps the inline Dopamyn chat stable when a cached ICP response is missing the old nested payload shape."
-    },
-    {
-      "id": "onboarding-page-icp-outreach-planner-wallet-gate",
-      "addedOn": "2026-04-05",
-      "file": "tests/app/onboarding.page.dom.test.tsx",
-      "layer": "page-smoke",
-      "area": "onboarding",
-      "description": "After ICP coverage loads, the onboarding chat opens an inline outreach planner that explains the $0.10 per-DM pricing, supports preset templates, calculates spend plus service fee, and ends on a Connect wallet CTA when no wallet is saved."
-    },
-    {
-      "id": "onboarding-page-icp-outreach-planner-custom-template",
-      "addedOn": "2026-04-05",
-      "file": "tests/app/onboarding.page.dom.test.tsx",
-      "layer": "page-smoke",
-      "area": "onboarding",
-      "description": "The onboarding outreach planner lets the user write a custom message template, select it inline, and carry that custom copy into the final plan preview."
-    },
-    {
-      "id": "onboarding-page-icp-outreach-planner-launch-cta",
-      "addedOn": "2026-04-05",
-      "file": "tests/app/onboarding.page.dom.test.tsx",
-      "layer": "page-smoke",
-      "area": "onboarding",
-      "description": "When the signed-in user already has a wallet, the onboarding outreach planner switches the final action from Connect wallet to Launch campaign and routes the launch handoff to the outreach create page."
     },
     {
       "id": "project-handle-defaults-to-icp-coverage-tab",
