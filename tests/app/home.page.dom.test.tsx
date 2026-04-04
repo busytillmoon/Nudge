@@ -78,17 +78,41 @@ describe("HomePage", () => {
       screen.getByText("List of projects that have hosted ambassador outreach campaign"),
     ).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "List your project" })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: "Dopamyn" })).toBeInTheDocument();
+    const dopamynHeading = screen.getByRole("heading", { name: "Dopamyn" });
+    const dopamynCard = dopamynHeading.closest("a");
+
+    expect(dopamynHeading).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Builder DAO" })).toBeInTheDocument();
     expect(screen.getByText("@dopamynhq")).toBeInTheDocument();
     expect(screen.getByText("Campaign OS for smart distribution teams.")).toBeInTheDocument();
-    expect(screen.getByText("$4,200")).toBeInTheDocument();
-    expect(screen.getByText("8,200")).toBeInTheDocument();
-    expect(screen.getByText("Unavailable")).toBeInTheDocument();
     expect(screen.getByAltText("Dopamyn profile image")).toHaveAttribute(
       "src",
       "https://example.com/dopamyn.png",
     );
+    expect(dopamynCard).not.toBeNull();
+    expect(
+      within(dopamynCard as HTMLElement).getByText("Web3 growth teams"),
+    ).toBeInTheDocument();
+    expect(
+      within(dopamynCard as HTMLElement).getByText("Scaled audience"),
+    ).toBeInTheDocument();
+    expect(
+      within(dopamynCard as HTMLElement).getByText("+1 more"),
+    ).toBeInTheDocument();
+    expect(within(dopamynCard as HTMLElement).getByText("$4,200")).toBeInTheDocument();
+    expect(
+      within(dopamynCard as HTMLElement).getByText("/ $5,200"),
+    ).toBeInTheDocument();
+    expect(
+      within(dopamynCard as HTMLElement).getByText("240 of 540 people contacted"),
+    ).toBeInTheDocument();
+    expect(
+      within(dopamynCard as HTMLElement).getByText("240 participants"),
+    ).toBeInTheDocument();
+    expect(screen.getByText("No project summary available yet.")).toBeInTheDocument();
+    expect(
+      within(dopamynCard as HTMLElement).queryByText("6 campaigns hosted"),
+    ).not.toBeInTheDocument();
   });
 
   it("[home-page-host-card-links-to-project-icp-report] links each host card to the matching project icp coverage route", async () => {
@@ -99,7 +123,9 @@ describe("HomePage", () => {
 
     expect(dopamynCard).not.toBeNull();
     expect(dopamynCard).toHaveAttribute("href", "/project/dopamynhq");
-    expect(within(dopamynCard as HTMLElement).getByText("View report")).toBeInTheDocument();
+    expect(
+      within(dopamynCard as HTMLElement).getByText("Open ICP coverage"),
+    ).toBeInTheDocument();
   });
 
   it("[home-page-list-project-starts-new-project-onboarding] routes the list-your-project CTA into a fresh brand onboarding flow", async () => {

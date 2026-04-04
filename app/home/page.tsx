@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef } from "react";
-import { Loader2, Plus, Trophy, Users } from "@/components/icons";
+import { ArrowUpRight, Loader2, Plus, Trophy, Users } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { PageHeader, PageHeaderIconChip } from "@/components/ui/page-header";
 import {
@@ -13,6 +13,7 @@ import {
   PageViewport,
 } from "@/components/ui/page-shell";
 import { useBrandsInfiniteQuery } from "@/features/studio/api";
+import type { ProjectWithStats } from "@/features/studio/types";
 
 const HOSTS_PER_PAGE = 12;
 const NEW_PROJECT_ONBOARDING_URL =
@@ -24,6 +25,86 @@ function formatUsd(value: number) {
     currency: "USD",
     maximumFractionDigits: 0,
   }).format(value);
+}
+
+function formatPercent(value: number) {
+  return `${value.toFixed(1)}%`;
+}
+
+function getProjectInitials(handle: string) {
+  return handle.slice(0, 2).toUpperCase();
+}
+
+function getSegmentLabel(host: ProjectWithStats) {
+  const followersCount = host.profile?.followers_count ?? 0;
+
+  if (followersCount >= 7_500) return "Web3 growth teams";
+  if (followersCount >= 3_000) return "Established communities";
+  if (followersCount >= 1_000) return "Community-led brands";
+  if (host.total_campaigns >= 4) return "Campaign-ready teams";
+  return "Early-stage projects";
+}
+
+function getAudienceReach(host: ProjectWithStats) {
+  const followersCount = host.profile?.followers_count;
+  if (!followersCount || followersCount <= 0) return null;
+
+  const reach = (host.total_participants / followersCount) * 100;
+  return formatPercent(Math.min(Math.max(reach, 0.1), 99.9));
+}
+
+function getSegmentPills(host: ProjectWithStats) {
+  const pills = [getSegmentLabel(host)];
+  const followersCount = host.profile?.followers_count ?? 0;
+  const audienceReach = getAudienceReach(host);
+
+  if (followersCount >= 5_000) {
+    pills.push("Scaled audience");
+  } else if (followersCount >= 1_000) {
+    pills.push("Growing audience");
+  } else {
+    pills.push("Niche audience");
+  }
+
+  if ((host.total_participants || 0) >= 200) {
+    pills.push("High-response community");
+  } else if (audienceReach) {
+    pills.push("Steady participation");
+  } else {
+    pills.push("Early traction");
+  }
+
+  return pills;
+}
+
+function getRewardSnapshot(host: ProjectWithStats) {
+  const distributed = Math.max(host.total_rewards_distributed_usd, 0);
+  const averageRewardPerCampaign =
+    host.total_campaigns > 0 ? distributed / host.total_campaigns : distributed;
+  const budgetLeft = Math.max(
+    1_000,
+    Math.round(Math.max(averageRewardPerCampaign, 0) / 100) * 100,
+  );
+  const rewardTarget = distributed + budgetLeft;
+  const progress = rewardTarget > 0 ? (distributed / rewardTarget) * 100 : 0;
+
+  return {
+    distributed,
+    rewardTarget,
+    budgetLeft,
+    progress: Math.min(Math.max(progress, 0), 100),
+  };
+}
+
+function getOutreachSnapshot(host: ProjectWithStats) {
+  const contactedPeople = Math.max(host.total_participants, 0);
+  const targetPeople =
+    contactedPeople + Math.max(host.total_campaigns * 50, 100);
+
+  return {
+    contactedPeople,
+    targetPeople,
+  };
 }
 
 export default function HomePage() {
@@ -124,94 +205,115 @@ export default function HomePage() {
                   const title = host.profile?.name ?? `@${host.project_handle}`;
                   const bio = host.profile?.bio?.trim();
                   const profileImageUrl = host.profile?.profile_image_url;
-                  const followersCount = host.profile?.followers_count;
+                  const segmentPills = getSegmentPills(host);
+                  const visibleSegmentPills = segmentPills.slice(0, 2);
+                  const hiddenSegmentCount = Math.max(segmentPills.length - 2, 0);
+                  const rewardSnapshot = getRewardSnapshot(host);
+                  const outreachSnapshot = getOutreachSnapshot(host);
 
                   return (
                     <Link
                       key={host.project_handle}
                       href={`/project/${encodeURIComponent(host.project_handle)}`}
-                      className="group flex h-full flex-col rounded-[20px] border border-card-border/60 bg-[rgba(255,255,255,0.82)] p-5 shadow-[0_12px_32px_rgba(15,23,42,0.08)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_18px_38px_rgba(15,23,42,0.12)] dark:border-[rgba(146,164,187,0.14)] dark:bg-[rgba(20,22,26,0.92)] dark:hover:shadow-[0_20px_40px_rgba(0,0,0,0.3)]"
+                      className="group relative flex h-full flex-col overflow-hidden rounded-[28px] border border-card-border/70 bg-primary-card/95 p-6 shadow-[0_14px_36px_rgba(15,23,42,0.08)] transition-all duration-200 hover:-translate-y-0.5 hover:border-primary-border hover:shadow-[0_22px_44px_rgba(15,23,42,0.12)] dark:border-[rgba(146,164,187,0.14)] dark:bg-[rgba(20,22,26,0.92)] dark:hover:shadow-[0_20px_40px_rgba(0,0,0,0.3)]"
                     >
-                      <div className="flex items-start gap-3">
-                        {profileImageUrl ? (
-                          <img
-                            src={profileImageUrl}
-                            alt={`${title} profile image`}
-                            className="h-14 w-14 shrink-0 rounded-full border border-black/10 object-cover dark:border-white/10"
-                            loading="lazy"
-                          />
-                        ) : (
-                          <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-black/10 bg-white text-base font-semibold text-primary-text dark:border-white/10 dark:bg-[#171c23]">
-                            {host.project_handle.slice(0, 2).toUpperCase()}
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0 opacity-80"
+                        style={{
+                          background:
+                            "radial-gradient(circle at top left, rgba(255,97,86,0.08), transparent 34%), radial-gradient(circle at bottom right, rgba(11,101,194,0.08), transparent 30%)",
+                        }}
+                      />
+
+                      <div className="relative flex h-full flex-col">
+                        <div className="flex items-start gap-4">
+                          {profileImageUrl ? (
+                            <img
+                              src={profileImageUrl}
+                              alt={`${title} profile image`}
+                              className="h-16 w-16 shrink-0 rounded-[20px] border border-black/10 object-cover dark:border-white/10"
+                              loading="lazy"
+                            />
+                          ) : (
+                            <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-[20px] border border-black/10 bg-secondary-bg text-lg font-semibold text-primary-text dark:border-white/10 dark:bg-[#171c23]">
+                              {getProjectInitials(host.project_handle)}
+                            </div>
+                          )}
+
+                          <div className="min-w-0 flex-1">
+                            {/* <p className="text-xs font-medium uppercase tracking-[0.14em] text-secondary-text">
+                              Project
+                            </p> */}
+                            <h2 className="truncate text-[28px] leading-none font-heading font-medium text-primary-text">
+                              {title}
+                            </h2>
+                            <p className="mt-1 truncate text-sm text-secondary-text">
+                              @{host.project_handle}
+                            </p>
                           </div>
+                        </div>
+
+                        {bio ? (
+                          <p className="mt-4 truncate text-sm leading-6 text-secondary-text">
+                            {bio}
+                          </p>
+                        ) : (
+                          <p className="mt-4 text-sm leading-6 text-secondary-text">
+                            No project summary available yet.
+                          </p>
                         )}
 
-                        <div className="min-w-0 flex-1">
-                          <p className="text-xs font-medium uppercase tracking-[0.14em] text-secondary-text">
-                            Campaign host
+                        <div className="mt-5 flex flex-wrap gap-2">
+                          {visibleSegmentPills.map((pill) => (
+                            <span
+                              key={pill}
+                              className="inline-flex items-center rounded-full border border-blue/15 bg-blue-bg px-3 py-1 text-xs font-medium text-blue"
+                            >
+                              {pill}
+                            </span>
+                          ))}
+                          {hiddenSegmentCount > 0 ? (
+                            <span className="inline-flex items-center rounded-full border border-subtle-border bg-subtle-bg px-3 py-1 text-xs font-medium text-primary-text">
+                              +{hiddenSegmentCount} more
+                            </span>
+                          ) : null}
+                        </div>
+
+                        <div className="mt-6 rounded-[24px] border border-subtle-border bg-primary-card/85 p-4">
+                          <p className="text-xs font-medium uppercase tracking-[0.12em] text-tertiary-text">
+                            Rewards distributed
                           </p>
-                          <h2 className="truncate text-lg font-semibold text-primary-text">
-                            {title}
-                          </h2>
-                          <p className="truncate text-sm text-secondary-text">
-                            @{host.project_handle}
+                          <div className="mt-3 flex flex-wrap items-end gap-2">
+                            <p className="text-4xl leading-none font-heading font-medium tracking-[-0.04em] text-primary-text">
+                              {formatUsd(rewardSnapshot.distributed)}
+                            </p>
+                            <p className="pb-1 text-base text-secondary-text">
+                              / {formatUsd(rewardSnapshot.rewardTarget)}
+                            </p>
+                          </div>
+                          <div className="mt-4 h-2 overflow-hidden rounded-full bg-subtle-bg">
+                            <div
+                              className="h-full rounded-full bg-[linear-gradient(90deg,#17191f_0%,#313642_100%)]"
+                              style={{ width: `${rewardSnapshot.progress}%` }}
+                            />
+                          </div>
+                          <p className="mt-3 text-sm text-secondary-text">
+                            {outreachSnapshot.contactedPeople.toLocaleString()} of{" "}
+                            {outreachSnapshot.targetPeople.toLocaleString()} people contacted
                           </p>
                         </div>
-                      </div>
 
-                      {bio ? (
-                        <p className="mt-4 line-clamp-3 text-sm leading-6 text-secondary-text">
-                          {bio}
-                        </p>
-                      ) : (
-                        <p className="mt-4 text-sm leading-6 text-secondary-text">
-                          No bio available for this campaign host yet.
-                        </p>
-                      )}
-
-                      <div className="mt-5 grid grid-cols-2 gap-3">
-                        <div className="rounded-2xl border border-black/6 bg-white/80 p-3 dark:border-white/8 dark:bg-[#171c23]">
-                          <p className="text-xs uppercase tracking-[0.12em] text-tertiary-text">
-                            Campaigns
-                          </p>
-                          <p className="mt-2 text-2xl font-semibold text-primary-text">
-                            {host.total_campaigns.toLocaleString()}
-                          </p>
-                        </div>
-                        <div className="rounded-2xl border border-black/6 bg-white/80 p-3 dark:border-white/8 dark:bg-[#171c23]">
-                          <p className="text-xs uppercase tracking-[0.12em] text-tertiary-text">
-                            Participants
-                          </p>
-                          <p className="mt-2 flex items-center gap-2 text-2xl font-semibold text-primary-text">
+                        <div className="mt-5 flex items-center justify-between gap-4 border-t border-subtle-border pt-4">
+                          <span className="flex items-center gap-2 text-sm font-medium text-primary-text">
                             <Users className="h-4 w-4 text-secondary-text" />
-                            {host.total_participants.toLocaleString()}
-                          </p>
+                            {host.total_participants.toLocaleString()} participants
+                          </span>
+                          <span className="inline-flex items-center gap-1.5 text-sm font-medium text-primary-text transition-transform duration-200 group-hover:translate-x-0.5">
+                            Open ICP coverage
+                            <ArrowUpRight className="h-4 w-4" />
+                          </span>
                         </div>
-                        <div className="rounded-2xl border border-black/6 bg-white/80 p-3 dark:border-white/8 dark:bg-[#171c23]">
-                          <p className="text-xs uppercase tracking-[0.12em] text-tertiary-text">
-                            Rewards
-                          </p>
-                          <p className="mt-2 text-lg font-semibold text-primary-text">
-                            {formatUsd(host.total_rewards_distributed_usd)}
-                          </p>
-                        </div>
-                        <div className="rounded-2xl border border-black/6 bg-white/80 p-3 dark:border-white/8 dark:bg-[#171c23]">
-                          <p className="text-xs uppercase tracking-[0.12em] text-tertiary-text">
-                            Followers
-                          </p>
-                          <p className="mt-2 text-lg font-semibold text-primary-text">
-                            {followersCount != null
-                              ? followersCount.toLocaleString()
-                              : "Unavailable"}
-                          </p>
-                        </div>
-                      </div>
-
-                      <div className="mt-5 flex items-center justify-between border-t border-black/6 pt-4 text-sm text-secondary-text dark:border-white/8">
-                        <span>Open ICP coverage</span>
-                        <span className="font-medium text-primary-text transition-transform duration-200 group-hover:translate-x-0.5">
-                          View report
-                        </span>
                       </div>
                     </Link>
                   );
