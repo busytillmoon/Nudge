@@ -15,6 +15,7 @@ interface OnboardingFlowProps {
   editMode?: boolean;
   forcedStepId?: string;
   origin?: string;
+  freshFlowType?: FlowType;
 }
 
 const getInitialState = (): OnboardingState => ({
@@ -42,6 +43,7 @@ export function OnboardingFlow({
   editMode = false,
   forcedStepId,
   origin,
+  freshFlowType,
 }: OnboardingFlowProps) {
   const router = useRouter();
   const [showEntryScreen, setShowEntryScreen] = useState(true);
@@ -56,6 +58,19 @@ export function OnboardingFlow({
   // Fetch existing user info on mount to check onboarding status
   useEffect(() => {
     if (testMode) {
+      setHasCheckedProgress(true);
+      return;
+    }
+
+    if (freshFlowType) {
+      const firstStep = getFirstStepForFlow(freshFlowType);
+      setState({
+        ...getInitialState(),
+        flowType: freshFlowType,
+        currentStepId: forcedStepId ?? firstStep.id,
+      });
+      setShowEntryScreen(false);
+      setShowSteps(true);
       setHasCheckedProgress(true);
       return;
     }
@@ -157,7 +172,7 @@ export function OnboardingFlow({
       isCancelled = true;
       window.clearTimeout(failSafeTimeout);
     };
-  }, [editMode, forcedStepId, router, testMode]);
+  }, [editMode, forcedStepId, freshFlowType, router, testMode]);
 
   // Handle flow type selection from entry screen
   const handleFlowSelect = (flowType: FlowType) => {

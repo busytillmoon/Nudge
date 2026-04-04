@@ -1,215 +1,247 @@
 "use client";
 
-import { Button } from "@/components/ui/button";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useUser } from "@/lib/auth/context/user-context";
-import { useTwitterAuth } from "@/lib/auth/context/auth-context";
-import { Loader2 } from "@/components/icons";
-import { useEffect, useState } from "react";
-import { getUserInfo } from "@/features/onboarding/api";
-import type { OnboardingState } from "@/features/onboarding/types";
-import { syncSidebarCollapsed } from "@/lib/sidebar-state";
+import { useCallback, useEffect, useMemo, useRef } from "react";
+import { Loader2, Plus, Trophy, Users } from "@/components/icons";
+import { Button } from "@/components/ui/button";
+import { PageHeader, PageHeaderIconChip } from "@/components/ui/page-header";
+import {
+  PageBody,
+  PageSection,
+  PageTableArea,
+  PageViewport,
+} from "@/components/ui/page-shell";
+import { useBrandsInfiniteQuery } from "@/features/studio/api";
 
-const STAGE_LABELS: Record<string, string> = {
-  "pre-launch": "Pre-launch",
-  "recently-launched": "Recently Launched",
-  growing: "Growing",
-  established: "Established",
-};
+const HOSTS_PER_PAGE = 12;
+const NEW_PROJECT_ONBOARDING_URL =
+  "/onboarding?mode=new-project&flow=brand&origin=%2Fhome";
 
-const BRAND_TYPE_LABELS: Record<string, string> = {
-  "brand-project": "Brand / Project",
-  community: "Community",
-  dao: "DAO",
-  asset: "Asset",
-  "marketing-agency": "Marketing Agency",
-};
+function formatUsd(value: number) {
+  return new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency: "USD",
+    maximumFractionDigits: 0,
+  }).format(value);
+}
 
 export default function HomePage() {
   const router = useRouter();
-  const { user, isLoading: userLoading } = useUser();
-  const { isAuthenticated, isLoading: authLoading } = useTwitterAuth();
-  const [onboardingData, setOnboardingData] = useState<Partial<OnboardingState> | null>(null);
-  const [dataLoading, setDataLoading] = useState(true);
+  const observerTarget = useRef<HTMLDivElement>(null);
+  const { data, isLoading, fetchNextPage, hasNextPage, isFetchingNextPage } =
+    useBrandsInfiniteQuery({
+      limit: HOSTS_PER_PAGE,
+      sortBy: "total_campaigns",
+      sortOrder: "desc",
+    });
 
-  const onboardingCompleted = (() => {
-    const value = user?.onboarding_completed;
-    if (typeof value === "boolean") return value;
-    if (typeof value === "number") return value === 1;
-    if (typeof value === "string") {
-      const normalized = value.trim().toLowerCase();
-      return normalized === "true" || normalized === "1";
-    }
-    return false;
-  })();
+  const hosts = useMemo(() => {
+    const allHosts = data?.pages.flatMap((page) => page.projects) ?? [];
+    const seen = new Set<string>();
+
+    return allHosts.filter((host) => {
+      const key = host.project_handle.toLowerCase();
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    });
+  }, [data]);
+
+  const handleObserver = useCallback(
+    (entries: IntersectionObserverEntry[]) => {
+      const [entry] = entries;
+
+      if (entry?.isIntersecting && hasNextPage && !isFetchingNextPage) {
+        void fetchNextPage();
+      }
+    },
+    [fetchNextPage, hasNextPage, isFetchingNextPage],
+  );
 
   useEffect(() => {
-    if (!isAuthenticated || !onboardingCompleted) {
-      setDataLoading(false);
-      return;
-    }
+    if (typeof IntersectionObserver === "undefined") return;
 
-    let cancelled = false;
-    (async () => {
-      try {
-        const result = await getUserInfo();
-        if (!cancelled && result.success && result.data) {
-          setOnboardingData(result.data);
-        }
-      } catch {
-        // ignore - just show basic info
-      } finally {
-        if (!cancelled) setDataLoading(false);
-      }
-    })();
+    const element = observerTarget.current;
+    if (!element || !hasNextPage) return;
 
-    return () => { cancelled = true; };
-  }, [isAuthenticated, onboardingCompleted]);
+    const observer = new IntersectionObserver(handleObserver, {
+      root: null,
+      rootMargin: "20px",
+      threshold: 0.1,
+    });
 
-  if (authLoading || userLoading || dataLoading) {
-    return (
-      <div className="flex min-h-screen items-center justify-center">
-        <Loader2 className="h-8 w-8 animate-spin text-muted-foreground" />
-      </div>
-    );
-  }
+    observer.observe(element);
 
-  // Not onboarded yet - show CTA
-  if (!onboardingCompleted) {
-    return (
-      <div className="flex min-h-screen flex-col items-center justify-center gap-8 px-4">
-        <h1 className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
-          Your Web3 Growth Engine
-        </h1>
-        <Button
-          size="lg"
-          onClick={() => router.push("/onboarding")}
-          className="text-lg px-8 py-6"
-        >
-          Onboard your project
-        </Button>
-      </div>
-    );
-  }
-
-  // Onboarded - show project details
-  const brandType = onboardingData?.brandType;
-  const brandStage = onboardingData?.brandStage;
-  const flowType = onboardingData?.flowType;
-  const goals = onboardingData?.goals ?? [];
-  const token = onboardingData?.token;
-  const individualRole = onboardingData?.individualRole;
+    return () => {
+      observer.disconnect();
+    };
+  }, [handleObserver, hasNextPage]);
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center gap-10 px-4 py-12">
-      <div className="flex flex-col items-center gap-3">
-        {user?.profile_image_url && (
-          <img
-            src={user.profile_image_url}
-            alt={user.name ?? "Profile"}
-            className="h-20 w-20 rounded-full border-2 border-border object-cover"
-          />
-        )}
-        <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-          Welcome back{user?.name ? `, ${user.name}` : ""}
-        </h1>
-        <p className="text-muted-foreground text-base">
-          Your Web3 Growth Engine
-        </p>
-      </div>
+    <PageViewport className="table-region-fill">
+      <PageSection className="section-heading">
+        <PageHeader
+          title={
+            <span className="flex items-center gap-2.5">
+              <PageHeaderIconChip
+                iconSrc="/icons/building.2.fill.svg"
+                className="bg-muted text-red"
+              />
+              Reach Out to Your Customers
+            </span>
+          }
+          description="List of projects that have hosted ambassador outreach campaign"
+          size="md"
+          className="mb-0"
+          action={
+            <Button
+              type="button"
+              size="sm"
+              className="gap-1.5 rounded-full"
+              onClick={() => {
+                router.push(NEW_PROJECT_ONBOARDING_URL);
+              }}
+            >
+              <Plus className="h-4 w-4" />
+              <span>List your project</span>
+            </Button>
+          }
+        />
+      </PageSection>
 
-      {/* Project Details Card */}
-      <div className="w-full max-w-lg rounded-xl border border-border bg-card p-6 shadow-sm">
-        <h2 className="mb-4 text-lg font-semibold text-foreground">
-          Project Overview
-        </h2>
-
-        <div className="space-y-3 text-sm">
-          {flowType && (
-            <div className="flex justify-between">
-              <span className="text-muted-foreground">Type</span>
-              <span className="font-medium text-foreground capitalize">
-                {flowType === "brand"
-                  ? (brandType ? BRAND_TYPE_LABELS[brandType] ?? brandType : "Brand / Project")
-                  : (individualRole ?? "Individual")}
-              </span>
+      <PageBody className="gap-0">
+        <PageTableArea className="mt-6 overflow-visible pb-4">
+          {isLoading && hosts.length === 0 ? (
+            <div className="flex flex-col items-center justify-center gap-4 py-12 text-center">
+              <Loader2 className="h-8 w-8 animate-spin text-secondary-text" />
+              <p className="text-lg text-secondary-text">Loading campaign hosts...</p>
             </div>
-          )}
+          ) : hosts.length > 0 ? (
+            <div className="space-y-6">
+              <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
+                {hosts.map((host) => {
+                  const title = host.profile?.name ?? `@${host.project_handle}`;
+                  const bio = host.profile?.bio?.trim();
+                  const profileImageUrl = host.profile?.profile_image_url;
+                  const followersCount = host.profile?.followers_count;
 
-          {brandStage && (
-            <div className="flex justify-between">
-              <span className="text-muted-foreground">Stage</span>
-              <span className="font-medium text-foreground">
-                {STAGE_LABELS[brandStage] ?? brandStage}
-              </span>
-            </div>
-          )}
+                  return (
+                    <Link
+                      key={host.project_handle}
+                      href={`/studio/brands/${encodeURIComponent(host.project_handle)}`}
+                      className="group flex h-full flex-col rounded-[20px] border border-card-border/60 bg-[rgba(255,255,255,0.82)] p-5 shadow-[0_12px_32px_rgba(15,23,42,0.08)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_18px_38px_rgba(15,23,42,0.12)] dark:border-[rgba(146,164,187,0.14)] dark:bg-[rgba(20,22,26,0.92)] dark:hover:shadow-[0_20px_40px_rgba(0,0,0,0.3)]"
+                    >
+                      <div className="flex items-start gap-3">
+                        {profileImageUrl ? (
+                          <img
+                            src={profileImageUrl}
+                            alt={`${title} profile image`}
+                            className="h-14 w-14 shrink-0 rounded-full border border-black/10 object-cover dark:border-white/10"
+                            loading="lazy"
+                          />
+                        ) : (
+                          <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-black/10 bg-white text-base font-semibold text-primary-text dark:border-white/10 dark:bg-[#171c23]">
+                            {host.project_handle.slice(0, 2).toUpperCase()}
+                          </div>
+                        )}
 
-          {token?.ticker && (
-            <div className="flex justify-between">
-              <span className="text-muted-foreground">Token</span>
-              <span className="font-medium text-foreground">
-                ${token.ticker}
-                {token.blockchain ? ` (${token.blockchain})` : ""}
-              </span>
-            </div>
-          )}
+                        <div className="min-w-0 flex-1">
+                          <p className="text-xs font-medium uppercase tracking-[0.14em] text-secondary-text">
+                            Campaign host
+                          </p>
+                          <h2 className="truncate text-lg font-semibold text-primary-text">
+                            {title}
+                          </h2>
+                          <p className="truncate text-sm text-secondary-text">
+                            @{host.project_handle}
+                          </p>
+                        </div>
+                      </div>
 
-          {user?.followers != null && (
-            <div className="flex justify-between">
-              <span className="text-muted-foreground">Followers</span>
-              <span className="font-medium text-foreground">
-                {user.followers.toLocaleString()}
-              </span>
-            </div>
-          )}
+                      {bio ? (
+                        <p className="mt-4 line-clamp-3 text-sm leading-6 text-secondary-text">
+                          {bio}
+                        </p>
+                      ) : (
+                        <p className="mt-4 text-sm leading-6 text-secondary-text">
+                          No bio available for this campaign host yet.
+                        </p>
+                      )}
 
-          {user?.smart_followers != null && (
-            <div className="flex justify-between">
-              <span className="text-muted-foreground">Smart Followers</span>
-              <span className="font-medium text-foreground">
-                {user.smart_followers.toLocaleString()}
-              </span>
-            </div>
-          )}
+                      <div className="mt-5 grid grid-cols-2 gap-3">
+                        <div className="rounded-2xl border border-black/6 bg-white/80 p-3 dark:border-white/8 dark:bg-[#171c23]">
+                          <p className="text-xs uppercase tracking-[0.12em] text-tertiary-text">
+                            Campaigns
+                          </p>
+                          <p className="mt-2 text-2xl font-semibold text-primary-text">
+                            {host.total_campaigns.toLocaleString()}
+                          </p>
+                        </div>
+                        <div className="rounded-2xl border border-black/6 bg-white/80 p-3 dark:border-white/8 dark:bg-[#171c23]">
+                          <p className="text-xs uppercase tracking-[0.12em] text-tertiary-text">
+                            Participants
+                          </p>
+                          <p className="mt-2 flex items-center gap-2 text-2xl font-semibold text-primary-text">
+                            <Users className="h-4 w-4 text-secondary-text" />
+                            {host.total_participants.toLocaleString()}
+                          </p>
+                        </div>
+                        <div className="rounded-2xl border border-black/6 bg-white/80 p-3 dark:border-white/8 dark:bg-[#171c23]">
+                          <p className="text-xs uppercase tracking-[0.12em] text-tertiary-text">
+                            Rewards
+                          </p>
+                          <p className="mt-2 text-lg font-semibold text-primary-text">
+                            {formatUsd(host.total_rewards_distributed_usd)}
+                          </p>
+                        </div>
+                        <div className="rounded-2xl border border-black/6 bg-white/80 p-3 dark:border-white/8 dark:bg-[#171c23]">
+                          <p className="text-xs uppercase tracking-[0.12em] text-tertiary-text">
+                            Followers
+                          </p>
+                          <p className="mt-2 text-lg font-semibold text-primary-text">
+                            {followersCount != null
+                              ? followersCount.toLocaleString()
+                              : "Unavailable"}
+                          </p>
+                        </div>
+                      </div>
 
-          {goals.length > 0 && (
-            <div className="flex flex-col gap-1.5 pt-1">
-              <span className="text-muted-foreground">Goals</span>
-              <div className="flex flex-wrap gap-1.5">
-                {goals.map((goal) => (
-                  <span
-                    key={goal}
-                    className="rounded-full bg-muted px-2.5 py-0.5 text-xs font-medium text-foreground"
-                  >
-                    {goal}
-                  </span>
-                ))}
+                      <div className="mt-5 flex items-center justify-between border-t border-black/6 pt-4 text-sm text-secondary-text dark:border-white/8">
+                        <span>Open host details</span>
+                        <span className="font-medium text-primary-text transition-transform duration-200 group-hover:translate-x-0.5">
+                          View profile
+                        </span>
+                      </div>
+                    </Link>
+                  );
+                })}
               </div>
+
+              {hasNextPage ? (
+                <div
+                  ref={observerTarget}
+                  className="flex items-center justify-center py-4"
+                >
+                  {isFetchingNextPage ? (
+                    <Loader2 className="h-6 w-6 animate-spin text-primary-text" />
+                  ) : null}
+                </div>
+              ) : null}
+            </div>
+          ) : (
+            <div className="py-12 text-center">
+              <Trophy className="mx-auto mb-4 h-16 w-16 text-light-tertiary" />
+              <h2 className="mb-2 text-lg font-semibold text-light-tertiary">
+                No campaign hosts found
+              </h2>
+              <p className="text-muted-foreground">
+                Once hosts are available from the campaign host API, they will appear here.
+              </p>
             </div>
           )}
-        </div>
-      </div>
-
-      {/* Actions */}
-      <div className="flex flex-wrap items-center gap-4">
-        <Button
-          size="lg"
-          onClick={() => router.push("/data-room/target-users")}
-        >
-          View ICP Coverage
-        </Button>
-        <Button
-          size="lg"
-          variant="outline"
-          onClick={() => {
-            syncSidebarCollapsed(true);
-            router.push("/settings?tab=general");
-          }}
-        >
-          Edit project details
-        </Button>
-      </div>
-    </div>
+        </PageTableArea>
+      </PageBody>
+    </PageViewport>
   );
 }

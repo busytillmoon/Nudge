@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastUpdatedOn": "2026-04-03",
+  "lastUpdatedOn": "2026-04-04",
   "cases": [
     {
       "id": "agent-analyze-top-tweets-resolves-own-handle-and-builds-context",
@@ -1969,6 +1969,30 @@
       "layer": "feature-unit",
       "area": "agent",
       "description": "The content generation tool returns a clear error when neither a topic nor enough context is supplied to generate content."
+    },
+    {
+      "id": "home-page-host-card-links-to-brand-detail",
+      "addedOn": "2026-04-04",
+      "file": "tests/app/home.page.dom.test.tsx",
+      "layer": "page-smoke",
+      "area": "home",
+      "description": "Each home page host card links directly to the matching studio host detail route."
+    },
+    {
+      "id": "home-page-host-cards-render-brand-api-data",
+      "addedOn": "2026-04-04",
+      "file": "tests/app/home.page.dom.test.tsx",
+      "layer": "page-smoke",
+      "area": "home",
+      "description": "The home page renders campaign host cards directly from the campaign host API payload used by the studio hosts page."
+    },
+    {
+      "id": "home-page-list-project-starts-new-project-onboarding",
+      "addedOn": "2026-04-04",
+      "file": "tests/app/home.page.dom.test.tsx",
+      "layer": "page-smoke",
+      "area": "home",
+      "description": "The home page keeps the List your project CTA wired to the fresh brand onboarding flow."
     }
   ]
 }

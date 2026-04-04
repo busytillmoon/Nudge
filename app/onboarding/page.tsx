@@ -12,22 +12,15 @@ export default function OnboardingPage() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const { isAuthenticated, isLoading } = useTwitterAuth();
-  const { user, isLoading: userLoading } = useUser();
+  const { isLoading: userLoading } = useUser();
   const [authCheckTimedOut, setAuthCheckTimedOut] = useState(false);
   const isEditing = searchParams.get("edit") === "1";
   const editStep = searchParams.get("step") ?? undefined;
   const origin = searchParams.get("origin") ?? undefined;
-
-  const onboardingCompleted = (() => {
-    const value = user?.onboarding_completed;
-    if (typeof value === "boolean") return value;
-    if (typeof value === "number") return value === 1;
-    if (typeof value === "string") {
-      const normalized = value.trim().toLowerCase();
-      return normalized === "true" || normalized === "1";
-    }
-    return false;
-  })();
+  const flowParam = searchParams.get("flow");
+  const modeParam = searchParams.get("mode");
+  const freshFlowType =
+    modeParam === "new-project" && flowParam === "brand" ? "brand" : undefined;
 
   // Redirect to home if not authenticated
   useEffect(() => {
@@ -69,6 +62,7 @@ export default function OnboardingPage() {
       editMode={isEditing}
       forcedStepId={editStep}
       origin={origin}
+      freshFlowType={freshFlowType}
     />
   );
 }
