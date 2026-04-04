@@ -27,8 +27,7 @@ const HOSTS_PER_PAGE = 12;
 const NEW_PROJECT_ONBOARDING_URL =
   "/onboarding?mode=new-project&flow=brand&origin=%2Fhome";
 
-const SEGMENT_PILL_CLASS =
-  "inline-flex shrink-0 items-center whitespace-nowrap rounded-full border border-subtle-border bg-subtle-bg px-2.5 py-1 text-[11px] font-medium text-secondary-text";
+const SEGMENT_PILL_CLASS = "segment-pill";
 
 /** Matches Tailwind `gap-2` for width math in the row below. */
 const SEGMENT_PILL_ROW_GAP_PX = 8;
@@ -236,15 +235,14 @@ function stableHash(input: string): number {
 
 function formatUrgencyHoursRemaining(totalHours: number): string {
   if (totalHours < 24) {
-    const h = totalHours;
-    return `${h} ${h === 1 ? "hour" : "hours"} remaining`;
+    return `${totalHours}h`;
   }
   const days = Math.floor(totalHours / 24);
   const rest = totalHours % 24;
   if (rest === 0) {
-    return `${days} ${days === 1 ? "day" : "days"} remaining`;
+    return `${days}d`;
   }
-  return `${days} ${days === 1 ? "day" : "days"} ${rest} ${rest === 1 ? "hour" : "hours"} remaining`;
+  return `${days}d ${rest}h`;
 }
 
 /** Display-only urgency window; stable per host. Shorter when the modeled pool is almost gone. */
@@ -396,7 +394,7 @@ export default function HomePage() {
                     <Link
                       key={host.project_handle}
                       href={`/project/${encodeURIComponent(host.project_handle)}`}
-                      className="group relative flex h-full flex-col overflow-hidden rounded-[28px] border border-black/[0.06] bg-gradient-to-br from-white via-white to-[#f4f6fa] px-6 py-6 shadow-[0_2px_8px_rgba(15,23,42,0.04),0_8px_28px_rgba(15,23,42,0.06)] transition-all duration-250 hover:-translate-y-1 hover:border-black/[0.10] hover:shadow-[0_8px_36px_rgba(15,23,42,0.12)] dark:border-white/[0.07] dark:bg-none dark:bg-[rgba(21,24,30,0.96)] dark:[background-image:linear-gradient(135deg,rgba(30,34,42,0.98),rgba(18,21,27,0.96))] dark:hover:shadow-[0_8px_36px_rgba(0,0,0,0.44)]"
+                      className="group relative flex h-full flex-col overflow-hidden rounded-[28px] border border-black/[0.06] bg-gradient-to-br from-white via-white to-[#f4f6fa] px-6 py-6 shadow-[0_2px_8px_rgba(15,23,42,0.04),0_8px_28px_rgba(15,23,42,0.06)] transition-all duration-250 hover:-translate-y-1 hover:border-black/[0.10] hover:shadow-[0_8px_36px_rgba(15,23,42,0.12)] dark:border-white/[0.07] dark:bg-none dark:bg-[rgba(22,22,22,0.96)] dark:[background-image:linear-gradient(135deg,rgba(28,28,28,0.98),rgba(18,18,18,0.96))] dark:hover:shadow-[0_8px_36px_rgba(0,0,0,0.44)]"
                     >
                       <div className="flex h-full min-h-0 flex-col gap-5">
                         {/* Header: avatar + name + urgency */}
@@ -409,31 +407,45 @@ export default function HomePage() {
                               loading="lazy"
                             />
                           ) : (
-                            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-black/[0.08] bg-secondary-bg text-[12px] font-semibold leading-none text-primary-text dark:border-white/[0.08] dark:bg-[#171c23]">
+                            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-black/[0.08] bg-secondary-bg text-[12px] font-semibold leading-none text-primary-text dark:border-white/[0.08] dark:bg-[#1a1a1a]">
                               {getProjectInitials(host.project_handle)}
                             </div>
                           )}
 
                           <div className="min-w-0 flex-1">
-                            <h2 className="truncate text-[15px] font-semibold leading-tight tracking-[-0.01em] text-primary-text">
-                              {displayName ?? handleDisplay}
-                            </h2>
+                            <div className="flex items-baseline justify-between gap-2">
+                              <h2 className="truncate text-[15px] font-semibold leading-tight tracking-[-0.01em] text-primary-text">
+                                {displayName ?? handleDisplay}
+                              </h2>
+                              {urgencyLabel ? (
+                                <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-red/[0.08] px-2 py-0.5">
+                                  <span
+                                    className="h-[11px] w-[11px] shrink-0 bg-red"
+                                    style={{
+                                      maskImage: "url(/icons/clock.fill.svg)",
+                                      WebkitMaskImage: "url(/icons/clock.fill.svg)",
+                                      maskSize: "contain",
+                                      WebkitMaskSize: "contain",
+                                      maskRepeat: "no-repeat",
+                                      WebkitMaskRepeat: "no-repeat",
+                                      maskPosition: "center",
+                                      WebkitMaskPosition: "center",
+                                    }}
+                                  />
+                                  <span className="text-[12px] font-[600] leading-none text-red">{urgencyLabel}</span>
+                                </span>
+                              ) : null}
+                            </div>
                             {displayName ? (
                               <p className="mt-0.5 truncate text-[12px] leading-none text-tertiary-text">
                                 {handleDisplay}
                               </p>
                             ) : null}
                           </div>
-
-                          {urgencyLabel ? (
-                            <span className="shrink-0 rounded-full bg-red/[0.08] px-2.5 py-1.5 text-[11px] font-medium leading-none text-red">
-                              {urgencyLabel}
-                            </span>
-                          ) : null}
                         </div>
 
                         <p
-                          className="line-clamp-2 min-w-0 text-[13px] leading-relaxed text-secondary-text"
+                          className="line-clamp-1 min-w-0 text-[13px] leading-relaxed text-secondary-text"
                           title={summaryText}
                         >
                           {summaryText}
@@ -494,14 +506,11 @@ export default function HomePage() {
 
                         <div className="mt-auto flex items-center justify-between gap-3 pt-1">
                           <span className="flex items-center gap-1.5 text-[13px] text-secondary-text">
-                            <Users className="h-[13px] w-[13px] shrink-0 text-tertiary-text" />
-                            <span className="font-medium text-primary-text">{host.total_participants.toLocaleString()}</span>
+                            <Users className="h-[13px] w-[13px] shrink-0 text-secondary-text" />
+                            <span className="font-medium">{host.total_participants.toLocaleString()}</span>
                             &nbsp;participants
                           </span>
-                          <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-red/[0.08] px-3 py-1.5 text-[12px] font-medium text-red transition-all duration-200 group-hover:bg-red group-hover:text-white">
-                            View
-                            <ArrowUpRight className="h-3 w-3 shrink-0" />
-                          </span>
+                          <ArrowUpRight className="h-4 w-4 shrink-0 text-tertiary-text transition-colors duration-200 group-hover:text-red" />
                         </div>
                       </div>
                     </Link>
