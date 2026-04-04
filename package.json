@@ -3,8 +3,8 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev --turbo",
-    "dev:turbo": "next dev --turbo",
+    "dev": "bash ./scripts/dev.sh",
+    "dev:turbo": "bash ./scripts/dev.sh",
     "dev:start": "bash ./scripts/dev-server.sh start",
     "dev:stop": "bash ./scripts/dev-server.sh stop",
     "dev:status": "bash ./scripts/dev-server.sh status",

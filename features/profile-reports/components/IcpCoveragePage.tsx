@@ -213,18 +213,22 @@ const SUMMARY_METRICS = [
   {
     value: "2",
     label: "Core Personas",
+    description: "Who to target",
   },
   {
     value: "2",
     label: "Exclusions",
+    description: "Who to skip",
   },
   {
     value: `${MODEL_CONFIDENCE}%`,
     label: "Confidence",
+    description: "Model accuracy",
   },
   {
     value: "X + DM",
-    label: "Attack Lane",
+    label: "Outreach Lanes",
+    description: "Active channels",
   },
 ];
 
@@ -551,28 +555,40 @@ export function IcpCoverageSummaryCardWithCta({
               key={metric.label}
               className="rounded-[22px] border border-subtle-border bg-secondary-card/70 p-4"
             >
-              <p className="font-seasonMix text-[1.2rem] font-medium leading-6 tracking-[-0.03em] text-primary-text">
-                {metric.value} {metric.label}
+              <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-tertiary-text">
+                {metric.description}
+              </p>
+              <p className="mt-1.5 font-seasonMix text-[1.1rem] font-medium leading-tight tracking-[-0.03em] text-primary-text">
+                {metric.value}{" "}
+                <span className="text-[0.95rem]">{metric.label}</span>
               </p>
             </div>
           ))}
         </div>
 
         <div className="mt-4 rounded-[24px] border border-subtle-border bg-secondary-card/70 p-4">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-tertiary-text">
-            Live focus
+          <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-tertiary-text">
+            Current priority
           </p>
-          <p className="mt-2 text-sm font-semibold leading-6 text-primary-text">
+          <p className="mt-2 text-sm font-semibold leading-snug text-primary-text">
             Operators first. Creators scale second.
           </p>
-          <p className="mt-2 text-sm leading-6 text-secondary-text">
-            {formatFull(ICP_COVERAGE_SNAPSHOT.contactedAccounts)} touched ·{" "}
-            {formatFull(ICP_COVERAGE_SNAPSHOT.repliedAccounts)} replied ·{" "}
-            {formatFull(ICP_COVERAGE_SNAPSHOT.engagedAccounts)} engaged
-          </p>
+          <div className="mt-3 flex items-center gap-3 text-[12px] text-secondary-text">
+            <span>
+              <span className="font-semibold text-primary-text">{formatFull(ICP_COVERAGE_SNAPSHOT.contactedAccounts)}</span> touched
+            </span>
+            <span className="text-tertiary-text">·</span>
+            <span>
+              <span className="font-semibold text-primary-text">{formatFull(ICP_COVERAGE_SNAPSHOT.repliedAccounts)}</span> replied
+            </span>
+            <span className="text-tertiary-text">·</span>
+            <span>
+              <span className="font-semibold text-primary-text">{formatFull(ICP_COVERAGE_SNAPSHOT.engagedAccounts)}</span> engaged
+            </span>
+          </div>
         </div>
 
-        <div className="mt-4 flex flex-col gap-3">
+        <div className="mt-4 flex flex-col gap-2.5">
           <Button
             asChild
             size="default"
@@ -587,9 +603,9 @@ export function IcpCoverageSummaryCardWithCta({
             asChild
             size="default"
             variant="secondary"
-            className="h-12 w-full rounded-full px-4 text-[14px] font-medium"
+            className="h-11 w-full rounded-full px-4 text-[13px] font-medium"
           >
-            <Link href={REFINE_ICP_HREF}>Refine ICP</Link>
+            <Link href={REFINE_ICP_HREF}>Adjust targeting</Link>
           </Button>
         </div>
       </div>
@@ -691,8 +707,7 @@ export function IcpCoverageDmTable({
               <div
                 className={cn(
                   "flex justify-end px-4 pb-3 sm:py-2.5 sm:pb-2.5",
-                  "opacity-100 sm:opacity-0 sm:transition-opacity sm:duration-150",
-                  "sm:group-hover:opacity-100 sm:group-focus-within:opacity-100",
+                  "opacity-100 sm:transition-opacity sm:duration-150",
                 )}
               >
                 <Button

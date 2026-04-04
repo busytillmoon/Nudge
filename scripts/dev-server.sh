@@ -42,6 +42,45 @@ is_running() {
   return 1
 }
 
+free_port_from_stale_next_dev() {
+  if ! command -v lsof >/dev/null 2>&1; then
+    return 0
+  fi
+  local pids
+  pids="$(lsof -tiTCP:"${PORT}" -sTCP:LISTEN 2>/dev/null || true)"
+  if [[ -z "${pids}" ]]; then
+    return 0
+  fi
+  for pid in ${pids}; do
+    local cmd target="" ppid pcmd
+    cmd="$(ps -p "${pid}" -o args= 2>/dev/null || true)"
+    if echo "${cmd}" | grep -qiE '[[:space:]/]next[[:space:]]+dev([[:space:]]|$)'; then
+      target="${pid}"
+    elif echo "${cmd}" | grep -qi 'next-server'; then
+      ppid="$(ps -p "${pid}" -o ppid= 2>/dev/null | tr -d ' ')"
+      if [[ -n "${ppid}" && "${ppid}" != "0" ]]; then
+        pcmd="$(ps -p "${ppid}" -o args= 2>/dev/null || true)"
+        if echo "${pcmd}" | grep -qiE '[[:space:]/]next[[:space:]]+dev([[:space:]]|$)'; then
+          target="${ppid}"
+        fi
+      fi
+    fi
+    if [[ -n "${target}" ]]; then
+      echo "Port ${PORT} was held by a stale Next.js dev session (pid ${target}); stopping it."
+      kill "${target}" 2>/dev/null || true
+      local waited=0
+      while [[ ${waited} -lt 40 ]]; do
+        if ! lsof -tiTCP:"${PORT}" -sTCP:LISTEN >/dev/null 2>&1; then
+          return 0
+        fi
+        sleep 0.25
+        waited=$((waited + 1))
+      done
+      kill -9 "${target}" 2>/dev/null || true
+    fi
+  done
+}
+
 start() {
   if is_running; then
     echo "Dev server already running (pid: $(cat "$PID_FILE"))."
@@ -50,7 +89,8 @@ start() {
 
   rm -f "$PID_FILE"
   cd "$ROOT_DIR"
-  nohup "$ROOT_DIR/node_modules/.bin/next" dev --hostname "$HOST" --port "$PORT" >"$LOG_FILE" 2>&1 &
+  free_port_from_stale_next_dev
+  nohup "$ROOT_DIR/node_modules/.bin/next" dev --turbo --hostname "$HOST" --port "$PORT" >"$LOG_FILE" 2>&1 &
   local pid=$!
 
   local max_wait=40

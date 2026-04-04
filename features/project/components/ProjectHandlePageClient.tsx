@@ -100,8 +100,8 @@ function ProjectCoverageAudienceTabs({ handle }: { handle: string }) {
   const [tab, setTab] = useState("icp");
   const audienceSubtitle =
     tab === "icp"
-      ? "Accounts ranked by ICP fit, with the suggested DM opener sitting directly in the table."
-      : `Token-buyer prospects already within @${handle}'s reach, with message starters tuned for buyer intent.`;
+      ? "Accounts ranked by how well they fit your ICP. Click DM on any row to open a pre-written outreach message."
+      : `Token holders already in @${handle}'s orbit — sorted by buyer intent with message starters ready to send.`;
 
   const icpRows = ICP_COVERAGE_TOP_MATCHES.slice(0, AUDIENCE_TABLE_PREVIEW);
   const tokenRows = TOKEN_BUYER_TOP_MATCHES.slice(0, AUDIENCE_TABLE_PREVIEW);
@@ -153,7 +153,7 @@ function ProjectCoverageHero() {
       className="border-b border-subtle-border pb-8"
       data-testid="project-coverage-hero"
     >
-      <div className="flex flex-col gap-8 sm:gap-10 lg:flex-row lg:items-start lg:justify-between lg:gap-10">
+      <div className="flex flex-col gap-8 sm:gap-10 lg:flex-row lg:items-start lg:justify-between lg:gap-16">
         <div className="min-w-0 flex-1 text-center lg:text-left">
           <Badge
             variant="red"
@@ -165,12 +165,28 @@ function ProjectCoverageHero() {
             Your target map
           </p>
           <p className="mt-2 text-sm text-secondary-text sm:text-base">
-            Who matters. Who to ignore. What to say.
+            Who to reach. Who to skip. Exactly what to say.
           </p>
-          <p className="mt-5 text-sm font-medium text-secondary-text">
-            <span className="text-red">{touched} touched</span> · {replied} replied ·{" "}
-            {engaged} engaged
+          <p className="mt-3 max-w-md text-sm leading-relaxed text-tertiary-text lg:mx-0">
+            AI-ranked accounts filtered to your ideal customer profile, with suggested DM openers ready to deploy — no manual research needed.
           </p>
+
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 lg:justify-start">
+            <div className="flex flex-col items-center lg:items-start">
+              <span className="text-lg font-bold leading-none text-red">{touched}</span>
+              <span className="mt-1 text-[11px] font-medium uppercase tracking-wider text-tertiary-text">Touched</span>
+            </div>
+            <div className="h-8 w-px bg-subtle-border" />
+            <div className="flex flex-col items-center lg:items-start">
+              <span className="text-lg font-bold leading-none text-primary-text">{replied}</span>
+              <span className="mt-1 text-[11px] font-medium uppercase tracking-wider text-tertiary-text">Replied</span>
+            </div>
+            <div className="h-8 w-px bg-subtle-border" />
+            <div className="flex flex-col items-center lg:items-start">
+              <span className="text-lg font-bold leading-none text-primary-text">{engaged}</span>
+              <span className="mt-1 text-[11px] font-medium uppercase tracking-wider text-tertiary-text">Engaged</span>
+            </div>
+          </div>
         </div>
         <IcpCoverageSummaryCardWithCta
           ctaTestId="icp-primary-cta"
@@ -275,10 +291,17 @@ function ProjectLiveCampaignsSection({ handle }: { handle: string }) {
       ) : (
         <div className="table-surface rounded-[20px] px-4 py-10 text-center">
           <RadioTower className="mx-auto h-10 w-10 text-light-tertiary" />
-          <p className="mt-3 text-sm font-medium text-primary-text">No live campaigns</p>
+          <p className="mt-3 text-sm font-semibold text-primary-text">No active campaigns</p>
           <p className="mt-1 text-sm text-secondary-text">
-            This project does not have any active campaigns right now.
+            Campaigns run by this project will appear here when live.
           </p>
+          <Link
+            href="/studio/campaigns"
+            className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-subtle-border bg-primary-card px-4 py-2 text-[13px] font-medium text-primary-text transition-colors hover:border-primary-border"
+          >
+            Browse all campaigns
+            <ArrowUpRight className="h-3.5 w-3.5" />
+          </Link>
         </div>
       )}
     </section>
@@ -401,7 +424,7 @@ export function ProjectHandlePageClient({ handle }: { handle: string }) {
           )
         }
         title={headerTitle}
-        description="Project intelligence across market coverage, target token buyers, and live campaign activity."
+        description="ICP coverage, token buyer signals, and live campaign activity — all in one place."
         action={
           <Badge variant="red" className="gap-1.5 px-4 py-[9px] text-[13px]">
             <Building2 className="h-3.5 w-3.5" aria-hidden />
@@ -410,7 +433,7 @@ export function ProjectHandlePageClient({ handle }: { handle: string }) {
         }
       />
 
-      <div className="mt-2 space-y-10">
+      <div className="mt-4 space-y-10">
         <ProjectCoverageHero />
         <ProjectCoverageAudienceTabs handle={normalizedHandle} />
         <ProjectLiveCampaignsSection handle={normalizedHandle} />
