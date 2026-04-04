@@ -371,6 +371,38 @@
       "description": "The DM actions page keeps the earnings card mounted and renders skeleton metrics while the earnings API request is loading."
     },
     {
+      "id": "studio-reply-actions-demo-layout",
+      "addedOn": "2026-04-04",
+      "file": "tests/app/studio-reply-actions.page.dom.test.tsx",
+      "layer": "page-smoke",
+      "area": "action-campaigns",
+      "description": "When the reply feed is empty, the studio Reply Actions page shows a reply-only demo task card (no DM tasks), remaining replies summary, and sample rows."
+    },
+    {
+      "id": "reply-actions-demo-compose-verify-flow",
+      "addedOn": "2026-04-04",
+      "file": "tests/app/studio-reply-actions.page.dom.test.tsx",
+      "layer": "page-smoke",
+      "area": "action-campaigns",
+      "description": "Reply Actions demo opens a compose dialog whose heading includes the row reward (e.g. Reply to post and win 3.00 USDC for the @pmarca sample); Reply rules label and italic task brief appear above the X post summary with engagement counts after the post body; composer uses the same themed card surface as the post summary with Post your reply placeholder and brand Reply CTA; no separate Cancel row; loading until simulated verification completes, then dialog closes and the row shows a disabled Verified button."
+    },
+    {
+      "id": "reply-demo-compose-brief-before-post-x-composer",
+      "addedOn": "2026-04-04",
+      "file": "tests/app/studio-reply-actions.page.dom.test.tsx",
+      "layer": "page-smoke",
+      "area": "action-campaigns",
+      "description": "Reply Actions compose dialog lists Reply rules (aria-label) and the italic brief copy before X post summary in document order; quoted post has no outer card chrome (inline in dialog); shows post engagement metrics after the quoted post; composer uses bordered card surface (Post your reply placeholder, Reply CTA row only)."
+    },
+    {
+      "id": "reply-actions-demo-dm-parity-task-cards",
+      "addedOn": "2026-04-04",
+      "file": "tests/app/studio-reply-actions.page.dom.test.tsx",
+      "layer": "page-smoke",
+      "area": "action-campaigns",
+      "description": "Reply Actions empty-state demo lists sample tasks as separate rounded primary-card rows with vertical spacing, matching the DM quick-task card stack pattern."
+    },
+    {
       "id": "directory-results-mobile-sticky-shell",
       "addedOn": "2026-03-31",
       "file": "tests/features/directory/directory-results-view.dom.test.tsx",
@@ -691,6 +723,22 @@
       "description": "The studio sidebar configuration no longer includes ICP Coverage, Target token buyers, or Outreach entries."
     },
     {
+      "id": "sidebar-sections-hide-leaderboard-your-campaigns",
+      "addedOn": "2026-04-04",
+      "file": "tests/components/sidebar.sections.test.ts",
+      "layer": "component-unit",
+      "area": "navigation",
+      "description": "The studio sidebar configuration omits the Leaderboard and Your campaigns section groups."
+    },
+    {
+      "id": "sidebar-sections-hide-studio-campaigns-nav",
+      "addedOn": "2026-04-04",
+      "file": "tests/components/sidebar.sections.test.ts",
+      "layer": "component-unit",
+      "area": "navigation",
+      "description": "The studio sidebar configuration omits the Campaigns entry from the live campaigns group."
+    },
+    {
       "id": "sidebar-create-list-opens-inline-overlay-without-navigation",
       "addedOn": "2026-03-24",
       "file": "tests/app/sidebar.create-list-overlay.dom.test.tsx",
@@ -848,7 +896,7 @@
       "file": "tests/app/target-users.page.dom.test.tsx",
       "layer": "page-smoke",
       "area": "target-users",
-      "description": "The ICP Coverage page keeps one primary next-action CTA and updates that CTA when the selected ranked action changes."
+      "description": "The ICP Coverage page shows headline copy with a warm ICP summary card (funnel bars) and a single Start outreach CTA to the top-ranked action (/studio/dm-actions), without a View accounts button."
     },
     {
       "id": "target-users-hackathon-icp-render",
@@ -2011,6 +2059,14 @@
       "description": "The home page keeps the List your project CTA wired to the fresh brand onboarding flow."
     },
     {
+      "id": "home-page-reward-row-red-when-pool-remaining-under-20pct",
+      "addedOn": "2026-04-04",
+      "file": "tests/app/home.page.dom.test.tsx",
+      "layer": "page-smoke",
+      "area": "home",
+      "description": "Home host cards show reward totals in red when remaining pool share drops below twenty percent."
+    },
+    {
       "id": "onboarding-page-project-details-required",
       "addedOn": "2026-04-04",
       "file": "tests/app/onboarding.page.dom.test.tsx",
@@ -2043,20 +2099,92 @@
       "description": "The project handle route opens as a three-tab project page and defaults to the ICP Coverage tab for the requested handle."
     },
     {
-      "id": "project-handle-target-token-buyers-reuses-icp-ui",
+      "id": "home-page-host-card-urgency-time-remaining",
       "addedOn": "2026-04-04",
-      "file": "tests/app/project-handle.page.dom.test.tsx",
+      "file": "tests/app/home.page.dom.test.tsx",
       "layer": "page-smoke",
-      "area": "project",
-      "description": "The Target Token Buyers tab reuses the ICP-style report UI with target-buyer copy for the requested project handle."
+      "area": "home",
+      "description": "Home host cards show a red medium-weight time-remaining label in a pill on a right-aligned row above the title, stable per host and shorter when the modeled pool is low."
     },
     {
-      "id": "project-handle-live-campaigns-tab-renders-host-campaigns",
+      "id": "home-page-host-card-bio-one-line-ellipsis",
+      "addedOn": "2026-04-04",
+      "file": "tests/app/home.page.dom.test.tsx",
+      "layer": "page-smoke",
+      "area": "home",
+      "description": "Home host cards show profile bio on a single line with ellipsis overflow and a title attribute carrying the full string."
+    },
+    {
+      "id": "project-handle-stacked-coverage-sections",
       "addedOn": "2026-04-04",
       "file": "tests/app/project-handle.page.dom.test.tsx",
       "layer": "page-smoke",
       "area": "project",
-      "description": "The Live Campaigns tab renders active campaigns for the requested project handle."
+      "description": "The project handle route stacks a coverage hero with ICP summary card + primary CTA, then an ICP Coverage / Token buyers tabbed audience table."
+    },
+    {
+      "id": "project-handle-token-buyers-tab-tooltip",
+      "addedOn": "2026-04-04",
+      "file": "tests/app/project-handle.page.dom.test.tsx",
+      "layer": "page-smoke",
+      "area": "project",
+      "description": "The Token buyers tab shows distinct demo rows and buyer-market tooltip copy; Start outreach stays in the hero summary card."
+    },
+    {
+      "id": "project-handle-live-campaigns-dm-style-rows",
+      "addedOn": "2026-04-04",
+      "file": "tests/app/project-handle.page.dom.test.tsx",
+      "layer": "page-smoke",
+      "area": "project",
+      "description": "Live campaigns render in a compact row list with links to each campaign for the requested project handle."
+    },
+    {
+      "id": "privy-app-id-resolve-trims-25",
+      "addedOn": "2026-04-04",
+      "file": "tests/features/privy-app-id.test.ts",
+      "layer": "feature-unit",
+      "area": "auth",
+      "description": "resolvePrivyAppId returns a trimmed 25-character Privy app id when the env value is valid."
+    },
+    {
+      "id": "privy-app-id-resolve-dev-placeholder",
+      "addedOn": "2026-04-04",
+      "file": "tests/features/privy-app-id.test.ts",
+      "layer": "feature-unit",
+      "area": "auth",
+      "description": "In development, resolvePrivyAppId falls back to a 25-character placeholder when NEXT_PUBLIC_PRIVY_APP_ID is unset so PrivyProvider can mount."
+    },
+    {
+      "id": "privy-app-id-resolve-prod-empty",
+      "addedOn": "2026-04-04",
+      "file": "tests/features/privy-app-id.test.ts",
+      "layer": "feature-unit",
+      "area": "auth",
+      "description": "In production, resolvePrivyAppId does not inject a placeholder when the env var is empty."
+    },
+    {
+      "id": "privy-app-id-well-formed",
+      "addedOn": "2026-04-04",
+      "file": "tests/features/privy-app-id.test.ts",
+      "layer": "feature-unit",
+      "area": "auth",
+      "description": "isPrivyAppIdWellFormed matches the Privy SDK requirement of exactly 25 characters."
+    },
+    {
+      "id": "hackathon-ethcc-campaign-card-landing-preview",
+      "addedOn": "2026-04-04",
+      "file": "tests/components/hackathon-ethcc-campaign-card.test.tsx",
+      "layer": "component-unit",
+      "area": "marketing",
+      "description": "Safari-style campaign card shows Fitness tag, red countdown, Pulse Hydration identity, funding progress, claim row with DM All, and four activity rows."
+    },
+    {
+      "id": "auth-environment-clerk-local-setup-message",
+      "addedOn": "2026-04-04",
+      "file": "tests/lib/auth/environment.test.ts",
+      "layer": "lib-unit",
+      "area": "auth",
+      "description": "getClerkLocalDevSetupMessage returns guidance for missing Clerk keys or pk_live on localhost, and null when test keys are used."
     }
   ]
 }

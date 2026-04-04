@@ -3,22 +3,20 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
-  Trophy,
   DollarSign,
-  User,
   Menu,
-  RadioTower,
+  Plus,
+  Trophy,
+  User,
 } from "@/components/icons";
 import { cn } from "@/lib/utils";
-import { useUser } from "@/lib/auth/context/user-context";
 import { useTwitterAuth } from "@/lib/auth/context/auth-context";
 import { useState } from "react";
 import { TgIcon } from "@/public/icons/TgIcon";
 
 export default function MobileBottomNav() {
   const pathname = usePathname();
-  const { user } = useUser();
-  const { isAuthenticated, login } = useTwitterAuth();
+  const { user, isAuthenticated, login } = useTwitterAuth();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   const navItems = [
@@ -47,25 +45,39 @@ export default function MobileBottomNav() {
       {/* Bottom Navigation Bar */}
       <nav className="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-primary-bg border-t border-subtle-border px-2 py-1">
         <div className="flex items-center justify-around max-w-screen-xl mx-auto">
-          {/* Hamburger Menu */}
+          {/* Hamburger Menu — studio home + more in sheet */}
           <button
+            type="button"
             onClick={() => setIsMenuOpen(true)}
-            className="flex flex-col items-center justify-center p-3 rounded-lg transition-colors min-w-0 flex-1 text-primary-text hover:text-red"
+            className="flex flex-col items-center justify-center p-2 sm:p-3 rounded-lg transition-colors min-w-0 flex-1 text-primary-text hover:text-red"
           >
             <Menu className="w-5 h-5 mb-2" />
-            <span className="text-sm font-medium">Menu</span>
+            <span className="text-xs sm:text-sm font-medium">Menu</span>
           </button>
+
+          {/* Create — primary CTA */}
           <Link
-            href="/studio/campaigns"
+            href="/studio/campaigns/create/new"
+            className="flex flex-col items-center justify-center p-2 sm:p-3 rounded-lg transition-colors min-w-0 flex-1 text-red"
+          >
+            <div className="flex h-8 w-8 items-center justify-center rounded-full bg-red/10 mb-1">
+              <Plus className="w-5 h-5" />
+            </div>
+            <span className="text-xs sm:text-sm font-medium">Create</span>
+          </Link>
+
+          {/* Activity */}
+          <Link
+            href="/my-earnings"
             className={cn(
-              "flex flex-col items-center justify-center p-3 rounded-lg transition-colors min-w-0 flex-1",
-              pathname?.startsWith("/studio/campaigns")
+              "flex flex-col items-center justify-center p-2 sm:p-3 rounded-lg transition-colors min-w-0 flex-1",
+              pathname?.startsWith("/my-earnings")
                 ? "text-red"
                 : "text-primary-text hover:text-red"
             )}
           >
-            <RadioTower className="w-5 h-5 mb-2" />
-            <span className="text-sm font-medium">Campaigns</span>
+            <Trophy className="w-5 h-5 mb-2" />
+            <span className="text-xs sm:text-sm font-medium">Activity</span>
           </Link>
 
           {/* Login/Profile */}
@@ -73,7 +85,7 @@ export default function MobileBottomNav() {
             <Link
               href="/home"
               className={cn(
-                "flex flex-col items-center justify-center p-3 rounded-lg transition-colors min-w-0 flex-1",
+                "flex flex-col items-center justify-center p-2 sm:p-3 rounded-lg transition-colors min-w-0 flex-1",
                 pathname?.startsWith("/home")
                   ? "text-red"
                   : "text-primary-text hover:text-red"
@@ -90,15 +102,16 @@ export default function MobileBottomNav() {
               ) : (
                 <User className="w-5 h-5 mb-2" />
               )}
-              <span className="text-sm font-medium">Profile</span>
+              <span className="text-xs sm:text-sm font-medium">Profile</span>
             </Link>
           ) : (
             <button
+              type="button"
               onClick={handleLoginClick}
-              className="flex flex-col items-center justify-center p-3 rounded-lg transition-colors min-w-0 flex-1 text-primary-text hover:text-red"
+              className="flex flex-col items-center justify-center p-2 sm:p-3 rounded-lg transition-colors min-w-0 flex-1 text-primary-text hover:text-red"
             >
               <User className="w-5 h-5 mb-2" />
-              <span className="text-sm font-medium">Login</span>
+              <span className="text-xs sm:text-sm font-medium">Login</span>
             </button>
           )}
         </div>

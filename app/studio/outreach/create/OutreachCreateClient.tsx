@@ -369,11 +369,12 @@ function OutreachCreateClient() {
             className="mt-10 rounded-[28px] border border-subtle-border bg-primary-card p-6 shadow-[var(--surface-shadow-sm)] sm:p-8"
           >
             <div className="max-w-3xl">
-              <h2 className="font-heading text-2xl font-semibold text-primary-text">
-                Pricing summary
-              </h2>
-              <p className="mt-2 text-sm leading-6 text-secondary-text">
-                This is the current outreach estimate for the audience you selected in Step 1.
+              <p className="font-heading text-4xl font-semibold tracking-[-0.04em] text-primary-text">
+                You will reach{" "}
+                <span className="text-blue">{recipientCount.toLocaleString()}</span> accounts
+              </p>
+              <p className="mt-3 text-sm leading-6 text-secondary-text">
+                Cost breakdown for the audience you selected in Step 1.
               </p>
             </div>
 
@@ -449,7 +450,7 @@ function OutreachCreateClient() {
             disabled={currentStep === 1 ? !canContinue : true}
             className="rounded-2xl px-5"
           >
-            Continue
+            {currentStep === 2 ? "Start Campaign" : "Continue"}
             <ChevronRight className="h-4 w-4" />
           </Button>
         </div>

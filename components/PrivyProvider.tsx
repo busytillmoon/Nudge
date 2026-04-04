@@ -5,7 +5,7 @@ import { toSolanaWalletConnectors } from "@privy-io/react-auth/solana";
 import { createSolanaRpc, createSolanaRpcSubscriptions } from "@solana/kit";
 import { ReactNode } from "react";
 // Replace this with any of the networks listed at https://viem.sh/docs/chains/introduction#chains
-import {base, baseSepolia} from 'viem/chains';
+import { base, baseSepolia } from 'viem/chains';
 import { APP_URL } from "@/lib/constants";
 interface PrivyProviderProps {
   children: ReactNode;
@@ -48,7 +48,7 @@ export default function PrivyProvider({ children }: PrivyProviderProps) {
             "solana:mainnet": {
               rpc: createSolanaRpc(
                 process.env.NEXT_PUBLIC_SOLANA_MAINNET_RPC_URL ||
-                  "https://api.mainnet-beta.solana.com"
+                "https://api.mainnet-beta.solana.com"
               ),
               rpcSubscriptions: createSolanaRpcSubscriptions(
                 process.env.NEXT_PUBLIC_SOLANA_MAINNET_RPC_URL?.replace(
@@ -59,7 +59,7 @@ export default function PrivyProvider({ children }: PrivyProviderProps) {
             },
             "solana:devnet": {
               rpc: createSolanaRpc(
-                process.env.NEXT_PUBLIC_SOLANA_DEVNET_RPC_URL || 
+                process.env.NEXT_PUBLIC_SOLANA_DEVNET_RPC_URL ||
                 "https://api.devnet.solana.com"
               ),
               rpcSubscriptions: createSolanaRpcSubscriptions(

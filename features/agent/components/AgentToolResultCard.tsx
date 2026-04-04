@@ -148,12 +148,12 @@ function buildFollowerQualitySections(result: ToolResultRecord): ToolSection[] {
     key: keyof NonNullable<FollowerQualitySummary["result"]>;
     label: string;
   }> = [
-    { key: "followers", label: "Followers" },
-    { key: "smarts", label: "Smart followers" },
-    { key: "verified", label: "Verified followers" },
-    { key: "kols", label: "KOLs" },
-    { key: "traders", label: "Traders" },
-  ];
+      { key: "followers", label: "Followers" },
+      { key: "smarts", label: "Smart followers" },
+      { key: "verified", label: "Verified followers" },
+      { key: "kols", label: "KOLs" },
+      { key: "traders", label: "Traders" },
+    ];
 
   for (const { key, label } of bucketDefinitions) {
     const bucket = buckets[key];
@@ -489,8 +489,8 @@ export function ToolResultCard({
   const statusMessage =
     result.success === false
       ? (typeof result.message === "string" ? result.message : null) ??
-        (typeof result.error === "string" ? result.error : null) ??
-        "Couldn\u2019t complete that request."
+      (typeof result.error === "string" ? result.error : null) ??
+      "Couldn\u2019t complete that request."
       : summaryMessage;
 
   return (

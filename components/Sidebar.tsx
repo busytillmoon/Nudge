@@ -51,8 +51,8 @@ import {
   useUserWatchlists,
   useDeleteUserWatchlist,
 } from "@/features/competitors/api";
-import { createDraft, getDraftsSortedByDate, deleteDraft } from "@/lib/draftManager";
-import { getTemplateById, questTemplates } from "@/lib/questTemplates";
+import { createDraft } from "@/lib/draftManager";
+import { getTemplateById } from "@/lib/questTemplates";
 import {
   Tooltip,
   TooltipContent,
@@ -288,12 +288,6 @@ export const STUDIO_SECTIONS: NavSection[] = [
     defaultOpen: true,
     children: [
       {
-        id: "studio-campaigns",
-        label: "Campaigns",
-        href: "/studio/campaigns?status=active",
-        icon: "/icons/campaigns-antenna.svg",
-      },
-      {
         id: "studio-dm-actions",
         label: "DM Actions",
         href: "/studio/dm-actions",
@@ -314,26 +308,6 @@ export const STUDIO_SECTIONS: NavSection[] = [
     ],
   },
   {
-    id: "studio-community",
-    label: "Leaderboard",
-    headingOnly: true,
-    defaultOpen: true,
-    children: [
-      {
-        id: "studio-top-creators",
-        label: "Participants",
-        href: "/studio/creators",
-        icon: "/icons/person.2.fill.svg",
-      },
-      {
-        id: "studio-top-brands",
-        label: "Campaign Hosts",
-        href: "/studio/brands",
-        icon: "/icons/building.2.fill.svg",
-      },
-    ],
-  },
-  {
     id: "studio-integrations",
     label: "Integrations",
     headingOnly: true,
@@ -344,56 +318,6 @@ export const STUDIO_SECTIONS: NavSection[] = [
         label: "X DM Service",
         href: "/studio/integrations/xdm",
         icon: "/icons/dopamyn-sidebar-05.svg",
-      },
-    ],
-  },
-  {
-    id: "studio-your-campaigns",
-    label: "Your campaigns",
-    headingOnly: true,
-    defaultOpen: true,
-    children: [
-      {
-        id: "studio-new-campaign",
-        label: "Create new campaign",
-        href: "/studio/campaigns/create/new",
-        icon: "/icons/dopamyn-sidebar-11.svg",
-      },
-      {
-        id: "studio-hosted-by-you",
-        label: "Hosted by you",
-        href: "/my-campaigns",
-        icon: "/icons/dopamyn-sidebar-15.svg",
-      },
-      {
-        id: "studio-strategies",
-        label: "Strategies",
-        href: "/studio/campaigns/strategies",
-        icon: "/icons/dopamyn-sidebar-13.svg",
-        defaultOpen: true,
-        children: [
-          {
-            id: "studio-strategy-fallback",
-            label: "View strategies",
-            href: "/studio/campaigns/strategies",
-            icon: "/icons/campaign.svg",
-          },
-        ],
-      },
-      {
-        id: "studio-drafts",
-        label: "Drafts",
-        href: "/studio/campaigns/drafts",
-        icon: "/icons/dopamyn-sidebar-02.svg",
-        defaultOpen: true,
-        children: [
-          {
-            id: "studio-draft-fallback",
-            label: "draft campaign",
-            href: "/studio/campaigns/create/new",
-            icon: "/icons/campaign.svg",
-          },
-        ],
       },
     ],
   },
@@ -652,9 +576,6 @@ export default function Sidebar() {
   );
   const totalSavedListsCount = savedLists.length;
   const savedListOpenTimeoutRef = useRef<number | null>(null);
-  const [studioDrafts, setStudioDrafts] = useState<
-    Array<{ draftId: string; title: string; lastUpdated: string }>
-  >([]);
   const [agentSessions, setAgentSessions] = useState<StoredAgentSession[]>([]);
   const [activeAgentSessionId, setActiveAgentSessionId] = useState<string | null>(null);
   const { isOpen: isMobileSidebarOpen, setIsOpen: setMobileSidebarOpen } = useMobileSidebar();
@@ -733,52 +654,6 @@ export default function Sidebar() {
           };
         }
 
-        if (section.id === "studio-your-campaigns") {
-          const mappedChildren = section.children.map((child) => {
-            if (child.id === "studio-strategies") {
-              const strategyChildren: NavLeaf[] =
-                questTemplates.length > 0
-                  ? questTemplates.map((template) => ({
-                    id: `studio-strategy-${template.id}`,
-                    label: template.name || "Strategy",
-                    href: `/studio/campaigns/create/new?templateId=${template.id}`,
-                    icon: "/icons/campaign.svg",
-                  }))
-                  : child.children ?? [];
-
-              return {
-                ...child,
-                children: strategyChildren,
-              };
-            }
-
-            if (child.id === "studio-drafts") {
-              const draftChildren: NavLeaf[] =
-                studioDrafts.length > 0
-                  ? studioDrafts.map((draft) => ({
-                    id: `studio-draft-${draft.draftId}`,
-                    label: draft.title?.trim() || "draft campaign",
-                    href: `/studio/campaigns/create/new?draftId=${draft.draftId}`,
-                    icon: "/icons/campaign.svg",
-                    createdAt: draft.lastUpdated,
-                  }))
-                  : [];
-
-              return {
-                ...child,
-                children: draftChildren,
-              };
-            }
-
-            return child;
-          });
-
-          return {
-            ...section,
-            children: mappedChildren,
-          };
-        }
-
         return section;
       });
 
@@ -787,7 +662,6 @@ export default function Sidebar() {
     activeSections,
     canAccessTargetTokenBuyers,
     savedLists,
-    studioDrafts,
     watchlistsData?.watchlists,
   ]);
 
@@ -907,28 +781,6 @@ export default function Sidebar() {
   useEffect(() => {
     syncSidebarCollapsed(isCollapsed);
   }, [isCollapsed]);
-
-  useEffect(() => {
-    const loadStudioDrafts = () => {
-      const drafts = getDraftsSortedByDate().map((draft) => ({
-        draftId: draft.draftId,
-        title: draft.title,
-        lastUpdated: draft.lastUpdated,
-      }));
-      setStudioDrafts(drafts);
-    };
-
-    loadStudioDrafts();
-    window.addEventListener("focus", loadStudioDrafts);
-    window.addEventListener("storage", loadStudioDrafts);
-    window.addEventListener("questDraftsChanged", loadStudioDrafts);
-
-    return () => {
-      window.removeEventListener("focus", loadStudioDrafts);
-      window.removeEventListener("storage", loadStudioDrafts);
-      window.removeEventListener("questDraftsChanged", loadStudioDrafts);
-    };
-  }, []);
 
   useEffect(() => {
     const syncAgentSessions = () => {
@@ -1098,23 +950,6 @@ export default function Sidebar() {
       isHovered: hoveredRowId === rowId,
     }),
     [hoveredRowId]
-  );
-
-  const handleDeleteDraft = useCallback(
-    (itemId: string, e: React.MouseEvent) => {
-      e.preventDefault();
-      e.stopPropagation();
-      const draftId = itemId.replace("studio-draft-", "");
-      deleteDraft(draftId);
-      setStudioDrafts(
-        getDraftsSortedByDate().map((draft) => ({
-          draftId: draft.draftId,
-          title: draft.title,
-          lastUpdated: draft.lastUpdated,
-        }))
-      );
-    },
-    []
   );
 
   const handleConfirmDeleteWatchlist = () => {
@@ -1963,7 +1798,7 @@ export default function Sidebar() {
           onClick={(event) =>
             runSidebarCollapseAnimation("mobile", event.currentTarget)
           }
-          className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-black/8 bg-[var(--app-sidebar-surface-fill)] text-primary-text shadow-[0_10px_24px_rgba(15,23,42,0.08)] backdrop-blur-[16px] transition-colors dark:border-white/10 dark:shadow-[0_14px_28px_rgba(0,0,0,0.22)] md:hidden"
+          className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-black/8 bg-[var(--app-sidebar-surface-fill)] text-primary-text shadow-[0_10px_24px_rgba(15,23,42,0.08)] backdrop-blur-[16px] transition-colors dark:border-white/[0.06] dark:shadow-[0_14px_28px_rgba(0,0,0,0.22)] md:hidden"
           aria-label="Close sidebar"
         >
           <Image
@@ -2091,8 +1926,6 @@ export default function Sidebar() {
                         renderLeaf(child, {
                           nested: true,
                           nestedSavedListItem:
-                            section.id === "studio-drafts" ||
-                            section.id === "studio-strategies" ||
                             section.id === "common-followers" ||
                             section.id === "profile-reports",
                           hideIcon:
@@ -2116,15 +1949,11 @@ export default function Sidebar() {
                                     id.replace("agent-session-", "")
                                   );
                                 }
-                              : section.id === "studio-drafts" && !child.disabled && child.id !== "studio-draft-fallback"
-                                ? handleDeleteDraft
-                                : undefined,
+                              : undefined,
                           deleteLabel:
                             section.id === "agents-active-sessions"
                               ? "Delete session"
-                              : section.id === "studio-drafts"
-                                ? "Delete draft"
-                                : "Delete item",
+                              : "Delete item",
                         })
                       )}
                   </div>
@@ -2259,7 +2088,7 @@ export default function Sidebar() {
             }}
           >
             <div
-              className="absolute inset-0 border border-black/[0.08] bg-[var(--app-sidebar-surface-fill)] backdrop-blur-[24px] dark:border-white/[0.10]"
+              className="absolute inset-0 border border-black/[0.08] bg-[var(--app-sidebar-surface-fill)] backdrop-blur-[24px] dark:border-white/[0.055]"
               style={{ borderRadius: "inherit" }}
               aria-hidden="true"
             />
@@ -2278,7 +2107,7 @@ export default function Sidebar() {
             ref={desktopSidebarPanelRef}
             className="relative h-[calc(100vh-36px)] w-[240px] overflow-visible rounded-[24px] [box-shadow:var(--app-sidebar-desk-shadow)]"
           >
-            <div className="absolute inset-0 flex min-h-0 flex-col overflow-hidden rounded-[24px] border border-black/[0.06] bg-[var(--app-sidebar-surface-fill)] backdrop-blur-[16px] dark:border-white/[0.08]">
+            <div className="absolute inset-0 flex min-h-0 flex-col overflow-hidden rounded-[24px] border border-black/[0.06] bg-[var(--app-sidebar-surface-fill)] backdrop-blur-[16px] dark:border-white/[0.05]">
               {renderSidebarContent()}
             </div>
           </div>

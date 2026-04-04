@@ -15,6 +15,8 @@ interface PageHeaderProps {
   action?: React.ReactNode;
   /** Keep subtitle slot height even when description is missing */
   reserveDescriptionSpace?: boolean;
+  /** Optional media (e.g. avatar) to the left of the title stack; keeps action on the right */
+  leading?: React.ReactNode;
 }
 
 interface PageHeaderIconChipProps {
@@ -69,30 +71,48 @@ export function PageHeader({
   className,
   action,
   reserveDescriptionSpace = true,
+  leading,
 }: PageHeaderProps) {
   const hasDescription =
     typeof description === "string"
       ? description.trim().length > 0
       : Boolean(description);
 
+  const titleStack = (
+    <div className="flex min-w-0 flex-col gap-1">
+      <h1
+        className={cn(
+          "page-header-title font-medium",
+          titleSizeClasses[size],
+          titleClassName
+        )}
+      >
+        {title}
+      </h1>
+      {(hasDescription || reserveDescriptionSpace) && (
+        <p
+          className={cn(
+            "page-header-subtitle !mt-0",
+            !hasDescription && "invisible",
+          )}
+          aria-hidden={!hasDescription}
+        >
+          {hasDescription ? description : "\u00A0"}
+        </p>
+      )}
+    </div>
+  );
+
   return (
     <div className={cn("page-header mb-4", className)}>
-      <div>
-        <h1
-          className={cn(
-            "page-header-title mb-1 font-medium",
-            titleSizeClasses[size],
-            titleClassName
-          )}
-        >
-          {title}
-        </h1>
-        {(hasDescription || reserveDescriptionSpace) && (
-          <p className={cn("page-header-subtitle", !hasDescription && "invisible")} aria-hidden={!hasDescription}>
-            {hasDescription ? description : "\u00A0"}
-          </p>
-        )}
-      </div>
+      {leading ? (
+        <div className="flex min-w-0 flex-1 flex-col gap-2 sm:flex-row sm:items-center sm:gap-3">
+          {leading}
+          <div className="min-w-0 flex-1">{titleStack}</div>
+        </div>
+      ) : (
+        <div>{titleStack}</div>
+      )}
       {action && <div className="shrink-0 self-start sm:self-center">{action}</div>}
     </div>
   );

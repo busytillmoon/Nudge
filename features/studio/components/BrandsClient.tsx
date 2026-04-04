@@ -172,9 +172,9 @@ export function BrandsClient() {
           size="md"
           className="mb-0"
           action={
-            <Button asChild variant="link">
-              <Link href="/studio/campaigns">
-                View campaigns <ArrowRight className="w-4 h-4" />
+            <Button asChild size="sm" className="rounded-full">
+              <Link href="/studio/campaigns/create/new">
+                Create Campaign <ArrowRight className="w-4 h-4" />
               </Link>
             </Button>
           }

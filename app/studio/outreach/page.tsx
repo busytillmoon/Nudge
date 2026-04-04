@@ -68,17 +68,9 @@ export default function StudioOutreachPage() {
             className="w-full rounded-2xl border border-transparent bg-[var(--primary-text)] px-7 text-[15px] text-[var(--primary-bg)] shadow-none hover:bg-[var(--primary-text)]/95 sm:w-auto"
           >
             <Link href="/studio/outreach/create">
-              Launch Campaign
+              Create Campaign
               <ArrowRight className="h-4 w-4" />
             </Link>
-          </Button>
-          <Button
-            type="button"
-            variant="outline"
-            size="lg"
-            className="w-full rounded-2xl border-subtle-border bg-primary-card px-7 text-[15px] shadow-none sm:w-auto"
-          >
-            Join as Participant
           </Button>
         </div>
 

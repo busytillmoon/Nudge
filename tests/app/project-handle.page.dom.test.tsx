@@ -1,20 +1,38 @@
 // @vitest-environment jsdom
 
 import React from "react";
-import { render, screen } from "@testing-library/react";
+import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import ProjectHandlePage from "@/app/project/[handle]/page";
 
 const mocks = vi.hoisted(() => ({
   useQuestsInfiniteQuery: vi.fn(),
+  getBrandByHandle: vi.fn(),
+  getCreatorByHandle: vi.fn(),
 }));
 
 vi.mock("@/features/campaign/api", () => ({
   useQuestsInfiniteQuery: mocks.useQuestsInfiniteQuery,
 }));
 
+vi.mock("@/features/studio/api", () => ({
+  getBrandByHandle: mocks.getBrandByHandle,
+  getCreatorByHandle: mocks.getCreatorByHandle,
+}));
+
 describe("ProjectHandlePage", () => {
   beforeEach(() => {
+    mocks.getBrandByHandle.mockReset().mockResolvedValue({
+      project_handle: "dopamynhq",
+      total_campaigns: 2,
+      total_participants: 100,
+      total_rewards_distributed_usd: 0,
+      profile: {
+        name: "Dopamyn",
+        profile_image_url: "https://pbs.twimg.com/profile_images/test/avatar.png",
+      },
+    });
+    mocks.getCreatorByHandle.mockReset().mockResolvedValue(null);
     mocks.useQuestsInfiniteQuery.mockReset().mockReturnValue({
       data: {
         pages: [
@@ -51,25 +69,38 @@ describe("ProjectHandlePage", () => {
     });
   });
 
-  it("[project-handle-defaults-to-icp-coverage-tab] renders the project page with the ICP coverage tab active by default", async () => {
+  it("[project-handle-stacked-coverage-sections] renders hero summary card and ICP or token buyer table tabs", async () => {
     const ui = await ProjectHandlePage({
       params: Promise.resolve({ handle: "dopamynhq" }),
     });
 
     render(React.createElement(React.Fragment, null, ui));
 
-    expect(screen.getByRole("heading", { name: "@dopamynhq" })).toBeInTheDocument();
-    expect(screen.getByRole("tab", { name: "ICP Coverage" })).toHaveAttribute(
-      "data-state",
-      "active",
+    await waitFor(() => {
+      expect(screen.getByRole("heading", { name: "Dopamyn" })).toBeInTheDocument();
+    });
+    expect(screen.getByRole("img", { name: "Dopamyn" })).toHaveAttribute(
+      "src",
+      "https://pbs.twimg.com/profile_images/test/avatar.png",
     );
+    expect(screen.getByTestId("project-coverage-hero")).toBeInTheDocument();
+    expect(screen.getByTestId("icp-coverage-summary-card")).toBeInTheDocument();
+    expect(screen.getByText("Warm ICP accounts")).toBeInTheDocument();
+    expect(screen.getByText("Untouched ICP gap")).toBeInTheDocument();
+    expect(screen.getByText("They match your target")).toBeInTheDocument();
+    expect(screen.getByRole("tab", { name: "ICP Coverage" })).toBeInTheDocument();
+    expect(screen.getByRole("tab", { name: "Token buyers" })).toBeInTheDocument();
+    expect(screen.getByTestId("project-audience-table-tabs")).toBeInTheDocument();
+    expect(screen.getByText("@vitalik_dev")).toBeInTheDocument();
+    expect(screen.getAllByText(/You have .* accounts to reach/).length).toBe(1);
     expect(
-      screen.getByRole("heading", { name: "@dopamynhq ICP Coverage" }),
-    ).toBeInTheDocument();
-    expect(screen.getByText("Campaign host @dopamynhq")).toBeInTheDocument();
+      within(screen.getByTestId("project-coverage-hero")).getByText(/~\d+% reached/),
+    ).toHaveClass("text-red");
+    expect(screen.getByTestId("icp-primary-cta")).toHaveTextContent(/Start outreach/i);
+    expect(screen.queryByRole("heading", { name: "@dopamynhq ICP Coverage" })).not.toBeInTheDocument();
   });
 
-  it("[project-handle-target-token-buyers-reuses-icp-ui] switches the second tab to the same report ui with target-token-buyer copy", async () => {
+  it("[project-handle-token-buyers-tab-tooltip] shows token-buyer copy in the info tooltip on the token buyers tab", async () => {
     const user = userEvent.setup();
     const ui = await ProjectHandlePage({
       params: Promise.resolve({ handle: "dopamynhq" }),
@@ -77,34 +108,35 @@ describe("ProjectHandlePage", () => {
 
     render(React.createElement(React.Fragment, null, ui));
 
-    await user.click(screen.getByRole("tab", { name: "Target Token Buyers" }));
+    await waitFor(() => {
+      expect(screen.getByTestId("project-audience-table-tabs")).toBeInTheDocument();
+    });
 
+    await user.click(screen.getByRole("tab", { name: "Token buyers" }));
+    expect(screen.getByText("@whale_watch_eth")).toBeInTheDocument();
+    expect(screen.queryByText("@vitalik_dev")).not.toBeInTheDocument();
+
+    await user.hover(screen.getByTestId("project-audience-table-tooltip-trigger"));
     expect(
-      screen.getByRole("heading", { name: "@dopamynhq Target Token Buyers" }),
+      await screen.findByRole("tooltip", {
+        name: /Measure how much of @dopamynhq's ideal token-buyer market is already within reach/i,
+      }),
     ).toBeInTheDocument();
-    expect(
-      screen.getByText(
-        "Measure how much of @dopamynhq's ideal token-buyer market is already within reach, then launch the action most likely to close the gap.",
-      ),
-    ).toBeInTheDocument();
-    expect(screen.getByTestId("icp-primary-cta")).toHaveTextContent(
-      "Launch DM campaign",
-    );
+    expect(screen.getByTestId("icp-primary-cta")).toHaveTextContent(/Start outreach/i);
   });
 
-  it("[project-handle-live-campaigns-tab-renders-host-campaigns] renders the host's live campaign cards inside the live campaigns tab", async () => {
-    const user = userEvent.setup();
+  it("[project-handle-live-campaigns-dm-style-rows] renders the host's live campaigns as stacked rows", async () => {
     const ui = await ProjectHandlePage({
       params: Promise.resolve({ handle: "dopamynhq" }),
     });
 
     render(React.createElement(React.Fragment, null, ui));
 
-    await user.click(screen.getByRole("tab", { name: "Live Campaigns" }));
+    await waitFor(() => {
+      expect(screen.getByTestId("project-live-campaigns-section")).toBeInTheDocument();
+    });
 
-    expect(
-      screen.getByRole("heading", { name: "@dopamynhq Live Campaigns" }),
-    ).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Live campaigns" })).toBeInTheDocument();
     expect(screen.getByText("Dopamyn spring launch sprint")).toBeInTheDocument();
     expect(screen.getByText("Dopamyn creator quest wave")).toBeInTheDocument();
     expect(screen.getAllByText("Active").length).toBeGreaterThan(0);

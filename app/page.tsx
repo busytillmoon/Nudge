@@ -16,6 +16,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import LogoFullIcon from "@/public/icons/LogoFullIcon";
 import { useToast } from "@/hooks/use-toast";
 import { useHeader } from "@/contexts/HeaderContext";
+import { HackathonEthccCampaignCard } from "@/components/hackathon-ethcc-campaign-card";
 
 type WorkspaceCardItem = {
   type: string;
@@ -697,6 +698,17 @@ export default function LandingPage() {
                 Join Telegram
                 <TgIcon width={15} height={15} />
               </a>
+            </div>
+
+            <div
+              className={cn(
+                "mt-10 flex w-full justify-center px-2 transition-all duration-700 ease-out [transition-delay:480ms]",
+                mounted
+                  ? "opacity-100 translate-y-0"
+                  : "opacity-0 translate-y-4",
+              )}
+            >
+              <HackathonEthccCampaignCard />
             </div>
 
             <div
