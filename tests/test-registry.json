@@ -2051,6 +2051,22 @@
       "description": "Home host cards show reward totals in red when remaining pool share drops below twenty percent."
     },
     {
+      "id": "onboarding-page-project-details-required",
+      "addedOn": "2026-04-04",
+      "file": "tests/app/onboarding.page.dom.test.tsx",
+      "layer": "page-smoke",
+      "area": "onboarding",
+      "description": "The onboarding page blocks continue until both project fields are provided, then hands off into a chat-style Dopamyn analysis that renders ICP segments before the user continues."
+    },
+    {
+      "id": "project-handle-defaults-to-icp-coverage-tab",
+      "addedOn": "2026-04-04",
+      "file": "tests/app/project-handle.page.dom.test.tsx",
+      "layer": "page-smoke",
+      "area": "project",
+      "description": "The project handle route opens as a three-tab project page and defaults to the ICP Coverage tab for the requested handle."
+    },
+    {
       "id": "home-page-host-card-urgency-time-remaining",
       "addedOn": "2026-04-04",
       "file": "tests/app/home.page.dom.test.tsx",
