@@ -51,6 +51,7 @@ import { ConnectDmButton } from "@/features/xdm/components";
 import { useXdmStatus, useXdmJob } from "@/features/xdm/api";
 import { CampaignErrorBoundary } from "@/features/action-campaigns/components/CampaignErrorBoundary";
 import { ReplyGuyTasksDemo } from "@/features/action-campaigns/components/ReplyGuyTasksDemo";
+import { DmTasksDemo } from "@/features/action-campaigns/components/DmTasksDemo";
 import Dropdown from "@/components/dropdown-2";
 import { useUser } from "@/lib/auth/context/user-context";
 import { getBestProfileImageUrl } from "@/lib/profile-image";
@@ -502,6 +503,9 @@ function DmSyntheticHandleRow({
 
 type ActionCampaignPageProps = {
   actionKind: ActionKind;
+  hideHeader?: boolean;
+  forceDemo?: boolean;
+  singleProject?: boolean;
 };
 
 const DM_QUICK_TASKS_SORT_BUTTON_CLASS =
@@ -1256,7 +1260,7 @@ function aggregateDmQuickTaskPageStats(
   return { totalTasks, visibleRewardUsd };
 }
 
-export function ActionCampaignPage({ actionKind }: ActionCampaignPageProps) {
+export function ActionCampaignPage({ actionKind, hideHeader = false, forceDemo = false, singleProject = false }: ActionCampaignPageProps) {
   const copy = PAGE_COPY[actionKind];
   const [isHowItWorksOpen, setIsHowItWorksOpen] = useState(false);
   const [isHowItWorksReplyOpen, setIsHowItWorksReplyOpen] = useState(false);
@@ -2039,7 +2043,7 @@ export function ActionCampaignPage({ actionKind }: ActionCampaignPageProps) {
 
   return (
     <div className="mx-auto flex w-full max-w-6xl flex-col gap-6">
-      <PageHeader
+      {!hideHeader && <PageHeader
         title={
           actionKind === "x_dm" ? (
             <span className="flex items-center gap-2.5">
@@ -2102,7 +2106,7 @@ export function ActionCampaignPage({ actionKind }: ActionCampaignPageProps) {
             </div>
           ) : null
         }
-      />
+      />}
 
 
       {actionKind === "x_dm" &&
@@ -2193,18 +2197,22 @@ export function ActionCampaignPage({ actionKind }: ActionCampaignPageProps) {
           <div className="rounded-xl border border-red bg-red-bg p-4 text-sm text-red">
             {(error as Error).message || "Failed to load action campaigns."}
           </div>
-        ) : mergedCampaigns.length === 0 ? (
+        ) : mergedCampaigns.length === 0 || forceDemo ? (
           actionKind === "x_reply" ? (
-            <ReplyGuyTasksDemo />
+            <ReplyGuyTasksDemo singleProject={singleProject} />
           ) : (
-            <div className="rounded-xl border border-subtle-border bg-primary-card p-8 text-center">
-              <MessageSquareIcon className="w-12 h-12 text-tertiary-text mx-auto mb-4" />
-              <h3 className="text-lg font-semibold text-primary-text mb-2">Send messages to your audience</h3>
-              <p className="text-sm text-secondary-text mb-4">Create a DM campaign to reach your target accounts.</p>
-              <Button asChild>
-                <Link href="/studio/campaigns/create/new">Create Campaign</Link>
-              </Button>
-            </div>
+            forceDemo ? (
+              <DmTasksDemo singleProject={singleProject} />
+            ) : (
+              <div className="rounded-xl border border-subtle-border bg-primary-card p-8 text-center">
+                <MessageSquareIcon className="w-12 h-12 text-tertiary-text mx-auto mb-4" />
+                <h3 className="text-lg font-semibold text-primary-text mb-2">Send messages to your audience</h3>
+                <p className="text-sm text-secondary-text mb-4">Create a DM campaign to reach your target accounts.</p>
+                <Button asChild>
+                  <Link href="/studio/campaigns/create/new">Create Campaign</Link>
+                </Button>
+              </div>
+            )
           )
         ) : actionKind === "x_dm" ? (
           <div aria-label="Quick DM campaign groups" className="space-y-4">
