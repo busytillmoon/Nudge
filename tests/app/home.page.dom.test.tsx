@@ -83,14 +83,14 @@ describe("HomePage", () => {
 
     expect(dopamynHeading).toBeInTheDocument();
     expect(
-      within(dopamynCard as HTMLElement).getByText("@dopamynhq"),
-    ).toBeInTheDocument();
+      within(dopamynCard as HTMLElement).queryByText("@dopamynhq"),
+    ).not.toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Builder DAO" })).toBeInTheDocument();
     const builderCard = screen.getByRole("heading", { name: "Builder DAO" }).closest("a");
     expect(builderCard).not.toBeNull();
     expect(
-      within(builderCard as HTMLElement).getByText("@builderdao"),
-    ).toBeInTheDocument();
+      within(builderCard as HTMLElement).queryByText("@builderdao"),
+    ).not.toBeInTheDocument();
     expect(screen.getByAltText("Dopamyn profile image")).toHaveAttribute(
       "src",
       "https://example.com/dopamyn.png",
@@ -147,7 +147,7 @@ describe("HomePage", () => {
     const dopamynDistributed = within(dopamynCard as HTMLElement).getByText("$4,200");
     const dopamynTarget = within(dopamynCard as HTMLElement).getByText("$5,200");
     expect(dopamynDistributed).toHaveClass("text-red");
-    expect(dopamynTarget).toHaveClass("text-red");
+    expect(dopamynTarget).toHaveClass("text-red/60");
 
     const builderDistributed = within(builderCard as HTMLElement).getByText("$2,800");
     const builderTarget = within(builderCard as HTMLElement).getByText("$3,800");

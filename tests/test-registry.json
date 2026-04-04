@@ -739,6 +739,14 @@
       "description": "The studio sidebar configuration omits the Campaigns entry from the live campaigns group."
     },
     {
+      "id": "sidebar-header-no-product-switcher",
+      "addedOn": "2026-04-05",
+      "file": "tests/app/sidebar.create-list-overlay.dom.test.tsx",
+      "layer": "page-smoke",
+      "area": "navigation",
+      "description": "The sidebar header shows the product wordmark only, with no product dropdown or Switch product control."
+    },
+    {
       "id": "sidebar-create-list-opens-inline-overlay-without-navigation",
       "addedOn": "2026-03-24",
       "file": "tests/app/sidebar.create-list-overlay.dom.test.tsx",

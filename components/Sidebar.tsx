@@ -60,12 +60,6 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-import {
   AlertDialog,
   AlertDialogAction,
   AlertDialogCancel,
@@ -322,10 +316,6 @@ export const STUDIO_SECTIONS: NavSection[] = [
       },
     ],
   },
-];
-
-const PRODUCT_OPTIONS: Array<{ key: ProductKey; label: string }> = [
-  { key: "dopamyn", label: "Dopamyn" },
 ];
 
 const PRODUCT_LOGO_SIZES: Record<ProductKey, { width: string; height: string }> = {
@@ -926,10 +916,6 @@ export default function Sidebar() {
     deleteWatchlist.mutate({ short_id: deletingWatchlist.short_id }, {
       onSuccess: () => setDeletingWatchlist(null),
     });
-  };
-
-  const handleProductChange = (_product: ProductKey) => {
-    // Single product - no switching needed
   };
 
   const handleOpenSidebarNewListTypeDialog = useCallback(() => {
@@ -1704,45 +1690,11 @@ export default function Sidebar() {
 
   const renderSidebarContent = () => (
     <div className="flex h-full flex-col font-sans">
-      <div className="flex h-[50px] items-center justify-between border-b border-black/[0.04] px-3 pb-2 pt-2.5 dark:border-white/[0.05] md:h-[42px] md:px-[10px] md:pb-[6px] md:pt-[8px]">
+      <div className="flex h-[50px] items-center justify-between border-b border-black/[0.04] pl-4 pr-3 pb-2 pt-2.5 dark:border-white/[0.05] md:h-[42px] md:pl-3.5 md:pr-[10px] md:pb-[6px] md:pt-[8px]">
         <div className="flex min-w-0 items-center gap-2">
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <button
-                type="button"
-                className="inline-flex max-w-[208px] items-center gap-2 rounded-[10px] px-2.5 py-1.5 transition-colors hover:bg-black/[0.06] dark:hover:bg-white/[0.06] md:max-w-[200px] md:rounded-[8px] md:px-2 md:py-1"
-                aria-label="Switch product"
-              >
-                <ProductLogo product={selectedProduct} className="max-w-[126px]" />
-                <ChevronDown className="h-3.5 w-3.5 shrink-0 text-secondary-text" />
-              </button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent
-              align="start"
-              alignOffset={0}
-              sideOffset={8}
-              className="w-[206px] p-2"
-            >
-              {PRODUCT_OPTIONS.map((option) => (
-                <DropdownMenuItem
-                  key={option.key}
-                  onClick={() => handleProductChange(option.key)}
-                  className={cn(
-                    "flex items-center justify-between rounded-lg px-2 py-2 text-sm font-body",
-                    selectedProduct === option.key ? "bg-secondary-bg" : "hover:bg-subtle-bg/70"
-                  )}
-                >
-                  <div className="flex min-w-0 items-center gap-2">
-                    <ProductLogo product={option.key} className="max-w-[124px]" />
-                    <span className="sr-only">{option.label}</span>
-                  </div>
-                  {selectedProduct === option.key && (
-                    <Check className="h-3.5 w-3.5 text-red" />
-                  )}
-                </DropdownMenuItem>
-              ))}
-            </DropdownMenuContent>
-          </DropdownMenu>
+          <div className="flex max-w-[208px] items-center py-0.5 md:max-w-[200px]">
+            <ProductLogo product={selectedProduct} className="max-w-[126px]" />
+          </div>
         </div>
         <button
           type="button"

@@ -143,6 +143,14 @@ describe("Sidebar create-list launch", () => {
     mocks.deleteWatchlist.mutate.mockReset();
   });
 
+  it("[sidebar-header-no-product-switcher] renders the header wordmark without a product switcher control", () => {
+    render(React.createElement(Sidebar));
+
+    expect(
+      screen.queryByRole("button", { name: /switch product/i }),
+    ).not.toBeInTheDocument();
+  });
+
   it("[sidebar-create-list-opens-inline-overlay-without-navigation] opens the create-list overlay in place without navigating to Saved by You", async () => {
     render(React.createElement(Sidebar));
 
