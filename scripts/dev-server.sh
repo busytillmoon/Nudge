@@ -7,7 +7,23 @@ LOG_FILE="${LOG_FILE:-/tmp/dopamyn-web-dev.log}"
 PORT="${PORT:-3000}"
 HOST="${HOST:-localhost}"
 
+find_listener_pid() {
+  if command -v lsof >/dev/null 2>&1; then
+    lsof -tiTCP:"${PORT}" -sTCP:LISTEN 2>/dev/null | head -n 1
+    return 0
+  fi
+
+  return 1
+}
+
 is_running() {
+  local listener_pid
+  listener_pid="$(find_listener_pid || true)"
+  if [[ -n "${listener_pid}" ]]; then
+    echo "${listener_pid}" > "$PID_FILE"
+    return 0
+  fi
+
   if [[ ! -f "$PID_FILE" ]]; then
     return 1
   fi
@@ -22,6 +38,7 @@ is_running() {
     return 0
   fi
 
+  rm -f "$PID_FILE"
   return 1
 }
 
@@ -35,13 +52,19 @@ start() {
   cd "$ROOT_DIR"
   nohup "$ROOT_DIR/node_modules/.bin/next" dev --hostname "$HOST" --port "$PORT" >"$LOG_FILE" 2>&1 &
   local pid=$!
-  echo "$pid" > "$PID_FILE"
 
   local max_wait=40
   local elapsed=0
   while [[ $elapsed -lt $max_wait ]]; do
     if curl -fsS "http://${HOST}:${PORT}" >/dev/null 2>&1; then
-      echo "Dev server started on http://localhost:${PORT} (pid: ${pid})."
+      local listener_pid
+      listener_pid="$(find_listener_pid || true)"
+      if [[ -n "${listener_pid}" ]]; then
+        echo "${listener_pid}" > "$PID_FILE"
+      else
+        echo "$pid" > "$PID_FILE"
+      fi
+      echo "Dev server started on http://localhost:${PORT} (pid: $(cat "$PID_FILE"))."
       echo "Log file: ${LOG_FILE}"
       exit 0
     fi

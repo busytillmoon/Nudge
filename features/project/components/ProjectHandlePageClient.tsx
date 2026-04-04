@@ -2,15 +2,17 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import { ArrowUpRight, Info, Loader2, RadioTower, Users } from "@/components/icons";
+import {
+  ArrowUpRight,
+  Building2,
+  Coins,
+  Loader2,
+  RadioTower,
+  Target,
+  Users,
+} from "@/components/icons";
 import { Badge } from "@/components/ui/badge";
 import { PageHeader } from "@/components/ui/page-header";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useQuestsInfiniteQuery } from "@/features/campaign/api";
 import {
@@ -96,46 +98,31 @@ const AUDIENCE_TABLE_PREVIEW = 5;
 
 function ProjectCoverageAudienceTabs({ handle }: { handle: string }) {
   const [tab, setTab] = useState("icp");
-  const icpTooltip =
-    "Accounts that match your ICP, ranked by fit. Each row includes a suggested opener for your DM.";
-  const tokenTooltip = `Measure how much of @${handle}'s ideal token-buyer market is already within reach, then launch the action most likely to close the gap.`;
+  const audienceSubtitle =
+    tab === "icp"
+      ? "Accounts ranked by ICP fit, with the suggested DM opener sitting directly in the table."
+      : `Token-buyer prospects already within @${handle}'s reach, with message starters tuned for buyer intent.`;
 
   const icpRows = ICP_COVERAGE_TOP_MATCHES.slice(0, AUDIENCE_TABLE_PREVIEW);
   const tokenRows = TOKEN_BUYER_TOP_MATCHES.slice(0, AUDIENCE_TABLE_PREVIEW);
+  const tabTriggerClassName =
+    "group h-9 rounded-full border border-transparent px-4 py-2 text-[13px] font-medium text-secondary-text transition-all duration-150 hover:text-primary-text data-[state=active]:border-[var(--table-chip-border)] data-[state=active]:bg-primary-card data-[state=active]:text-primary-text data-[state=active]:shadow-[0_1px_6px_rgba(15,23,42,0.10)]";
 
   return (
     <section className="border-b border-subtle-border pb-8" data-testid="project-audience-table-tabs">
       <Tabs value={tab} onValueChange={setTab} className="w-full">
-        <div className="flex flex-wrap items-center gap-2">
-          <TabsList className="h-auto rounded-full bg-subtle-bg/80 p-1">
-            <TabsTrigger
-              value="icp"
-              className="rounded-full px-4 py-2 text-[14px] font-medium data-[state=active]:shadow-sm"
-            >
+        <div className="space-y-3">
+          <TabsList className="table-chip h-auto rounded-full border border-[var(--table-chip-border)] bg-[var(--table-chip-bg)] p-1 shadow-[var(--table-chip-shadow)]">
+            <TabsTrigger value="icp" className={tabTriggerClassName}>
+              <Target className="h-3.5 w-3.5" aria-hidden />
               ICP Coverage
             </TabsTrigger>
-            <TabsTrigger
-              value="token-buyers"
-              className="rounded-full px-4 py-2 text-[14px] font-medium data-[state=active]:shadow-sm"
-            >
+            <TabsTrigger value="token-buyers" className={tabTriggerClassName}>
+              <Coins className="h-3.5 w-3.5" aria-hidden />
               Token buyers
             </TabsTrigger>
           </TabsList>
-          <Tooltip>
-            <TooltipTrigger asChild>
-              <button
-                type="button"
-                className="shrink-0 rounded-md p-1 text-tertiary-text transition-colors hover:bg-secondary-bg hover:text-primary-text"
-                aria-label="About this audience table"
-                data-testid="project-audience-table-tooltip-trigger"
-              >
-                <Info className="h-4 w-4" aria-hidden />
-              </button>
-            </TooltipTrigger>
-            <TooltipContent side="top" className="max-w-xs text-left text-sm leading-snug">
-              {tab === "icp" ? icpTooltip : tokenTooltip}
-            </TooltipContent>
-          </Tooltip>
+          <p className="section-subtitle max-w-2xl">{audienceSubtitle}</p>
         </div>
         <TabsContent value="icp" className="mt-4 focus-visible:outline-none">
           <IcpCoverageDmTable rows={icpRows} />
@@ -157,12 +144,9 @@ function formatUsd(value: number) {
 }
 
 function ProjectCoverageHero() {
-  const total = ICP_COVERAGE_SNAPSHOT.totalAddressableUsers;
-  const contacted = ICP_COVERAGE_SNAPSHOT.contactedAccounts;
-  const reachedPct = Math.max(
-    0,
-    Math.round((contacted / Math.max(total, 1)) * 100),
-  );
+  const touched = formatFull(ICP_COVERAGE_SNAPSHOT.contactedAccounts);
+  const replied = formatFull(ICP_COVERAGE_SNAPSHOT.repliedAccounts);
+  const engaged = formatFull(ICP_COVERAGE_SNAPSHOT.engagedAccounts);
 
   return (
     <div
@@ -171,13 +155,21 @@ function ProjectCoverageHero() {
     >
       <div className="flex flex-col gap-8 sm:gap-10 lg:flex-row lg:items-start lg:justify-between lg:gap-10">
         <div className="min-w-0 flex-1 text-center lg:text-left">
-          <p className="font-seasonMix text-2xl font-medium tracking-tight text-primary-text sm:text-3xl">
-            You have {formatFull(total)} accounts to reach
-            <br />
-            <span className="text-red">~{reachedPct}% reached</span>
+          <Badge
+            variant="red"
+            className="mx-auto w-fit px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.22em] lg:mx-0"
+          >
+            ETHCC edition
+          </Badge>
+          <p className="mt-4 font-seasonMix text-2xl font-medium tracking-[-0.04em] text-primary-text sm:text-4xl">
+            Your target map
           </p>
           <p className="mt-2 text-sm text-secondary-text sm:text-base">
-            They match your target
+            Who matters. Who to ignore. What to say.
+          </p>
+          <p className="mt-5 text-sm font-medium text-secondary-text">
+            <span className="text-red">{touched} touched</span> · {replied} replied ·{" "}
+            {engaged} engaged
           </p>
         </div>
         <IcpCoverageSummaryCardWithCta
@@ -212,33 +204,19 @@ function ProjectLiveCampaignsSection({ handle }: { handle: string }) {
 
   return (
     <section
-      className="space-y-4"
+      className="space-y-4 border-b border-subtle-border pb-8"
       data-testid="project-live-campaigns-section"
       aria-labelledby="project-live-campaigns-heading"
     >
-      <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex min-w-0 items-center gap-2">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+        <div className="min-w-0">
           <h2
             id="project-live-campaigns-heading"
             className="text-base font-semibold leading-snug text-primary-text"
           >
             Live campaigns
           </h2>
-          <Tooltip>
-            <TooltipTrigger asChild>
-              <button
-                type="button"
-                className="shrink-0 rounded-md p-1 text-tertiary-text transition-colors hover:bg-secondary-bg hover:text-primary-text"
-                aria-label="About live campaigns"
-                data-testid="project-live-campaigns-tooltip-trigger"
-              >
-                <Info className="h-4 w-4" aria-hidden />
-              </button>
-            </TooltipTrigger>
-            <TooltipContent side="top" className="max-w-xs text-left text-sm leading-snug">
-              Active campaigns for @{handle}.
-            </TooltipContent>
-          </Tooltip>
+          <p className="section-subtitle mt-1">Active campaigns currently running for @{handle}.</p>
         </div>
         <Badge variant="red" className="w-fit shrink-0">
           Live
@@ -246,7 +224,7 @@ function ProjectLiveCampaignsSection({ handle }: { handle: string }) {
       </div>
 
       {isLoading && quests.length === 0 ? (
-        <div className="flex min-h-[160px] items-center justify-center rounded-xl border border-subtle-border bg-primary-card px-4 py-8">
+        <div className="table-surface flex min-h-[160px] items-center justify-center rounded-[20px] px-4 py-8">
           <div className="flex items-center gap-3 text-sm text-secondary-text">
             <Loader2 className="h-5 w-5 animate-spin text-red" />
             <span>Loading live campaigns…</span>
@@ -254,7 +232,7 @@ function ProjectLiveCampaignsSection({ handle }: { handle: string }) {
         </div>
       ) : quests.length > 0 ? (
         <div aria-label="Live campaign rows">
-          <div className="overflow-hidden rounded-xl border border-subtle-border bg-primary-card">
+          <div className="table-surface overflow-hidden rounded-[20px]">
             <div
               className={cn(
                 "hidden border-b border-[var(--table-row-border)] bg-secondary-bg/50 px-4 py-2 sm:grid",
@@ -295,7 +273,7 @@ function ProjectLiveCampaignsSection({ handle }: { handle: string }) {
           ) : null}
         </div>
       ) : (
-        <div className="rounded-xl border border-subtle-border bg-primary-card px-4 py-10 text-center">
+        <div className="table-surface rounded-[20px] px-4 py-10 text-center">
           <RadioTower className="mx-auto h-10 w-10 text-light-tertiary" />
           <p className="mt-3 text-sm font-medium text-primary-text">No live campaigns</p>
           <p className="mt-1 text-sm text-secondary-text">
@@ -425,19 +403,18 @@ export function ProjectHandlePageClient({ handle }: { handle: string }) {
         title={headerTitle}
         description="Project intelligence across market coverage, target token buyers, and live campaign activity."
         action={
-          <Badge variant="red" className="px-4 py-[9px] text-[13px]">
-            Project
+          <Badge variant="red" className="gap-1.5 px-4 py-[9px] text-[13px]">
+            <Building2 className="h-3.5 w-3.5" aria-hidden />
+            <span>Project</span>
           </Badge>
         }
       />
 
-      <TooltipProvider delayDuration={200}>
-        <div className="mt-2 space-y-10">
-          <ProjectCoverageHero />
-          <ProjectCoverageAudienceTabs handle={normalizedHandle} />
-          <ProjectLiveCampaignsSection handle={normalizedHandle} />
-        </div>
-      </TooltipProvider>
+      <div className="mt-2 space-y-10">
+        <ProjectCoverageHero />
+        <ProjectCoverageAudienceTabs handle={normalizedHandle} />
+        <ProjectLiveCampaignsSection handle={normalizedHandle} />
+      </div>
     </div>
   );
 }

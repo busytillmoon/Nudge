@@ -28,7 +28,7 @@ const NEW_PROJECT_ONBOARDING_URL =
   "/onboarding?mode=new-project&flow=brand&origin=%2Fhome";
 
 const SEGMENT_PILL_CLASS =
-  "inline-flex shrink-0 items-center whitespace-nowrap rounded-full bg-[#FDF2F0] px-2.5 py-0.5 text-[11px] font-medium text-red dark:bg-red-950/25 dark:text-red-400";
+  "inline-flex shrink-0 items-center whitespace-nowrap rounded-full border border-subtle-border bg-subtle-bg px-2.5 py-1 text-[11px] font-medium text-secondary-text";
 
 /** Matches Tailwind `gap-2` for width math in the row below. */
 const SEGMENT_PILL_ROW_GAP_PX = 8;
@@ -396,25 +396,25 @@ export default function HomePage() {
                     <Link
                       key={host.project_handle}
                       href={`/project/${encodeURIComponent(host.project_handle)}`}
-                      className="group flex h-full flex-col overflow-hidden rounded-[24px] border border-card-border/70 bg-white px-5 py-5 shadow-[0_14px_36px_rgba(15,23,42,0.08)] transition-all duration-200 hover:-translate-y-0.5 hover:border-primary-border hover:shadow-[0_22px_44px_rgba(15,23,42,0.12)] dark:border-[rgba(146,164,187,0.14)] dark:bg-[rgba(20,22,26,0.92)] dark:hover:shadow-[0_20px_40px_rgba(0,0,0,0.3)]"
+                      className="group flex h-full flex-col overflow-hidden rounded-[24px] border border-card-border/70 bg-white px-6 py-6 shadow-[0_14px_36px_rgba(15,23,42,0.08)] transition-all duration-200 hover:-translate-y-0.5 hover:border-primary-border hover:shadow-[0_22px_44px_rgba(15,23,42,0.12)] dark:border-[rgba(146,164,187,0.14)] dark:bg-[rgba(20,22,26,0.92)] dark:hover:shadow-[0_20px_40px_rgba(0,0,0,0.3)]"
                     >
-                      <div className="flex h-full min-h-0 flex-col gap-3">
+                      <div className="flex h-full min-h-0 flex-col gap-5">
                         <div className="flex justify-end">
                           <span className="text-[12px] font-medium leading-snug text-red">
                             {urgencyLabel}
                           </span>
                         </div>
 
-                        <div className="flex items-start gap-3">
+                        <div className="flex items-center gap-3.5">
                           {profileImageUrl ? (
                             <img
                               src={profileImageUrl}
                               alt={`${titleForAlt} profile image`}
-                              className="h-10 w-10 shrink-0 rounded-2xl border border-black/10 object-cover dark:border-white/10"
+                              className="h-10 w-10 shrink-0 rounded-2xl border border-black/[0.08] object-cover dark:border-white/[0.08]"
                               loading="lazy"
                             />
                           ) : (
-                            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-black/10 bg-secondary-bg text-[11px] font-semibold leading-none text-primary-text dark:border-white/10 dark:bg-[#171c23]">
+                            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-black/[0.08] bg-secondary-bg text-[11px] font-semibold leading-none text-primary-text dark:border-white/[0.08] dark:bg-[#171c23]">
                               {getProjectInitials(host.project_handle)}
                             </div>
                           )}
@@ -423,11 +423,6 @@ export default function HomePage() {
                             <h2 className="truncate text-[15px] font-bold leading-tight tracking-normal text-primary-text">
                               {displayName ?? handleDisplay}
                             </h2>
-                            {displayName ? (
-                              <p className="mt-0.5 truncate text-[13px] font-normal leading-snug text-secondary-text">
-                                {handleDisplay}
-                              </p>
-                            ) : null}
                           </div>
                         </div>
 
@@ -440,7 +435,7 @@ export default function HomePage() {
 
                         <HostSegmentPillsRow pills={segmentPills} />
 
-                        <div className="flex flex-col gap-2">
+                        <div className="flex flex-col gap-2.5">
                           <div className="flex flex-wrap items-baseline gap-x-1 gap-y-0.5">
                             <span
                               className={cn(
@@ -491,12 +486,12 @@ export default function HomePage() {
                           </p>
                         </div>
 
-                        <div className="mt-auto flex items-center justify-between gap-3 border-t border-subtle-border pt-3">
-                          <span className="flex items-center gap-1.5 text-[13px] font-medium text-secondary-text">
+                        <div className="mt-auto flex items-center justify-between gap-3 border-t border-subtle-border pt-4">
+                          <span className="flex items-center gap-2 text-[13px] font-medium text-secondary-text">
                             <Users className="h-[14px] w-[14px] shrink-0" />
                             {host.total_participants.toLocaleString()} participants
                           </span>
-                          <span className="inline-flex items-center gap-1 text-[13px] font-medium text-primary-text opacity-0 transition-[opacity,transform] duration-200 group-hover:translate-x-0.5 group-hover:opacity-100 group-focus-within:translate-x-0.5 group-focus-within:opacity-100">
+                          <span className="inline-flex shrink-0 items-center gap-1 text-[13px] font-medium text-red opacity-0 transition-[opacity,transform] duration-200 group-hover:translate-x-0.5 group-hover:opacity-100 group-focus-within:translate-x-0.5 group-focus-within:opacity-100">
                             Open ICP coverage
                             <ArrowUpRight className="h-[14px] w-[14px] shrink-0" />
                           </span>

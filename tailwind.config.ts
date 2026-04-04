@@ -152,6 +152,7 @@ const config: Config = {
         blue: "var(--blue)",
         red: "var(--red)",
         yellow: "var(--yellow)",
+        "logo-wordmark": "var(--logo-wordmark)",
 
         "dark-red": "var(--dark-red)",
 

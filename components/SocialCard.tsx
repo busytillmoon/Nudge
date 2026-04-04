@@ -1,4 +1,5 @@
 import { useUser } from "@/lib/auth/context/user-context";
+import LogoFullIcon from "@/public/icons/LogoFullIcon";
 import { forwardRef } from "react";
 
 export const SocialCard = forwardRef<HTMLDivElement>((props, ref) => {
@@ -9,7 +10,7 @@ export const SocialCard = forwardRef<HTMLDivElement>((props, ref) => {
     return url.startsWith("http://") || url.startsWith("https://");
   };
 
-  const profileImage = user?.profile_image_url ?? "/fulllogo.svg";
+  const profileImage = user?.profile_image_url ?? "/dopamyn_icon.svg";
 
   return (
     <div className="max-w-[600px] w-full mx-auto select-none  border border-[#2D3B39]">
@@ -72,12 +73,12 @@ export const SocialCard = forwardRef<HTMLDivElement>((props, ref) => {
               <h2 className="text-base text-[#CFCFCF]">
                 Exciting Rewards with
               </h2>
-              <img
-                src="/fulllogo.svg"
-                alt="Dopamyn Logo"
-                className="w-6 h-6"
+              <LogoFullIcon
+                width="85"
+                height="20"
+                className="h-5 w-auto shrink-0"
+                aria-hidden="true"
               />
-              <span className="text-base text-[#CFCFCF]">Dopamyn</span>
             </div>
           </div>
 

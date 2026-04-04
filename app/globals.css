@@ -492,6 +492,7 @@
     --red: #da3239;
     --yellow: #f0a62a;
     --dark-red: #c0181f;
+    --logo-wordmark: #db4446;
 
     /* SEMANTIC BACKGROUNDS */
     --green-bg: rgba(23, 125, 50, 0.14);
@@ -621,6 +622,7 @@
     --red: #ff6267;
     --yellow: #ffca55;
     --dark-red: #e54f55;
+    --logo-wordmark: #ff8080;
 
     /* SEMANTIC BACKGROUNDS */
     --green-bg: rgba(58, 203, 107, 0.2);
