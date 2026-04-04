@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 
 import React from "react";
-import { render, screen, waitFor } from "@testing-library/react";
+import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import ProjectHandlePage from "@/app/project/[handle]/page";
 
@@ -93,6 +93,9 @@ describe("ProjectHandlePage", () => {
     expect(screen.getByTestId("project-audience-table-tabs")).toBeInTheDocument();
     expect(screen.getByText("@vitalik_dev")).toBeInTheDocument();
     expect(screen.getAllByText(/You have .* accounts to reach/).length).toBe(1);
+    expect(
+      within(screen.getByTestId("project-coverage-hero")).getByText(/~\d+% reached/),
+    ).toHaveClass("text-red");
     expect(screen.getByTestId("icp-primary-cta")).toHaveTextContent(/Start outreach/i);
     expect(screen.queryByRole("heading", { name: "@dopamynhq ICP Coverage" })).not.toBeInTheDocument();
   });

@@ -97,13 +97,16 @@ describe("HomePage", () => {
     );
     expect(dopamynCard).not.toBeNull();
     expect(
+      within(dopamynCard as HTMLElement).getByText("Project", { exact: true }),
+    ).toBeInTheDocument();
+    expect(
       within(dopamynCard as HTMLElement).getByText("Web3 growth teams"),
     ).toBeInTheDocument();
     expect(
       within(dopamynCard as HTMLElement).getByText("Scaled audience"),
     ).toBeInTheDocument();
     expect(
-      within(dopamynCard as HTMLElement).getByText("+1 more"),
+      within(dopamynCard as HTMLElement).getByText("+1"),
     ).toBeInTheDocument();
     expect(within(dopamynCard as HTMLElement).getByText("$4,200")).toBeInTheDocument();
     expect(
@@ -156,7 +159,7 @@ describe("HomePage", () => {
     expect(builderTarget).not.toHaveClass("text-red");
   });
 
-  it("[home-page-host-card-urgency-time-remaining] shows a semibold red time-remaining label beside the project title", async () => {
+  it("[home-page-host-card-urgency-time-remaining] shows a semibold red time-remaining label in a right-aligned pill row above the project title", async () => {
     render(React.createElement(HomePage));
 
     const dopamynHeading = await screen.findByRole("heading", { name: "Dopamyn" });

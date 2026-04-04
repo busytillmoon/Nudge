@@ -33,18 +33,20 @@ function IcpFunnelBarRow({
 }) {
   const w = Math.min(100, Math.max(2, barWidthPct));
   return (
-    <div className="space-y-1.5">
-      <div className="flex items-baseline justify-between gap-3">
-        <span className="text-sm font-medium text-primary-text">{label}</span>
-        <span className="tabular-nums text-sm font-semibold text-primary-text">{formatFull(value)}</span>
-      </div>
-      <div className="h-2 w-full overflow-hidden rounded-full bg-secondary-bg">
-        {!trackOnly && barClassName ? (
-          <div
-            className={cn("h-full min-w-[2px] rounded-full", barClassName)}
-            style={{ width: `${w}%` }}
-          />
-        ) : null}
+    <div className="contents">
+      <span className="text-sm font-medium text-primary-text">{label}</span>
+      <span className="tabular-nums text-sm font-semibold text-primary-text text-right">
+        {formatFull(value)}
+      </span>
+      <div className="col-span-2 mt-1.5">
+        <div className="h-2 w-full overflow-hidden rounded-full bg-secondary-bg">
+          {!trackOnly && barClassName ? (
+            <div
+              className={cn("h-full min-w-[2px] rounded-full", barClassName)}
+              style={{ width: `${w}%` }}
+            />
+          ) : null}
+        </div>
       </div>
     </div>
   );
@@ -90,47 +92,51 @@ export function IcpCoverageSummaryCardWithCta({
         role="region"
         aria-label={summaryAria}
       >
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 sm:gap-8">
-          <div>
-            <p className="text-xs font-medium text-tertiary-text">Warm ICP accounts</p>
-            <p className="mt-1 text-3xl font-semibold tabular-nums tracking-tight text-primary-text">
+        <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-3 gap-y-6 items-start">
+          <div className="contents">
+            <div className="min-w-0">
+              <p className="text-xs font-medium text-tertiary-text">Warm ICP accounts</p>
+              <p className="mt-2 text-sm leading-snug text-secondary-text">
+                {icpFollowerPctLabel}% of the current follower base matches the ICP.
+              </p>
+            </div>
+            <p className="font-seasonMix text-3xl font-medium tabular-nums tracking-tight text-primary-text text-right leading-none">
               {formatFull(warm)}
             </p>
-            <p className="mt-2 text-sm leading-snug text-secondary-text">
-              {icpFollowerPctLabel}% of the current follower base matches the ICP.
-            </p>
           </div>
-          <div>
-            <p className="text-xs font-medium text-tertiary-text">Untouched ICP gap</p>
-            <p className="mt-1 text-3xl font-semibold tabular-nums tracking-tight text-primary-text">
+          <div className="contents">
+            <div className="min-w-0">
+              <p className="text-xs font-medium text-tertiary-text">Untouched ICP gap</p>
+              <p className="mt-2 text-sm leading-snug text-secondary-text">
+                Accounts still outside your current reach.
+              </p>
+            </div>
+            <p className="font-seasonMix text-3xl font-medium tabular-nums tracking-tight text-primary-text text-right leading-none">
               {formatFull(untouchedGap)}
             </p>
-            <p className="mt-2 text-sm leading-snug text-secondary-text">
-              Accounts still outside your current reach.
-            </p>
           </div>
-        </div>
 
-        <div className="mt-8 space-y-5 border-t border-subtle-border pt-6">
-          <IcpFunnelBarRow label="Warm" value={warm} barWidthPct={0} trackOnly />
-          <IcpFunnelBarRow
-            label="Contacted"
-            value={contacted}
-            barWidthPct={contactedBarPct}
-            barClassName="bg-orange-500"
-          />
-          <IcpFunnelBarRow
-            label="Replied"
-            value={replied}
-            barWidthPct={repliedBarPct}
-            barClassName="bg-amber-400"
-          />
-          <IcpFunnelBarRow
-            label="Engaged"
-            value={engaged}
-            barWidthPct={engagedBarPct}
-            barClassName="bg-green-600"
-          />
+          <div className="col-span-2 mt-8 grid grid-cols-subgrid items-baseline gap-x-3 gap-y-5 border-t border-subtle-border pt-6">
+            <IcpFunnelBarRow label="Warm" value={warm} barWidthPct={0} trackOnly />
+            <IcpFunnelBarRow
+              label="Contacted"
+              value={contacted}
+              barWidthPct={contactedBarPct}
+              barClassName="bg-orange-500"
+            />
+            <IcpFunnelBarRow
+              label="Replied"
+              value={replied}
+              barWidthPct={repliedBarPct}
+              barClassName="bg-amber-400"
+            />
+            <IcpFunnelBarRow
+              label="Engaged"
+              value={engaged}
+              barWidthPct={engagedBarPct}
+              barClassName="bg-green-600"
+            />
+          </div>
         </div>
       </div>
 

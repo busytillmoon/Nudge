@@ -35,4 +35,11 @@ describe("Sidebar sections", () => {
     expect(sectionIds).not.toContain("studio-community");
     expect(sectionIds).not.toContain("studio-your-campaigns");
   });
+
+  it("[sidebar-sections-hide-studio-campaigns-nav] omits the Campaigns link from the studio sidebar live campaigns group", () => {
+    const allChildren = STUDIO_SECTIONS.flatMap((section) => section.children);
+    expect(allChildren).not.toEqual(
+      expect.arrayContaining([expect.objectContaining({ id: "studio-campaigns" })]),
+    );
+  });
 });

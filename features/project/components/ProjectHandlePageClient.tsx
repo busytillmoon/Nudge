@@ -105,47 +105,45 @@ function ProjectCoverageAudienceTabs({ handle }: { handle: string }) {
 
   return (
     <section className="border-b border-subtle-border pb-8" data-testid="project-audience-table-tabs">
-      <div className="rounded-[28px] border border-subtle-border bg-primary-card p-6 shadow-[0_24px_56px_rgba(25,28,29,0.08),0_8px_24px_rgba(25,28,29,0.04)] sm:p-8 dark:shadow-[0_20px_48px_rgba(0,0,0,0.38),0_2px_10px_rgba(0,0,0,0.28)]">
-        <Tabs value={tab} onValueChange={setTab} className="w-full">
-          <div className="flex flex-wrap items-center gap-2">
-            <TabsList className="h-auto rounded-full bg-subtle-bg/80 p-1">
-              <TabsTrigger
-                value="icp"
-                className="rounded-full px-4 py-2 text-[14px] font-medium data-[state=active]:shadow-sm"
+      <Tabs value={tab} onValueChange={setTab} className="w-full">
+        <div className="flex flex-wrap items-center gap-2">
+          <TabsList className="h-auto rounded-full bg-subtle-bg/80 p-1">
+            <TabsTrigger
+              value="icp"
+              className="rounded-full px-4 py-2 text-[14px] font-medium data-[state=active]:shadow-sm"
+            >
+              ICP Coverage
+            </TabsTrigger>
+            <TabsTrigger
+              value="token-buyers"
+              className="rounded-full px-4 py-2 text-[14px] font-medium data-[state=active]:shadow-sm"
+            >
+              Token buyers
+            </TabsTrigger>
+          </TabsList>
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <button
+                type="button"
+                className="shrink-0 rounded-md p-1 text-tertiary-text transition-colors hover:bg-secondary-bg hover:text-primary-text"
+                aria-label="About this audience table"
+                data-testid="project-audience-table-tooltip-trigger"
               >
-                ICP Coverage
-              </TabsTrigger>
-              <TabsTrigger
-                value="token-buyers"
-                className="rounded-full px-4 py-2 text-[14px] font-medium data-[state=active]:shadow-sm"
-              >
-                Token buyers
-              </TabsTrigger>
-            </TabsList>
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <button
-                  type="button"
-                  className="shrink-0 rounded-md p-1 text-tertiary-text transition-colors hover:bg-secondary-bg hover:text-primary-text"
-                  aria-label="About this audience table"
-                  data-testid="project-audience-table-tooltip-trigger"
-                >
-                  <Info className="h-4 w-4" aria-hidden />
-                </button>
-              </TooltipTrigger>
-              <TooltipContent side="top" className="max-w-xs text-left text-sm leading-snug">
-                {tab === "icp" ? icpTooltip : tokenTooltip}
-              </TooltipContent>
-            </Tooltip>
-          </div>
-          <TabsContent value="icp" className="mt-4 focus-visible:outline-none">
-            <IcpCoverageDmTable rows={icpRows} />
-          </TabsContent>
-          <TabsContent value="token-buyers" className="mt-4 focus-visible:outline-none">
-            <IcpCoverageDmTable rows={tokenRows} suggestedDmSnippets={TOKEN_BUYER_DM_SNIPPETS} />
-          </TabsContent>
-        </Tabs>
-      </div>
+                <Info className="h-4 w-4" aria-hidden />
+              </button>
+            </TooltipTrigger>
+            <TooltipContent side="top" className="max-w-xs text-left text-sm leading-snug">
+              {tab === "icp" ? icpTooltip : tokenTooltip}
+            </TooltipContent>
+          </Tooltip>
+        </div>
+        <TabsContent value="icp" className="mt-4 focus-visible:outline-none">
+          <IcpCoverageDmTable rows={icpRows} />
+        </TabsContent>
+        <TabsContent value="token-buyers" className="mt-4 focus-visible:outline-none">
+          <IcpCoverageDmTable rows={tokenRows} suggestedDmSnippets={TOKEN_BUYER_DM_SNIPPETS} />
+        </TabsContent>
+      </Tabs>
     </section>
   );
 }
@@ -171,10 +169,12 @@ function ProjectCoverageHero() {
       className="border-b border-subtle-border pb-8"
       data-testid="project-coverage-hero"
     >
-      <div className="flex flex-col gap-8 lg:flex-row lg:items-start lg:justify-between lg:gap-10">
-        <div className="min-w-0 flex-1">
+      <div className="flex flex-col gap-8 sm:gap-10 lg:flex-row lg:items-start lg:justify-between lg:gap-10">
+        <div className="min-w-0 flex-1 text-center lg:text-left">
           <p className="font-seasonMix text-2xl font-medium tracking-tight text-primary-text sm:text-3xl">
-            You have {formatFull(total)} accounts to reach · ~{reachedPct}% reached
+            You have {formatFull(total)} accounts to reach
+            <br />
+            <span className="text-red">~{reachedPct}% reached</span>
           </p>
           <p className="mt-2 text-sm text-secondary-text sm:text-base">
             They match your target
@@ -424,7 +424,11 @@ export function ProjectHandlePageClient({ handle }: { handle: string }) {
         }
         title={headerTitle}
         description="Project intelligence across market coverage, target token buyers, and live campaign activity."
-        action={<Badge variant="red">Project page</Badge>}
+        action={
+          <Badge variant="red" className="px-4 py-[9px] text-[13px]">
+            Project
+          </Badge>
+        }
       />
 
       <TooltipProvider delayDuration={200}>

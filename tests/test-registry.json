@@ -731,6 +731,14 @@
       "description": "The studio sidebar configuration omits the Leaderboard and Your campaigns section groups."
     },
     {
+      "id": "sidebar-sections-hide-studio-campaigns-nav",
+      "addedOn": "2026-04-04",
+      "file": "tests/components/sidebar.sections.test.ts",
+      "layer": "component-unit",
+      "area": "navigation",
+      "description": "The studio sidebar configuration omits the Campaigns entry from the live campaigns group."
+    },
+    {
       "id": "sidebar-create-list-opens-inline-overlay-without-navigation",
       "addedOn": "2026-03-24",
       "file": "tests/app/sidebar.create-list-overlay.dom.test.tsx",
@@ -2072,7 +2080,7 @@
       "file": "tests/app/home.page.dom.test.tsx",
       "layer": "page-smoke",
       "area": "home",
-      "description": "Home host cards show a red medium-weight time-remaining label next to the title, stable per host and shorter when the modeled pool is low."
+      "description": "Home host cards show a red medium-weight time-remaining label in a pill on a right-aligned row above the title, stable per host and shorter when the modeled pool is low."
     },
     {
       "id": "project-handle-stacked-coverage-sections",

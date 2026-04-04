@@ -4,8 +4,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   DollarSign,
+  Menu,
   Plus,
-  RadioTower,
   Trophy,
   User,
 } from "@/components/icons";
@@ -18,7 +18,7 @@ import { TgIcon } from "@/public/icons/TgIcon";
 export default function MobileBottomNav() {
   const pathname = usePathname();
   const { user } = useUser();
-  const { isAuthenticated, login } = useTwitterAuth();
+  const { isAuthenticated } = useTwitterAuth();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   const navItems = [
@@ -36,30 +36,20 @@ export default function MobileBottomNav() {
     },
   ];
 
-  const handleLoginClick = () => {
-    if (!isAuthenticated) {
-      login();
-    }
-  };
-
   return (
     <>
       {/* Bottom Navigation Bar */}
       <nav className="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-primary-bg border-t border-subtle-border px-2 py-1">
         <div className="flex items-center justify-around max-w-screen-xl mx-auto">
-          {/* Home */}
-          <Link
-            href="/studio/campaigns"
-            className={cn(
-              "flex flex-col items-center justify-center p-3 rounded-lg transition-colors min-w-0 flex-1",
-              pathname?.startsWith("/studio/campaigns")
-                ? "text-red"
-                : "text-primary-text hover:text-red"
-            )}
+          {/* Hamburger Menu — studio home + more in sheet */}
+          <button
+            type="button"
+            onClick={() => setIsMenuOpen(true)}
+            className="flex flex-col items-center justify-center p-3 rounded-lg transition-colors min-w-0 flex-1 text-primary-text hover:text-red"
           >
-            <RadioTower className="w-5 h-5 mb-2" />
-            <span className="text-sm font-medium">Home</span>
-          </Link>
+            <Menu className="w-5 h-5 mb-2" />
+            <span className="text-sm font-medium">Menu</span>
+          </button>
 
           {/* Create — primary CTA */}
           <Link

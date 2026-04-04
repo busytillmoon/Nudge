@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef } from "react";
 import { ArrowUpRight, Loader2, Plus, Trophy, Users } from "@/components/icons";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { PageHeader, PageHeaderIconChip } from "@/components/ui/page-header";
 import {
@@ -288,14 +289,14 @@ export default function HomePage() {
                           )}
 
                           <div className="min-w-0 flex-1">
-                            <div className="flex items-start justify-between gap-2">
-                              <h2 className="truncate text-lg font-semibold leading-tight tracking-normal text-primary-text">
-                                {displayName ?? handleDisplay}
-                              </h2>
-                              <span className="shrink-0 whitespace-nowrap text-[13px] font-semibold tabular-nums leading-none text-red">
+                            <div className="mb-1.5 flex justify-end">
+                              <span className="inline-flex shrink-0 items-center whitespace-nowrap rounded-full border border-red/20 bg-red-bg px-2.5 py-1 text-[13px] font-semibold tabular-nums leading-none text-red dark:border-red/30 dark:text-red">
                                 {urgencyLabel}
                               </span>
                             </div>
+                            <h2 className="truncate text-lg font-semibold leading-tight tracking-normal text-primary-text">
+                              {displayName ?? handleDisplay}
+                            </h2>
                             {displayName ? (
                               <p className="mt-0.5 truncate text-sm font-normal leading-snug text-secondary-text">
                                 {handleDisplay}
@@ -304,22 +305,28 @@ export default function HomePage() {
                           </div>
                         </div>
 
-                        <p className="line-clamp-2 text-[15px] leading-snug text-secondary-text">
+                        <p className="line-clamp-1 text-[13px] leading-snug text-secondary-text">
                           {summaryText}
                         </p>
 
-                        <div className="flex flex-wrap gap-2">
+                        <div className="flex min-w-0 flex-nowrap items-center gap-2 overflow-hidden">
+                          <Badge
+                            variant="red"
+                            className="shrink-0 px-4 py-[9px] text-[13px]"
+                          >
+                            Project
+                          </Badge>
                           {visibleSegmentPills.map((pill) => (
                             <span
                               key={pill}
-                              className="inline-flex items-center rounded-full bg-blue-bg px-3 py-1 text-[12px] font-medium text-blue dark:bg-blue-500/15 dark:text-blue-400"
+                              className="inline-flex w-fit shrink-0 items-center whitespace-nowrap rounded-full bg-blue-bg px-3 py-1 text-[12px] font-medium text-blue dark:bg-blue-500/15 dark:text-blue-400"
                             >
                               {pill}
                             </span>
                           ))}
                           {hiddenSegmentCount > 0 ? (
-                            <span className="inline-flex items-center rounded-full border border-subtle-border bg-secondary-bg px-3 py-1 text-[12px] font-medium text-secondary-text">
-                              +{hiddenSegmentCount} more
+                            <span className="inline-flex shrink-0 items-center rounded-full border border-subtle-border bg-secondary-bg px-3 py-1 text-[12px] font-medium text-secondary-text">
+                              +{hiddenSegmentCount}
                             </span>
                           ) : null}
                         </div>

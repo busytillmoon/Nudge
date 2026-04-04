@@ -79,10 +79,10 @@ export function PageHeader({
       : Boolean(description);
 
   const titleStack = (
-    <>
+    <div className="flex min-w-0 flex-col gap-1">
       <h1
         className={cn(
-          "page-header-title mb-1 font-medium",
+          "page-header-title font-medium",
           titleSizeClasses[size],
           titleClassName
         )}
@@ -91,19 +91,22 @@ export function PageHeader({
       </h1>
       {(hasDescription || reserveDescriptionSpace) && (
         <p
-          className={cn("page-header-subtitle", !hasDescription && "invisible")}
+          className={cn(
+            "page-header-subtitle !mt-0",
+            !hasDescription && "invisible",
+          )}
           aria-hidden={!hasDescription}
         >
           {hasDescription ? description : "\u00A0"}
         </p>
       )}
-    </>
+    </div>
   );
 
   return (
     <div className={cn("page-header mb-4", className)}>
       {leading ? (
-        <div className="flex min-w-0 flex-1 flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
+        <div className="flex min-w-0 flex-1 flex-col gap-2 sm:flex-row sm:items-center sm:gap-3">
           {leading}
           <div className="min-w-0 flex-1">{titleStack}</div>
         </div>

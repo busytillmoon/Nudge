@@ -288,12 +288,6 @@ export const STUDIO_SECTIONS: NavSection[] = [
     defaultOpen: true,
     children: [
       {
-        id: "studio-campaigns",
-        label: "Campaigns",
-        href: "/studio/campaigns?status=active",
-        icon: "/icons/campaigns-antenna.svg",
-      },
-      {
         id: "studio-dm-actions",
         label: "DM Actions",
         href: "/studio/dm-actions",
