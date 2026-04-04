@@ -18,7 +18,7 @@ import { TgIcon } from "@/public/icons/TgIcon";
 export default function MobileBottomNav() {
   const pathname = usePathname();
   const { user } = useUser();
-  const { isAuthenticated } = useTwitterAuth();
+  const { isAuthenticated, login } = useTwitterAuth();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   const navItems = [
@@ -36,6 +36,12 @@ export default function MobileBottomNav() {
     },
   ];
 
+  const handleLoginClick = () => {
+    if (!isAuthenticated) {
+      login();
+    }
+  };
+
   return (
     <>
       {/* Bottom Navigation Bar */}
@@ -45,36 +51,71 @@ export default function MobileBottomNav() {
           <button
             type="button"
             onClick={() => setIsMenuOpen(true)}
-            className="flex flex-col items-center justify-center p-3 rounded-lg transition-colors min-w-0 flex-1 text-primary-text hover:text-red"
+            className="flex flex-col items-center justify-center p-2 sm:p-3 rounded-lg transition-colors min-w-0 flex-1 text-primary-text hover:text-red"
           >
             <Menu className="w-5 h-5 mb-2" />
-            <span className="text-sm font-medium">Menu</span>
+            <span className="text-xs sm:text-sm font-medium">Menu</span>
           </button>
 
           {/* Create — primary CTA */}
           <Link
             href="/studio/campaigns/create/new"
-            className="flex flex-col items-center justify-center p-3 rounded-lg transition-colors min-w-0 flex-1 text-red"
+            className="flex flex-col items-center justify-center p-2 sm:p-3 rounded-lg transition-colors min-w-0 flex-1 text-red"
           >
             <div className="flex h-8 w-8 items-center justify-center rounded-full bg-red/10 mb-1">
               <Plus className="w-5 h-5" />
             </div>
-            <span className="text-sm font-medium">Create</span>
+            <span className="text-xs sm:text-sm font-medium">Create</span>
           </Link>
 
           {/* Activity */}
           <Link
             href="/my-earnings"
             className={cn(
-              "flex flex-col items-center justify-center p-3 rounded-lg transition-colors min-w-0 flex-1",
+              "flex flex-col items-center justify-center p-2 sm:p-3 rounded-lg transition-colors min-w-0 flex-1",
               pathname?.startsWith("/my-earnings")
                 ? "text-red"
                 : "text-primary-text hover:text-red"
             )}
           >
             <Trophy className="w-5 h-5 mb-2" />
-            <span className="text-sm font-medium">Activity</span>
+            <span className="text-xs sm:text-sm font-medium">Activity</span>
           </Link>
+
+          {/* Login/Profile (from stashed WIP) */}
+          {isAuthenticated && user ? (
+            <Link
+              href="/home"
+              className={cn(
+                "flex flex-col items-center justify-center p-2 sm:p-3 rounded-lg transition-colors min-w-0 flex-1",
+                pathname?.startsWith("/home")
+                  ? "text-red"
+                  : "text-primary-text hover:text-red"
+              )}
+            >
+              {user.profile_image_url ? (
+                <div className="w-5 h-5 rounded-full overflow-hidden mb-2">
+                  <img
+                    src={user.profile_image_url}
+                    alt="Profile"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+              ) : (
+                <User className="w-5 h-5 mb-2" />
+              )}
+              <span className="text-xs sm:text-sm font-medium">Profile</span>
+            </Link>
+          ) : (
+            <button
+              type="button"
+              onClick={handleLoginClick}
+              className="flex flex-col items-center justify-center p-2 sm:p-3 rounded-lg transition-colors min-w-0 flex-1 text-primary-text hover:text-red"
+            >
+              <User className="w-5 h-5 mb-2" />
+              <span className="text-xs sm:text-sm font-medium">Login</span>
+            </button>
+          )}
         </div>
       </nav>
 
