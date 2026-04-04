@@ -6,6 +6,9 @@
 
 import { ProfileAnalysisResult, OnboardingState } from "./types";
 import apiClient from "@/lib/api";
+import { getClerkToken } from "@/lib/auth/clerk-token";
+
+const ICP_API_BASE_URL = "https://project-dna-api-production.up.railway.app";
 
 /**
  * API payload types for user-info endpoint
@@ -106,6 +109,94 @@ export interface UserInfoApiResponse {
   onboarding_completed?: boolean | string | number;
   flow_type?: "brand" | "individual";
 }
+
+export interface GenerateIcpQueuedResponse {
+  jobId: string;
+  handle: string;
+  status: "queued";
+  duplicated: boolean;
+}
+
+export interface GenerateIcpCachedResponse {
+  handle: string;
+  icp: unknown;
+  generatedAt?: string;
+  modelUsed?: string;
+  sourceProvider?: string;
+}
+
+export type GenerateIcpResult =
+  | {
+      success: true;
+      status: 202;
+      data: GenerateIcpQueuedResponse;
+    }
+  | {
+      success: true;
+      status: 200;
+      data: GenerateIcpCachedResponse;
+    }
+  | {
+      success: false;
+      status?: number;
+      error?: string;
+    };
+
+export interface IcpJobStatusResponse {
+  id: string;
+  handle: string;
+  status: "queued" | "running" | "completed" | "failed";
+  job_type: "generate_icp" | "generate_directory_filters" | "refine_icp";
+  icp: Record<string, unknown> | null;
+  generatedAt?: string;
+  modelUsed?: string;
+  sourceProvider?: string;
+}
+
+export type GetIcpJobResult =
+  | {
+      success: true;
+      data: IcpJobStatusResponse;
+    }
+  | {
+      success: false;
+      status?: number;
+      error?: string;
+    };
+
+export interface DirectoryFiltersReadyResponse {
+  handle: string;
+  bioSearchQuery: string;
+  accountCount: number;
+  modelUsed?: string;
+  generatedAt?: string;
+  source?: string;
+}
+
+export interface DirectoryFiltersPendingResponse {
+  handle: string;
+  filters: null;
+  accountCount: null;
+  source: "pending";
+  message?: string;
+}
+
+export type GetDirectoryFiltersResult =
+  | {
+      success: true;
+      status: 200;
+      data: DirectoryFiltersReadyResponse;
+    }
+  | {
+      success: true;
+      status: 202;
+      data: DirectoryFiltersPendingResponse;
+    }
+  | {
+      success: false;
+      status?: number;
+      error?: string;
+    };
 
 /**
  * Transform API format to OnboardingState
@@ -259,6 +350,177 @@ function transformApiFormatToState(apiData: UserInfoApiResponse): Partial<Onboar
  * Store the last fetched user info response
  */
 let lastFetchedUserInfo: UserInfoApiResponse | null = null;
+
+async function buildIcpRequestHeaders() {
+  const token = await getClerkToken();
+
+  return {
+    "Content-Type": "application/json",
+    ...(token ? { Authorization: `Bearer ${token}` } : {}),
+  };
+}
+
+async function readIcpJsonResponse(response: Response) {
+  const text = await response.text();
+
+  if (!text) {
+    return null;
+  }
+
+  try {
+    return JSON.parse(text) as Record<string, unknown>;
+  } catch {
+    return null;
+  }
+}
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+function looksLikeIcpPayload(value: unknown): value is Record<string, unknown> {
+  if (!isRecord(value)) {
+    return false;
+  }
+
+  return [
+    "project_overview",
+    "personas",
+    "anti_icp",
+    "primary_channels",
+    "keyword_universe",
+    "content_themes",
+    "confidence",
+    "positioning_statement",
+    "schema_version",
+  ].some((key) => key in value);
+}
+
+function getNestedRecord(source: unknown, key: string) {
+  if (!isRecord(source)) {
+    return null;
+  }
+
+  const value = source[key];
+  return isRecord(value) ? value : null;
+}
+
+function extractIcpPayload(payload: unknown): Record<string, unknown> | null {
+  const queue: unknown[] = [payload];
+  const visited = new Set<unknown>();
+
+  while (queue.length > 0) {
+    const candidate = queue.shift();
+    if (!candidate || visited.has(candidate)) {
+      continue;
+    }
+    visited.add(candidate);
+
+    if (looksLikeIcpPayload(candidate)) {
+      return candidate;
+    }
+
+    if (!isRecord(candidate)) {
+      continue;
+    }
+
+    const nestedCandidates = [
+      candidate.icp,
+      candidate.data,
+      candidate.result,
+      candidate.payload,
+      candidate.output,
+      getNestedRecord(candidate, "data")?.icp,
+      getNestedRecord(candidate, "result")?.icp,
+      getNestedRecord(candidate, "payload")?.icp,
+      getNestedRecord(candidate, "output")?.icp,
+    ];
+
+    for (const nested of nestedCandidates) {
+      if (nested && !visited.has(nested)) {
+        queue.push(nested);
+      }
+    }
+  }
+
+  return null;
+}
+
+function pickStringField(payload: unknown, fieldNames: string[]) {
+  const queue: unknown[] = [payload];
+  const visited = new Set<unknown>();
+
+  while (queue.length > 0) {
+    const candidate = queue.shift();
+    if (!candidate || visited.has(candidate) || !isRecord(candidate)) {
+      continue;
+    }
+    visited.add(candidate);
+
+    for (const fieldName of fieldNames) {
+      const value = candidate[fieldName];
+      if (typeof value === "string" && value.trim()) {
+        return value.trim();
+      }
+    }
+
+    for (const fieldName of ["data", "result", "payload", "output", "job", "meta"]) {
+      const nested = candidate[fieldName];
+      if (nested && !visited.has(nested)) {
+        queue.push(nested);
+      }
+    }
+  }
+
+  return undefined;
+}
+
+function normalizeCachedIcpResponse(
+  payload: Record<string, unknown>,
+  fallbackHandle: string
+): GenerateIcpCachedResponse {
+  return {
+    handle: pickStringField(payload, ["handle", "project_handle", "twitterHandle"]) ?? fallbackHandle,
+    icp: extractIcpPayload(payload) ?? {},
+    generatedAt: pickStringField(payload, ["generatedAt", "generated_at"]),
+    modelUsed: pickStringField(payload, ["modelUsed", "model", "model_name"]),
+    sourceProvider: pickStringField(payload, ["sourceProvider", "provider", "source"]),
+  };
+}
+
+function normalizeJobStatusResponse(
+  payload: Record<string, unknown>,
+  fallbackJobId: string
+): IcpJobStatusResponse | null {
+  const status = pickStringField(payload, ["status", "jobStatus", "state"]);
+  const jobType =
+    pickStringField(payload, ["job_type", "jobType"]) ?? "generate_icp";
+
+  if (
+    status !== "queued" &&
+    status !== "running" &&
+    status !== "completed" &&
+    status !== "failed"
+  ) {
+    return null;
+  }
+
+  return {
+    id: pickStringField(payload, ["id", "jobId"]) ?? fallbackJobId,
+    handle: pickStringField(payload, ["handle", "project_handle", "twitterHandle"]) ?? "",
+    status,
+    job_type:
+      jobType === "generate_icp" ||
+      jobType === "generate_directory_filters" ||
+      jobType === "refine_icp"
+        ? jobType
+        : "generate_icp",
+    icp: extractIcpPayload(payload),
+    generatedAt: pickStringField(payload, ["generatedAt", "generated_at"]),
+    modelUsed: pickStringField(payload, ["modelUsed", "model", "model_name"]),
+    sourceProvider: pickStringField(payload, ["sourceProvider", "provider", "source"]),
+  };
+}
 
 /**
  * Get the score from the last fetched user info
@@ -498,6 +760,182 @@ export async function upsertUserInfo(
     // The error will be logged but won't block the user
     return {
       success: false,
+    };
+  }
+}
+
+export async function generateIcp(
+  twitterHandle: string,
+  websiteUrl?: string
+): Promise<GenerateIcpResult> {
+  const normalizedHandle = twitterHandle.trim().replace(/^@+/, "");
+
+  if (!normalizedHandle) {
+    return {
+      success: false,
+      error: "Twitter handle is required to generate ICP.",
+    };
+  }
+
+  try {
+    const response = await fetch(
+      `${ICP_API_BASE_URL}/api/hackathon/icp/${encodeURIComponent(normalizedHandle)}`,
+      {
+        method: "POST",
+        headers: await buildIcpRequestHeaders(),
+        body: JSON.stringify(websiteUrl ? { websiteUrl } : {}),
+      }
+    );
+
+    const payload = await readIcpJsonResponse(response);
+
+    if (response.status === 202) {
+      return {
+        success: true,
+        status: 202,
+        data: payload as GenerateIcpQueuedResponse,
+      };
+    }
+
+    if (response.status === 200) {
+      const normalizedPayload = normalizeCachedIcpResponse(payload ?? {}, normalizedHandle);
+      return {
+        success: true,
+        status: 200,
+        data: normalizedPayload,
+      };
+    }
+
+    return {
+      success: false,
+      status: response.status,
+      error:
+        typeof payload?.message === "string"
+          ? payload.message
+          : "Unexpected ICP generate response status.",
+    };
+  } catch (error: any) {
+    console.error("Failed to generate ICP:", error);
+
+    return {
+      success: false,
+      error: error?.message ?? "Failed to generate ICP.",
+    };
+  }
+}
+
+export async function getIcpJobStatus(jobId: string): Promise<GetIcpJobResult> {
+  const normalizedJobId = jobId.trim();
+
+  if (!normalizedJobId) {
+    return {
+      success: false,
+      error: "Job id is required.",
+    };
+  }
+
+  try {
+    const response = await fetch(
+      `${ICP_API_BASE_URL}/api/hackathon/icp/jobs/${encodeURIComponent(normalizedJobId)}`,
+      {
+        method: "GET",
+        headers: await buildIcpRequestHeaders(),
+      }
+    );
+    const payload = await readIcpJsonResponse(response);
+
+    if (response.ok && payload) {
+      const normalizedPayload = normalizeJobStatusResponse(
+        payload as Record<string, unknown>,
+        normalizedJobId
+      );
+
+      if (!normalizedPayload) {
+        return {
+          success: false,
+          status: response.status,
+          error: "ICP job status response was missing a valid status.",
+        };
+      }
+
+      return {
+        success: true,
+        data: normalizedPayload,
+      };
+    }
+
+    return {
+      success: false,
+      status: response.status,
+      error:
+        typeof payload?.error === "string"
+          ? payload.error
+          : typeof payload?.message === "string"
+            ? payload.message
+            : "Failed to fetch ICP job status.",
+    };
+  } catch (error: any) {
+    console.error("Failed to fetch ICP job status:", error);
+
+    return {
+      success: false,
+      error: error?.message ?? "Failed to fetch ICP job status.",
+    };
+  }
+}
+
+export async function getIcpDirectoryFilters(handle: string): Promise<GetDirectoryFiltersResult> {
+  const normalizedHandle = handle.trim().replace(/^@+/, "");
+
+  if (!normalizedHandle) {
+    return {
+      success: false,
+      error: "Handle is required.",
+    };
+  }
+
+  try {
+    const response = await fetch(
+      `${ICP_API_BASE_URL}/api/hackathon/icp/${encodeURIComponent(normalizedHandle)}/directory-filters`,
+      {
+        method: "GET",
+        headers: await buildIcpRequestHeaders(),
+      }
+    );
+    const payload = await readIcpJsonResponse(response);
+
+    if (response.status === 200 && payload) {
+      return {
+        success: true,
+        status: 200,
+        data: payload as unknown as DirectoryFiltersReadyResponse,
+      };
+    }
+
+    if (response.status === 202 && payload) {
+      return {
+        success: true,
+        status: 202,
+        data: payload as unknown as DirectoryFiltersPendingResponse,
+      };
+    }
+
+    return {
+      success: false,
+      status: response.status,
+      error:
+        typeof payload?.error === "string"
+          ? payload.error
+          : typeof payload?.message === "string"
+            ? payload.message
+            : "Failed to fetch ICP directory filters.",
+    };
+  } catch (error: any) {
+    console.error("Failed to fetch ICP directory filters:", error);
+
+    return {
+      success: false,
+      error: error?.message ?? "Failed to fetch ICP directory filters.",
     };
   }
 }

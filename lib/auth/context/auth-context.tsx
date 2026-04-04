@@ -8,7 +8,6 @@ import {
   useSignIn,
 } from "@clerk/nextjs";
 import { setTokenGetter } from "@/lib/auth/clerk-token";
-import { getClerkLocalDevSetupMessage } from "@/lib/auth/environment";
 import { getBestProfileImageUrl } from "@/lib/profile-image";
 
 export interface TwitterUser {
@@ -93,35 +92,12 @@ export function ClerkAuthProvider({
   }, [clerkUser]);
 
   const login = () => {
-    if (typeof window !== "undefined") {
-      const block = getClerkLocalDevSetupMessage({
-        publishableKey: process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY,
-        hostname: window.location.hostname,
-      });
-      if (block) {
-        console.warn("[auth] Sign-in blocked:", block);
-        return;
-      }
-    }
-
-    if (!isLoaded || !isUserLoaded) {
-      console.warn(
-        "[auth] Clerk is still loading; wait a moment and try again.",
-      );
-      return;
-    }
-
     // Use clerk.client.signIn (the live Clerk singleton) rather than the React
     // hook's signIn, which in @clerk/react@6.x may be a limited wrapper object
     // that doesn't expose all methods like authenticateWithRedirect.
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const si = (clerk as any).client?.signIn ?? signIn;
-    if (!si) {
-      console.error(
-        "[auth] Clerk sign-in is unavailable. Check NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY and the Clerk dashboard.",
-      );
-      return;
-    }
+    if (!si) return;
     void si.authenticateWithRedirect({
       strategy: "oauth_custom_x",
       redirectUrl: "/sso-callback",

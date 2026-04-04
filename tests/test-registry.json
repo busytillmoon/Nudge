@@ -907,6 +907,14 @@
       "description": "The ICP Coverage console lets the user switch the active persona and toggle editable targeting chips without leaving the page."
     },
     {
+      "id": "target-users-hackathon-icp-render",
+      "addedOn": "2026-04-04",
+      "file": "tests/app/target-users.page.dom.test.tsx",
+      "layer": "page-smoke",
+      "area": "target-users",
+      "description": "The target-users route switches to the stored hackathon ICP render and shows the ready directory filters payload when a completed onboarding ICP exists in session."
+    },
+    {
       "id": "new-header-theme-toggle-respects-resolved-theme",
       "addedOn": "2026-03-28",
       "file": "tests/components/new-header-theme.test.ts",
@@ -2072,7 +2080,23 @@
       "file": "tests/app/onboarding.page.dom.test.tsx",
       "layer": "page-smoke",
       "area": "onboarding",
-      "description": "The onboarding page blocks continue until both project fields are provided, then hands off into a chat-style Dopamyn analysis that renders ICP segments before the user continues."
+      "description": "The onboarding page blocks continue until both project fields are provided, then keeps the user in the inline Dopamyn chat until the live ICP coverage is ready."
+    },
+    {
+      "id": "onboarding-page-project-icp-cache-hit-redirect",
+      "addedOn": "2026-04-04",
+      "file": "tests/app/onboarding.page.dom.test.tsx",
+      "layer": "page-smoke",
+      "area": "onboarding",
+      "description": "The onboarding page keeps cached ICP generations inline in the Dopamyn chat before the user continues to the target-users page."
+    },
+    {
+      "id": "onboarding-page-project-icp-missing-payload-guard",
+      "addedOn": "2026-04-04",
+      "file": "tests/app/onboarding.page.dom.test.tsx",
+      "layer": "page-smoke",
+      "area": "onboarding",
+      "description": "The onboarding page keeps the inline Dopamyn chat stable when a cached ICP response is missing the old nested payload shape."
     },
     {
       "id": "project-handle-defaults-to-icp-coverage-tab",

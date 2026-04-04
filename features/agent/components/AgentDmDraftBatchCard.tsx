@@ -112,7 +112,7 @@ export function AgentDmDraftBatchCard({
     sendableAccounts[0]?.x_handle;
 
   return (
-    <div className="compose-inset-card-pad mt-4 w-full min-w-0 space-y-4 rounded-[20px] border border-subtle-border bg-primary-card shadow-[var(--shadow-xs)]">
+    <div className="mt-4 w-full min-w-0 space-y-4 rounded-[20px] border border-subtle-border bg-primary-card p-4 shadow-[var(--shadow-xs)]">
       <p className="text-sm font-semibold text-primary-text">Auto DM Draft</p>
 
       <div className="space-y-1">

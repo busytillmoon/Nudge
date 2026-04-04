@@ -2,7 +2,11 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { submitOnboardingData, getUserInfo, upsertUserInfo } from "../api";
+import {
+  submitOnboardingData,
+  getUserInfo,
+  upsertUserInfo,
+} from "../api";
 import { FlowType, OnboardingState } from "../types";
 import { OnboardingStepLoader } from "./OnboardingStepLoader";
 import { ProjectDetailsStep } from "./steps/ProjectDetailsStep";
@@ -140,7 +144,16 @@ export function OnboardingFlow({
     }));
   };
 
-  const handleComplete = (submittedState: OnboardingState) => {
+  const buildIcpCoverageHref = (handle: string) => {
+    const params = new URLSearchParams({
+      source: "hackathon",
+      handle,
+    });
+
+    return `/data-room/target-users?${params.toString()}`;
+  };
+
+  const handleComplete = (submittedState: OnboardingState, resolvedHandle?: string) => {
     if (testMode) {
       setState(getInitialState());
       setScreen("form");
@@ -150,33 +163,17 @@ export function OnboardingFlow({
     if (editMode) {
       router.replace(origin || "/settings?tab=general");
     } else {
-      router.replace("/data-room/target-users");
-    }
-
-    submitOnboardingData(submittedState).catch((error) => {
-      console.error("Failed to submit onboarding data:", error);
-    });
-  };
-
-  const finalizeProjectDetails = async (updatedState: OnboardingState) => {
-    setIsSubmitting(true);
-
-    try {
-      if (!testMode) {
-        const result = await upsertUserInfo(updatedState);
-        if (!result.success) {
-          console.error("Failed to update onboarding project details.");
-        }
-      }
-    } catch (error) {
-      console.error("Failed to update onboarding project details:", error);
-    } finally {
-      setIsSubmitting(false);
-      handleComplete(updatedState);
+      router.replace(
+        resolvedHandle ? buildIcpCoverageHref(resolvedHandle) : "/data-room/target-users"
+      );
     }
   };
 
-  const handleProjectDetailsContinue = () => {
+  const finalizeProjectDetails = (updatedState: OnboardingState, resolvedHandle?: string) => {
+    handleComplete(updatedState, resolvedHandle);
+  };
+
+  const handleProjectDetailsContinue = async () => {
     const twitter = normalizeTwitterHandle(state.socialLinks?.twitter ?? "");
     const website = normalizeWebsite(state.socialLinks?.website ?? "");
 
@@ -199,6 +196,23 @@ export function OnboardingFlow({
 
     setState(updatedState);
     setScreen("analysis");
+
+    try {
+      if (!testMode) {
+        const result = await upsertUserInfo(updatedState);
+        if (!result.success) {
+          console.error("Failed to update onboarding project details.");
+        }
+      }
+
+      submitOnboardingData(updatedState).catch((error) => {
+        console.error("Failed to submit onboarding data:", error);
+      });
+    } catch (error) {
+      console.error("Failed to update onboarding project details:", error);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   if (!hasCheckedProgress) {
@@ -226,8 +240,8 @@ export function OnboardingFlow({
             <ProjectDiscoveryChatStep
               twitterHandle={state.socialLinks?.twitter ?? ""}
               website={state.socialLinks?.website ?? ""}
-              onComplete={() => {
-                void finalizeProjectDetails(state);
+              onComplete={(payload) => {
+                finalizeProjectDetails(state, payload?.handle);
               }}
             />
           )}

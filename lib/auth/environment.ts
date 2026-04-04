@@ -29,29 +29,3 @@ export function isLocalAuthBlockedOnLocalhost(params: {
     isProductionClerkPublishableKey(params.publishableKey)
   );
 }
-
-export const MISSING_CLERK_PUBLISHABLE_KEY_MESSAGE =
-  "Add NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY and CLERK_SECRET_KEY to .env.local. For localhost use Clerk test keys (pk_test_…). Match NEXT_PUBLIC_BASE_URL to your dev URL (for example http://localhost:3001) and add the same origin under Clerk Dashboard → redirect URLs / authorized origins.";
-
-/**
- * Returns a user-facing explanation when X sign-in cannot work in local dev.
- * Null means no known static misconfiguration (OAuth may still fail if redirect URLs do not match).
- */
-export function getClerkLocalDevSetupMessage(params: {
-  publishableKey?: string | null;
-  hostname: string;
-}): string | null {
-  const pk = params.publishableKey?.trim() ?? "";
-  if (!pk) {
-    return MISSING_CLERK_PUBLISHABLE_KEY_MESSAGE;
-  }
-  if (
-    isLocalAuthBlockedOnLocalhost({
-      hostname: params.hostname,
-      publishableKey: pk,
-    })
-  ) {
-    return LOCALHOST_PRODUCTION_CLERK_MESSAGE;
-  }
-  return null;
-}
