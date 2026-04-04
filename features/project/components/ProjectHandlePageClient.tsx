@@ -1,371 +1,228 @@
 "use client";
 
-import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
-  ArrowUpRight,
   Building2,
-  Coins,
-  Loader2,
-  RadioTower,
-  Target,
-  Users,
+  MessageCircle,
+  Repeat2,
 } from "@/components/icons";
 import { Badge } from "@/components/ui/badge";
 import { PageHeader } from "@/components/ui/page-header";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { useQuestsInfiniteQuery } from "@/features/campaign/api";
+import { ActionCampaignPage } from "@/features/action-campaigns/components/ActionCampaignPage";
 import {
-  IcpCoverageDmTable,
-  IcpCoverageSummaryCardWithCta,
-  TOKEN_BUYER_DM_SNIPPETS,
-} from "@/features/profile-reports/components/IcpCoveragePage";
-import {
-  formatFull,
   ICP_COVERAGE_SNAPSHOT,
-  ICP_COVERAGE_TOP_MATCHES,
-  TOKEN_BUYER_TOP_MATCHES,
 } from "@/features/profile-reports/demo-state";
 import { getBrandByHandle, getCreatorByHandle } from "@/features/studio/api";
 import { getBestProfileImageUrl } from "@/lib/profile-image";
-import type { Quest } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
-function normalizeHandle(handle: string) {
-  return handle.trim().replace(/^@/, "");
+// ── Constants ────────────────────────────────────────────────────────────────
+const CAMPAIGN_POOL = 12_500;
+const REWARD_DM = 25;
+const REWARD_REPLY = 15;
+
+// ── Helpers ──────────────────────────────────────────────────────────────────
+function normalizeHandle(h: string) {
+  return h.trim().replace(/^@/, "");
 }
 
-function buildUnavatarXImage(handle: string): string {
-  const normalized = normalizeHandle(handle);
-  return `https://unavatar.io/x/${encodeURIComponent(normalized)}?fallback=false`;
+function buildUnavatarXImage(handle: string) {
+  return `https://unavatar.io/x/${encodeURIComponent(normalizeHandle(handle))}?fallback=false`;
 }
 
-async function resolveProjectHeaderProfile(handle: string): Promise<{
-  displayName: string;
-  imageUrl: string;
-}> {
-  const normalized = normalizeHandle(handle);
-  const handleFallback = `@${normalized}`;
-
-  const brand = await getBrandByHandle(normalized).catch(() => null);
-  if (brand) {
-    const name = brand.profile?.name?.trim() || brand.project_handle || normalized;
-    const fromApi = getBestProfileImageUrl(brand.profile?.profile_image_url ?? null);
-    return {
-      displayName: name,
-      imageUrl: fromApi ?? buildUnavatarXImage(normalized),
-    };
-  }
-
-  const creator = await getCreatorByHandle(normalized).catch(() => null);
-  if (creator) {
-    const name =
-      creator.profile?.name?.trim() || creator.creator_x_handle || normalized;
-    const fromApi = getBestProfileImageUrl(creator.profile?.profile_image_url ?? null);
-    return {
-      displayName: name,
-      imageUrl: fromApi ?? buildUnavatarXImage(normalized),
-    };
-  }
-
-  try {
-    const res = await fetch(
-      `/api/user/get-user-profile?handle=${encodeURIComponent(normalized)}`,
-      { signal: AbortSignal.timeout(20000) },
-    );
-    if (res.ok) {
-      const data = (await res.json()) as {
-        result?: { activity_data?: { profile_image?: string } };
-      };
-      const raw = data?.result?.activity_data?.profile_image;
-      const fromActivity = getBestProfileImageUrl(raw ?? null);
-      return {
-        displayName: handleFallback,
-        imageUrl: fromActivity ?? buildUnavatarXImage(normalized),
-      };
-    }
-  } catch {
-    /* best-effort */
-  }
-
-  return {
-    displayName: handleFallback,
-    imageUrl: buildUnavatarXImage(normalized),
-  };
-}
-
-const AUDIENCE_TABLE_PREVIEW = 5;
-
-function ProjectCoverageAudienceTabs({ handle }: { handle: string }) {
-  const [tab, setTab] = useState("icp");
-  const audienceSubtitle =
-    tab === "icp"
-      ? "Accounts ranked by ICP fit, with the suggested DM opener sitting directly in the table."
-      : `Token-buyer prospects already within @${handle}'s reach, with message starters tuned for buyer intent.`;
-
-  const icpRows = ICP_COVERAGE_TOP_MATCHES.slice(0, AUDIENCE_TABLE_PREVIEW);
-  const tokenRows = TOKEN_BUYER_TOP_MATCHES.slice(0, AUDIENCE_TABLE_PREVIEW);
-  const tabTriggerClassName =
-    "group h-9 rounded-full border border-transparent px-4 py-2 text-[13px] font-medium text-secondary-text transition-all duration-150 hover:text-primary-text data-[state=active]:border-[var(--table-chip-border)] data-[state=active]:bg-primary-card data-[state=active]:text-primary-text data-[state=active]:shadow-[0_1px_6px_rgba(15,23,42,0.10)]";
-
-  return (
-    <section className="border-b border-subtle-border pb-8" data-testid="project-audience-table-tabs">
-      <Tabs value={tab} onValueChange={setTab} className="w-full">
-        <div className="space-y-3">
-          <TabsList className="table-chip h-auto rounded-full border border-[var(--table-chip-border)] bg-[var(--table-chip-bg)] p-1 shadow-[var(--table-chip-shadow)]">
-            <TabsTrigger value="icp" className={tabTriggerClassName}>
-              <Target className="h-3.5 w-3.5" aria-hidden />
-              ICP Coverage
-            </TabsTrigger>
-            <TabsTrigger value="token-buyers" className={tabTriggerClassName}>
-              <Coins className="h-3.5 w-3.5" aria-hidden />
-              Token buyers
-            </TabsTrigger>
-          </TabsList>
-          <p className="section-subtitle max-w-2xl">{audienceSubtitle}</p>
-        </div>
-        <TabsContent value="icp" className="mt-4 focus-visible:outline-none">
-          <IcpCoverageDmTable rows={icpRows} />
-        </TabsContent>
-        <TabsContent value="token-buyers" className="mt-4 focus-visible:outline-none">
-          <IcpCoverageDmTable rows={tokenRows} suggestedDmSnippets={TOKEN_BUYER_DM_SNIPPETS} />
-        </TabsContent>
-      </Tabs>
-    </section>
-  );
-}
-
-function formatUsd(value: number) {
+function formatUsd(v: number) {
   return new Intl.NumberFormat("en-US", {
     style: "currency",
     currency: "USD",
     maximumFractionDigits: 0,
-  }).format(value);
+  }).format(v);
 }
 
-function ProjectCoverageHero() {
-  const touched = formatFull(ICP_COVERAGE_SNAPSHOT.contactedAccounts);
-  const replied = formatFull(ICP_COVERAGE_SNAPSHOT.repliedAccounts);
-  const engaged = formatFull(ICP_COVERAGE_SNAPSHOT.engagedAccounts);
+function formatFull(v: number) {
+  if (v >= 1_000_000) return `${(v / 1_000_000).toFixed(1)}M`;
+  if (v >= 1_000) return `${(v / 1_000).toFixed(0)}K`;
+  return v.toLocaleString();
+}
+
+async function resolveProjectHeaderProfile(handle: string) {
+  const normalized = normalizeHandle(handle);
+  const fallback = { displayName: `@${normalized}`, imageUrl: buildUnavatarXImage(normalized) };
+
+  const brand = await getBrandByHandle(normalized).catch(() => null);
+  if (brand) {
+    return {
+      displayName: brand.profile?.name?.trim() || normalized,
+      imageUrl: getBestProfileImageUrl(brand.profile?.profile_image_url ?? null) ?? buildUnavatarXImage(normalized),
+    };
+  }
+  const creator = await getCreatorByHandle(normalized).catch(() => null);
+  if (creator) {
+    return {
+      displayName: creator.profile?.name?.trim() || normalized,
+      imageUrl: getBestProfileImageUrl(creator.profile?.profile_image_url ?? null) ?? buildUnavatarXImage(normalized),
+    };
+  }
+  try {
+    const res = await fetch(`/api/user/get-user-profile?handle=${encodeURIComponent(normalized)}`, {
+      signal: AbortSignal.timeout(20000),
+    });
+    if (res.ok) {
+      const data = (await res.json()) as { result?: { activity_data?: { profile_image?: string } } };
+      const img = getBestProfileImageUrl(data?.result?.activity_data?.profile_image ?? null);
+      return { ...fallback, imageUrl: img ?? buildUnavatarXImage(normalized) };
+    }
+  } catch { /* best-effort */ }
+  return fallback;
+}
+
+
+// ── Campaign Hero ─────────────────────────────────────────────────────────────
+function CampaignHero({ heroRef }: { heroRef: React.RefObject<HTMLDivElement | null> }) {
+  const snap = ICP_COVERAGE_SNAPSHOT;
+  const contacted = snap.contactedAccounts;
+  const replied = snap.repliedAccounts;
+  const total = snap.totalAddressableUsers;
+  const moneyEarned = replied * REWARD_DM;
+  const moneyLeft = Math.max(CAMPAIGN_POOL - moneyEarned, 0);
+  const progressPct = Math.min(Math.round((contacted / total) * 100), 100);
 
   return (
-    <div
-      className="border-b border-subtle-border pb-8"
-      data-testid="project-coverage-hero"
-    >
-      <div className="flex flex-col gap-8 sm:gap-10 lg:flex-row lg:items-start lg:justify-between lg:gap-10">
-        <div className="min-w-0 flex-1 text-center lg:text-left">
-          <Badge
-            variant="red"
-            className="mx-auto w-fit px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.22em] lg:mx-0"
-          >
-            ETHCC edition
-          </Badge>
-          <p className="mt-4 font-seasonMix text-2xl font-medium tracking-[-0.04em] text-primary-text sm:text-4xl">
-            Your target map
-          </p>
-          <p className="mt-2 text-sm text-secondary-text sm:text-base">
-            Who matters. Who to ignore. What to say.
-          </p>
-          <p className="mt-5 text-sm font-medium text-secondary-text">
-            <span className="text-red">{touched} touched</span> · {replied} replied ·{" "}
-            {engaged} engaged
-          </p>
+    <div ref={heroRef} className="space-y-5 pb-8" data-testid="campaign-hero">
+
+      {/* Top line */}
+      <div className="flex flex-wrap items-center gap-3">
+        <Badge variant="red" className="px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em]">
+          ETHCC Edition
+        </Badge>
+        <span className="text-xs text-tertiary-text">{snap.segmentLabel}</span>
+      </div>
+
+      {/* Stat row */}
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+        {[
+          { label: "Total ICP", value: formatFull(total), sub: "addressable accounts" },
+          { label: "DMs Sent", value: formatFull(contacted), sub: `${Math.round((contacted / total) * 100)}% of ICP` },
+          { label: "Replied", value: formatFull(replied), sub: `${Math.round((replied / contacted) * 100)}% reply rate` },
+          { label: "Budget Left", value: formatUsd(moneyLeft), sub: `of ${formatUsd(CAMPAIGN_POOL)} pool` },
+        ].map(({ label, value, sub }) => (
+          <div key={label} className="table-surface flex flex-col gap-1 rounded-2xl p-4">
+            <span className="text-[11px] font-medium uppercase tracking-wide text-tertiary-text">{label}</span>
+            <span className="text-2xl font-semibold tabular-nums text-primary-text">{value}</span>
+            <span className="text-xs text-secondary-text">{sub}</span>
+          </div>
+        ))}
+      </div>
+
+      {/* Progress bar */}
+      <div className="table-surface rounded-2xl p-4">
+        <div className="mb-2 flex items-center justify-between text-xs text-secondary-text">
+          <span>Outreach progress</span>
+          <span className="tabular-nums font-medium text-primary-text">{contacted.toLocaleString()} / {total.toLocaleString()}</span>
         </div>
-        <IcpCoverageSummaryCardWithCta
-          ctaTestId="icp-primary-cta"
-          className="shrink-0 self-center lg:self-start"
-        />
+        <div className="h-2 w-full overflow-hidden rounded-full bg-secondary-bg">
+          <div className="h-full rounded-full bg-red transition-all duration-500" style={{ width: `${progressPct}%` }} />
+        </div>
+        <div className="mt-3 flex gap-4 text-xs text-secondary-text">
+          <span className="flex items-center gap-1.5">
+            <span className="inline-block h-2 w-2 rounded-full bg-red" />
+            Contacted <strong className="text-primary-text">{contacted}</strong>
+          </span>
+          <span className="flex items-center gap-1.5">
+            <span className="inline-block h-2 w-2 rounded-full bg-yellow-400" />
+            Replied <strong className="text-primary-text">{replied}</strong>
+          </span>
+          <span className="flex items-center gap-1.5">
+            <span className="inline-block h-2 w-2 rounded-full bg-green-500" />
+            Engaged <strong className="text-primary-text">{snap.engagedAccounts}</strong>
+          </span>
+        </div>
       </div>
     </div>
   );
 }
 
-function ProjectLiveCampaignsSection({ handle }: { handle: string }) {
-  const {
-    data,
-    isLoading,
-    hasNextPage,
-    isFetchingNextPage,
-    fetchNextPage,
-  } = useQuestsInfiniteQuery({
-    statusParam: "active",
-    creatorParam: handle,
-    limit: 6,
-  });
-
-  const quests = useMemo(
-    () =>
-      (data?.pages.flatMap((page) => page) ?? []).filter(
-        (quest) => quest.creator_x_handle?.replace(/^@/, "").toLowerCase() === handle.toLowerCase(),
-      ),
-    [data, handle],
-  );
-
-  return (
-    <section
-      className="space-y-4 border-b border-subtle-border pb-8"
-      data-testid="project-live-campaigns-section"
-      aria-labelledby="project-live-campaigns-heading"
-    >
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-        <div className="min-w-0">
-          <h2
-            id="project-live-campaigns-heading"
-            className="text-base font-semibold leading-snug text-primary-text"
-          >
-            Live campaigns
-          </h2>
-          <p className="section-subtitle mt-1">Active campaigns currently running for @{handle}.</p>
-        </div>
-        <Badge variant="red" className="w-fit shrink-0">
-          Live
-        </Badge>
-      </div>
-
-      {isLoading && quests.length === 0 ? (
-        <div className="table-surface flex min-h-[160px] items-center justify-center rounded-[20px] px-4 py-8">
-          <div className="flex items-center gap-3 text-sm text-secondary-text">
-            <Loader2 className="h-5 w-5 animate-spin text-red" />
-            <span>Loading live campaigns…</span>
-          </div>
-        </div>
-      ) : quests.length > 0 ? (
-        <div aria-label="Live campaign rows">
-          <div className="table-surface overflow-hidden rounded-[20px]">
-            <div
-              className={cn(
-                "hidden border-b border-[var(--table-row-border)] bg-secondary-bg/50 px-4 py-2 sm:grid",
-                "grid-cols-[minmax(0,1.4fr)_minmax(0,0.75fr)_minmax(0,0.75fr)_minmax(0,0.55fr)_auto] text-xs font-medium uppercase tracking-wide text-tertiary-text",
-              )}
-            >
-              <span>Campaign</span>
-              <span className="text-center">Pool</span>
-              <span className="text-center">Participants</span>
-              <span className="text-center">Progress</span>
-              <span className="text-right" aria-hidden>
-                {" "}
-              </span>
-            </div>
-            {quests.map((quest, index) => (
-              <LiveCampaignDmStyleRow
-                key={quest.id}
-                quest={quest}
-                showDivider={index < quests.length - 1 || hasNextPage}
-              />
-            ))}
-          </div>
-          {hasNextPage ? (
-            <button
-              type="button"
-              onClick={() => {
-                void fetchNextPage();
-              }}
-              className="mt-2 flex w-full items-center justify-center gap-2 rounded-xl border border-subtle-border bg-primary-card py-3 text-sm font-medium text-primary-text transition-colors hover:border-primary-border"
-            >
-              {isFetchingNextPage ? (
-                <Loader2 className="h-4 w-4 animate-spin text-red" />
-              ) : (
-                <ArrowUpRight className="h-4 w-4" />
-              )}
-              {isFetchingNextPage ? "Loading more…" : "Load more live campaigns"}
-            </button>
-          ) : null}
-        </div>
-      ) : (
-        <div className="table-surface rounded-[20px] px-4 py-10 text-center">
-          <RadioTower className="mx-auto h-10 w-10 text-light-tertiary" />
-          <p className="mt-3 text-sm font-medium text-primary-text">No live campaigns</p>
-          <p className="mt-1 text-sm text-secondary-text">
-            This project does not have any active campaigns right now.
-          </p>
-        </div>
-      )}
-    </section>
-  );
-}
-
-function LiveCampaignDmStyleRow({
-  quest,
-  showDivider,
-}: {
-  quest: Quest;
-  showDivider: boolean;
-}) {
-  const host = quest.creator_x_handle?.replace(/^@/, "") || "host";
-  const claimed = quest.total_claimed || 0;
-  const cap = quest.total_users_to_reward || 0;
-  const taskCount = quest.tasks?.length ?? 0;
+// ── Sticky Action Tabs ────────────────────────────────────────────────────────
+function StickyActionTabs({ isSticky }: { isSticky: boolean }) {
+  const [tab, setTab] = useState<"dm" | "reply">("dm");
 
   return (
     <div
       className={cn(
-        showDivider && "border-b border-[var(--table-row-border)]",
-        "sm:bg-transparent",
+        "transition-shadow duration-200",
+        isSticky && "sticky top-0 z-20 bg-primary-bg pb-2 pt-2 shadow-[0_4px_24px_rgba(0,0,0,0.08)]",
       )}
     >
-      <div
-        className={cn(
-          "flex flex-col gap-3 p-4 sm:grid sm:grid-cols-[minmax(0,1.4fr)_minmax(0,0.75fr)_minmax(0,0.75fr)_minmax(0,0.55fr)_auto] sm:items-center sm:gap-0 sm:p-0",
+      {/* Tab bar */}
+      <div className="flex gap-1 rounded-2xl border border-[var(--table-chip-border)] bg-[var(--table-chip-bg)] p-1 shadow-[var(--table-chip-shadow)]">
+        <button
+          type="button"
+          onClick={() => setTab("dm")}
+          className={cn(
+            "flex flex-1 items-center justify-center gap-2 rounded-xl py-2.5 text-sm font-medium transition-all duration-150",
+            tab === "dm"
+              ? "bg-primary-card text-primary-text shadow-[0_1px_6px_rgba(15,23,42,0.10)]"
+              : "text-secondary-text hover:text-primary-text",
+          )}
+        >
+          <MessageCircle className="h-4 w-4" />
+          DM Actions
+        </button>
+        <button
+          type="button"
+          onClick={() => setTab("reply")}
+          className={cn(
+            "flex flex-1 items-center justify-center gap-2 rounded-xl py-2.5 text-sm font-medium transition-all duration-150",
+            tab === "reply"
+              ? "bg-primary-card text-primary-text shadow-[0_1px_6px_rgba(15,23,42,0.10)]"
+              : "text-secondary-text hover:text-primary-text",
+          )}
+        >
+          <Repeat2 className="h-4 w-4" />
+          Reply Actions
+        </button>
+      </div>
+
+      {/* Embedded action pages — no header, demo data */}
+      <div className="mt-4">
+        {tab === "dm" ? (
+          <ActionCampaignPage actionKind="x_dm" hideHeader forceDemo singleProject />
+        ) : (
+          <ActionCampaignPage actionKind="x_reply" hideHeader forceDemo singleProject />
         )}
-      >
-        <div className="min-w-0 sm:px-4 sm:py-3">
-          <div className="flex flex-wrap items-center gap-2">
-            <Badge variant="green" className="text-[11px]">
-              Active
-            </Badge>
-            <span className="text-xs text-tertiary-text">
-              {taskCount} task{taskCount === 1 ? "" : "s"}
-            </span>
-          </div>
-          <Link
-            href={`/studio/campaigns/${quest.sharable_id}`}
-            className="mt-1 block truncate text-sm font-medium text-primary-text hover:underline sm:text-[13px]"
-          >
-            {quest.title}
-          </Link>
-          <p className="mt-0.5 text-xs text-secondary-text">@{host}</p>
+      </div>
+    </div>
+  );
+}
+
+// ── Mobile earnings footer ────────────────────────────────────────────────────
+function MobileEarningsFooter() {
+  const snap = ICP_COVERAGE_SNAPSHOT;
+  const actionsLeft = snap.totalAddressableUsers - snap.contactedAccounts;
+  return (
+    <div className="fixed bottom-0 left-0 right-0 z-30 border-t border-subtle-border bg-primary-bg px-4 py-3 sm:hidden">
+      <div className="flex items-center justify-between">
+        <div>
+          <p className="text-xs text-tertiary-text">Your earnings</p>
+          <p className="text-sm font-semibold text-primary-text">$0 so far</p>
         </div>
-        <div className="sm:px-4 sm:py-3">
-          <p className="text-xs text-tertiary-text sm:hidden">Pool</p>
-          <div className="flex items-center gap-2 sm:justify-center">
-            <img src="/usd_base.svg" alt="" className="h-4 w-4 shrink-0 object-contain" aria-hidden />
-            <p className="text-sm font-medium tabular-nums text-primary-text sm:text-[13px]">
-              {formatUsd(quest.reward_pool || 0)}
-            </p>
-          </div>
-        </div>
-        <div className="sm:px-4 sm:py-3">
-          <p className="text-xs text-tertiary-text sm:hidden">Participants</p>
-          <p className="flex items-center gap-1.5 text-sm font-medium text-primary-text sm:justify-center sm:text-[13px]">
-            <Users className="h-3.5 w-3.5 shrink-0 text-secondary-text" aria-hidden />
-            {(quest.total_participants || 0).toLocaleString()}
-          </p>
-        </div>
-        <div className="sm:px-4 sm:py-3">
-          <p className="text-xs text-tertiary-text sm:hidden">Progress</p>
-          <p className="text-sm tabular-nums text-secondary-text sm:text-center sm:text-[13px]">
-            {claimed.toLocaleString()}/{cap.toLocaleString()}
-          </p>
-        </div>
-        <div className="sm:px-4 sm:py-3 sm:text-right">
-          <Link
-            href={`/studio/campaigns/${quest.sharable_id}`}
-            className="inline-flex h-9 items-center justify-center rounded-lg border border-subtle-border px-3 text-xs font-medium text-primary-text transition-colors hover:border-primary-border sm:border-0 sm:px-2 sm:text-[12px]"
-          >
-            Open
-          </Link>
+        <div className="text-right">
+          <p className="text-xs text-tertiary-text">{actionsLeft.toLocaleString()} actions left</p>
+          <p className="text-sm font-semibold text-red">{formatUsd(actionsLeft * REWARD_DM)} potential</p>
         </div>
       </div>
     </div>
   );
 }
 
+// ── Page client ───────────────────────────────────────────────────────────────
 export function ProjectHandlePageClient({ handle }: { handle: string }) {
   const normalizedHandle = normalizeHandle(handle);
   const [headerTitle, setHeaderTitle] = useState(`@${normalizedHandle}`);
   const [avatarSrc, setAvatarSrc] = useState<string | null>(null);
+  const [tabsSticky, setTabsSticky] = useState(false);
+  const heroRef = useRef<HTMLDivElement>(null);
 
+  // Resolve profile header
   useEffect(() => {
     let cancelled = false;
     setHeaderTitle(`@${normalizedHandle}`);
@@ -375,46 +232,56 @@ export function ProjectHandlePageClient({ handle }: { handle: string }) {
       setHeaderTitle(displayName);
       setAvatarSrc(imageUrl);
     });
-    return () => {
-      cancelled = true;
-    };
+    return () => { cancelled = true; };
   }, [normalizedHandle]);
 
-  return (
-    <div className="page-stack">
-      <PageHeader
-        leading={
-          avatarSrc ? (
-            // eslint-disable-next-line @next/next/no-img-element -- unavatar.io is not in next/image remotePatterns
-            <img
-              src={avatarSrc}
-              alt={headerTitle}
-              width={56}
-              height={56}
-              className="h-14 w-14 shrink-0 rounded-2xl border border-subtle-border bg-secondary-bg object-cover"
-            />
-          ) : (
-            <div
-              className="h-14 w-14 shrink-0 rounded-2xl border border-subtle-border bg-secondary-bg"
-              aria-hidden
-            />
-          )
-        }
-        title={headerTitle}
-        description="Project intelligence across market coverage, target token buyers, and live campaign activity."
-        action={
-          <Badge variant="red" className="gap-1.5 px-4 py-[9px] text-[13px]">
-            <Building2 className="h-3.5 w-3.5" aria-hidden />
-            <span>Project</span>
-          </Badge>
-        }
-      />
+  // Make tabs sticky once hero scrolls out of view
+  useEffect(() => {
+    const el = heroRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setTabsSticky(!entry.isIntersecting),
+      { threshold: 0, rootMargin: "-64px 0px 0px 0px" },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
-      <div className="mt-2 space-y-10">
-        <ProjectCoverageHero />
-        <ProjectCoverageAudienceTabs handle={normalizedHandle} />
-        <ProjectLiveCampaignsSection handle={normalizedHandle} />
+  return (
+    <>
+      <div className="page-stack pb-24 sm:pb-8">
+        <PageHeader
+          leading={
+            avatarSrc ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={avatarSrc}
+                alt={headerTitle}
+                width={56}
+                height={56}
+                className="h-14 w-14 shrink-0 rounded-2xl border border-subtle-border bg-secondary-bg object-cover"
+              />
+            ) : (
+              <div className="h-14 w-14 shrink-0 rounded-2xl border border-subtle-border bg-secondary-bg" aria-hidden />
+            )
+          }
+          title={headerTitle}
+          description="Campaign status, outreach targets, and actions you can take to earn."
+          action={
+            <Badge variant="red" className="gap-1.5 px-4 py-[9px] text-[13px]">
+              <Building2 className="h-3.5 w-3.5" aria-hidden />
+              <span>Campaign</span>
+            </Badge>
+          }
+        />
+
+        <div className="mt-2 space-y-6">
+          <CampaignHero heroRef={heroRef} />
+          <StickyActionTabs isSticky={tabsSticky} />
+        </div>
       </div>
-    </div>
+
+      <MobileEarningsFooter />
+    </>
   );
 }
