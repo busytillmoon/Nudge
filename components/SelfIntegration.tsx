@@ -13,7 +13,7 @@ const selfApp = new SelfAppBuilder({
   scope: "DOPE-communities-application",
   endpoint: "https://api.dopamyn.fun/node/verify",
   endpointType: "https",
-  logoBase64: "/fulllogo.svg", // Optional, accepts also PNG url
+  logoBase64: "/brand/dopamyn-wordmark-light.svg", // Optional, accepts also PNG url
   userId,
   disclosures: {
     minimumAge: 18,

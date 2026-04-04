@@ -232,7 +232,7 @@ export default async function RootLayout({
               "@type": "Organization",
               name: "Dopamyn",
               url: domain,
-              logo: `${domain}/fulllogo.svg`,
+              logo: `${domain}/brand/dopamyn-wordmark-light.svg`,
               description:
                 "Dopamyn is the AI engine for creators and Web3 brands — track your content, measure impact, and launch automated on-chain reward campaigns. Build community, boost engagement, and grow with real-time insights.",
               sameAs: [
@@ -267,7 +267,7 @@ export default async function RootLayout({
                 name: "Dopamyn",
                 logo: {
                   "@type": "ImageObject",
-                  url: `${domain}/fulllogo.svg`,
+                  url: `${domain}/brand/dopamyn-wordmark-light.svg`,
                 },
               },
               potentialAction: {

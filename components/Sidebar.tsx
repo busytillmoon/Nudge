@@ -112,6 +112,7 @@ import {
   getExpandedSidebarRect,
   getOpeningAnimationRects,
 } from "@/components/sidebar-animation";
+import LogoFullIcon from "@/public/icons/LogoFullIcon";
 
 type NavLeaf = {
   id: string;
@@ -327,15 +328,10 @@ const PRODUCT_OPTIONS: Array<{ key: ProductKey; label: string }> = [
   { key: "dopamyn", label: "Dopamyn" },
 ];
 
-const PRODUCT_LOGO_ASSETS: Record<
-  ProductKey,
-  { src: string; alt: string; width: number; height: number }
-> = {
+const PRODUCT_LOGO_SIZES: Record<ProductKey, { width: string; height: string }> = {
   dopamyn: {
-    src: "/icons/logo-dopamyn.svg",
-    alt: "Dopamyn",
-    width: 97,
-    height: 18,
+    width: "85",
+    height: "20",
   },
 };
 
@@ -363,42 +359,15 @@ function ProductLogo({
   product: ProductKey;
   className?: string;
 }) {
-  const asset = PRODUCT_LOGO_ASSETS[product];
+  const size = PRODUCT_LOGO_SIZES[product];
 
   return (
-    <img
-      src={asset.src}
-      alt={asset.alt}
-      width={asset.width}
-      height={asset.height}
-      loading="eager"
-      decoding="sync"
+    <LogoFullIcon
+      width={size.width}
+      height={size.height}
+      aria-hidden="true"
       className={cn("h-[18px] w-auto", className)}
     />
-  );
-}
-
-function ProductLogoPreload() {
-  return (
-    <div
-      aria-hidden="true"
-      className="pointer-events-none absolute h-0 w-0 overflow-hidden opacity-0"
-    >
-      {PRODUCT_OPTIONS.map((option) => {
-        const asset = PRODUCT_LOGO_ASSETS[option.key];
-        return (
-          <img
-            key={option.key}
-            src={asset.src}
-            alt=""
-            width={asset.width}
-            height={asset.height}
-            loading="eager"
-            decoding="sync"
-          />
-        );
-      })}
-    </div>
   );
 }
 
@@ -1735,7 +1704,6 @@ export default function Sidebar() {
 
   const renderSidebarContent = () => (
     <div className="flex h-full flex-col font-sans">
-      <ProductLogoPreload />
       <div className="flex h-[50px] items-center justify-between border-b border-black/[0.04] px-3 pb-2 pt-2.5 dark:border-white/[0.05] md:h-[42px] md:px-[10px] md:pb-[6px] md:pt-[8px]">
         <div className="flex min-w-0 items-center gap-2">
           <DropdownMenu>

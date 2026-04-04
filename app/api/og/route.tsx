@@ -110,7 +110,7 @@ export async function GET(request: NextRequest) {
                   style={{ display: "flex", alignItems: "center", gap: "12px" }}
                 >
                   <img
-                    src={`${baseUrl}/fulllogo.svg`}
+                    src={`${baseUrl}/brand/dopamyn-wordmark-dark.svg`}
                     // width={48}
                     height={48}
                     alt="Dopamyn"
@@ -326,7 +326,7 @@ export async function GET(request: NextRequest) {
               >
                 <div style={{ display: "flex", alignItems: "center" }}>
                   <img
-                    src={`${baseUrl}/fulllogo.svg`}
+                    src={`${baseUrl}/brand/dopamyn-wordmark-dark.svg`}
                     height={48}
                     alt="Dopamyn"
                     style={{ display: "block" }}

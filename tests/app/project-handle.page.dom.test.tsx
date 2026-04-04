@@ -85,22 +85,24 @@ describe("ProjectHandlePage", () => {
     );
     expect(screen.getByTestId("project-coverage-hero")).toBeInTheDocument();
     expect(screen.getByTestId("icp-coverage-summary-card")).toBeInTheDocument();
-    expect(screen.getByText("Warm ICP accounts")).toBeInTheDocument();
-    expect(screen.getByText("Untouched ICP gap")).toBeInTheDocument();
-    expect(screen.getByText("They match your target")).toBeInTheDocument();
+    expect(screen.getByText("2 Core Personas")).toBeInTheDocument();
+    expect(screen.getByText("2 Exclusions")).toBeInTheDocument();
+    expect(screen.getByText("Your target map")).toBeInTheDocument();
+    expect(screen.getByText("Who matters. Who to ignore. What to say.")).toBeInTheDocument();
     expect(screen.getByRole("tab", { name: "ICP Coverage" })).toBeInTheDocument();
     expect(screen.getByRole("tab", { name: "Token buyers" })).toBeInTheDocument();
     expect(screen.getByTestId("project-audience-table-tabs")).toBeInTheDocument();
     expect(screen.getByText("@vitalik_dev")).toBeInTheDocument();
-    expect(screen.getAllByText(/You have .* accounts to reach/).length).toBe(1);
     expect(
-      within(screen.getByTestId("project-coverage-hero")).getByText(/~\d+% reached/),
-    ).toHaveClass("text-red");
+      within(screen.getByTestId("project-coverage-hero")).getByText(
+        /240 touched.*88 replied.*52 engaged/,
+      ),
+    ).toBeInTheDocument();
     expect(screen.getByTestId("icp-primary-cta")).toHaveTextContent(/Start outreach/i);
     expect(screen.queryByRole("heading", { name: "@dopamynhq ICP Coverage" })).not.toBeInTheDocument();
   });
 
-  it("[project-handle-token-buyers-tab-tooltip] shows token-buyer copy in the info tooltip on the token buyers tab", async () => {
+  it("[project-handle-token-buyers-tab-tooltip] shows token-buyer copy beneath the tabs on the token buyers tab", async () => {
     const user = userEvent.setup();
     const ui = await ProjectHandlePage({
       params: Promise.resolve({ handle: "dopamynhq" }),
@@ -115,12 +117,10 @@ describe("ProjectHandlePage", () => {
     await user.click(screen.getByRole("tab", { name: "Token buyers" }));
     expect(screen.getByText("@whale_watch_eth")).toBeInTheDocument();
     expect(screen.queryByText("@vitalik_dev")).not.toBeInTheDocument();
-
-    await user.hover(screen.getByTestId("project-audience-table-tooltip-trigger"));
     expect(
-      await screen.findByRole("tooltip", {
-        name: /Measure how much of @dopamynhq's ideal token-buyer market is already within reach/i,
-      }),
+      screen.getByText(
+        "Token-buyer prospects already within @dopamynhq's reach, with message starters tuned for buyer intent.",
+      ),
     ).toBeInTheDocument();
     expect(screen.getByTestId("icp-primary-cta")).toHaveTextContent(/Start outreach/i);
   });
@@ -137,6 +137,9 @@ describe("ProjectHandlePage", () => {
     });
 
     expect(screen.getByRole("heading", { name: "Live campaigns" })).toBeInTheDocument();
+    expect(
+      screen.getByText("Active campaigns currently running for @dopamynhq."),
+    ).toBeInTheDocument();
     expect(screen.getByText("Dopamyn spring launch sprint")).toBeInTheDocument();
     expect(screen.getByText("Dopamyn creator quest wave")).toBeInTheDocument();
     expect(screen.getAllByText("Active").length).toBeGreaterThan(0);

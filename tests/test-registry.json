@@ -896,7 +896,15 @@
       "file": "tests/app/target-users.page.dom.test.tsx",
       "layer": "page-smoke",
       "area": "target-users",
-      "description": "The ICP Coverage page shows headline copy with a warm ICP summary card (funnel bars) and a single Start outreach CTA to the top-ranked action (/studio/dm-actions), without a View accounts button."
+      "description": "The ICP Coverage page opens as a targeting console with the target-map hero, summary card, live signals, launch actions, and a single Start outreach CTA to /studio/dm-actions."
+    },
+    {
+      "id": "target-users-console-controls",
+      "addedOn": "2026-04-04",
+      "file": "tests/app/target-users.page.dom.test.tsx",
+      "layer": "page-smoke",
+      "area": "target-users",
+      "description": "The ICP Coverage console lets the user switch the active persona and toggle editable targeting chips without leaving the page."
     },
     {
       "id": "new-header-theme-toggle-respects-resolved-theme",
@@ -2096,7 +2104,7 @@
       "file": "tests/app/project-handle.page.dom.test.tsx",
       "layer": "page-smoke",
       "area": "project",
-      "description": "The project handle route stacks a coverage hero with ICP summary card + primary CTA, then an ICP Coverage / Token buyers tabbed audience table."
+      "description": "The project handle route stacks a target-map hero with the ICP summary card + primary CTA, then an ICP Coverage / Token buyers tabbed audience table."
     },
     {
       "id": "project-handle-token-buyers-tab-tooltip",
