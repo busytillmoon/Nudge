@@ -10,15 +10,13 @@ import {
   User,
 } from "@/components/icons";
 import { cn } from "@/lib/utils";
-import { useUser } from "@/lib/auth/context/user-context";
 import { useTwitterAuth } from "@/lib/auth/context/auth-context";
 import { useState } from "react";
 import { TgIcon } from "@/public/icons/TgIcon";
 
 export default function MobileBottomNav() {
   const pathname = usePathname();
-  const { user } = useUser();
-  const { isAuthenticated, login } = useTwitterAuth();
+  const { user, isAuthenticated, login } = useTwitterAuth();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   const navItems = [
@@ -82,7 +80,7 @@ export default function MobileBottomNav() {
             <span className="text-xs sm:text-sm font-medium">Activity</span>
           </Link>
 
-          {/* Login/Profile (from stashed WIP) */}
+          {/* Login/Profile */}
           {isAuthenticated && user ? (
             <Link
               href="/home"
