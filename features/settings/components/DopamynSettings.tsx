@@ -50,9 +50,7 @@ export type DopamynSettingsTabId = "profile" | "sessions" | "subscriptions";
 
 export type DopamynSettingsPageTabId =
   | "general"
-  | "transactions"
   | "subscription"
-  | "capabilities"
   | "connectors"
   | "privacy";
 
@@ -75,10 +73,8 @@ const DOPAMYN_SETTINGS_PAGE_TABS: {
   label: string;
 }[] = [
   { id: "general", label: "General" },
-  { id: "transactions", label: "Transactions" },
-  { id: "subscription", label: "Subscription" },
-  { id: "capabilities", label: "Capabilities" },
   { id: "connectors", label: "Connectors" },
+  { id: "subscription", label: "Subscription" },
   { id: "privacy", label: "Privacy" },
 ];
 
@@ -1779,15 +1775,13 @@ export function DopamynSettingsPage({
       <div className="min-h-0 min-w-0 max-w-[960px] flex-1 overflow-visible">
         <div className="h-full min-h-0 overflow-y-auto pl-1 pr-5 pb-6 pt-2">
           {activeTab === "general" && <GeneralPanel />}
-          {activeTab === "transactions" && <TransactionsPanel />}
+          {activeTab === "connectors" && <ConnectorsPanel />}
           {activeTab === "subscription" && (
             <SubscriptionsPanel
               title="Subscription"
               description="Manage your current plan and billing access."
             />
           )}
-          {activeTab === "capabilities" && <CapabilitiesPanel />}
-          {activeTab === "connectors" && <ConnectorsPanel />}
           {activeTab === "privacy" && <PrivacyPanel />}
 
           <div className="mt-8 flex justify-end">
