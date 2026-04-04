@@ -263,7 +263,7 @@ Primary focus:
 - wizard progression and validation
 - draft/edit/create flows
 - task and workflow state transitions
-- `/home` campaign host grid (project cards, reward totals, low-pool warning styling, title-row urgency label) and List your project onboarding (`tests/app/home.page.dom.test.tsx`)
+- `/home` campaign host grid (compact project cards, single-line bio, reward totals, low-pool warning styling, urgency label) and List your project onboarding (`tests/app/home.page.dom.test.tsx`)
 
 ## Incremental maintenance rule
 

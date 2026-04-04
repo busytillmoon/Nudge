@@ -2,9 +2,15 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useCallback, useEffect, useMemo, useRef } from "react";
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import { ArrowUpRight, Loader2, Plus, Trophy, Users } from "@/components/icons";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { PageHeader, PageHeaderIconChip } from "@/components/ui/page-header";
 import {
@@ -20,6 +26,126 @@ import { cn } from "@/lib/utils";
 const HOSTS_PER_PAGE = 12;
 const NEW_PROJECT_ONBOARDING_URL =
   "/onboarding?mode=new-project&flow=brand&origin=%2Fhome";
+
+const SEGMENT_PILL_CLASS =
+  "inline-flex shrink-0 items-center whitespace-nowrap rounded-full bg-[#FDF2F0] px-2.5 py-0.5 text-[11px] font-medium text-red dark:bg-red-950/25 dark:text-red-400";
+
+/** Matches Tailwind `gap-2` for width math in the row below. */
+const SEGMENT_PILL_ROW_GAP_PX = 8;
+
+function HostSegmentPillsRow({ pills }: { pills: string[] }) {
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const measureRef = useRef<HTMLDivElement>(null);
+  const pillsRef = useRef(pills);
+  pillsRef.current = pills;
+  const [visibleCount, setVisibleCount] = useState(() => pills.length);
+
+  const pillsSignature = pills.join("\u0001");
+
+  const recompute = useCallback(() => {
+    const list = pillsRef.current;
+    const wrap = wrapRef.current;
+    const measure = measureRef.current;
+    if (!wrap || !measure || list.length === 0) {
+      setVisibleCount(list.length);
+      return;
+    }
+
+    const pillEls = measure.querySelectorAll<HTMLElement>("[data-pill-label]");
+    const widths = [...pillEls].map((el) => el.getBoundingClientRect().width);
+
+    if (
+      pillEls.length !== list.length ||
+      widths.length !== list.length ||
+      widths.every((w) => !Number.isFinite(w) || w < 1)
+    ) {
+      setVisibleCount(Math.min(2, list.length));
+      return;
+    }
+
+    const avail = wrap.clientWidth;
+    if (avail < 4) {
+      setVisibleCount(Math.min(2, list.length));
+      return;
+    }
+
+    const gap = SEGMENT_PILL_ROW_GAP_PX;
+
+    const measurePlusWidth = (hidden: number) => {
+      const span = document.createElement("span");
+      span.setAttribute("class", SEGMENT_PILL_CLASS);
+      span.textContent = `+${hidden}`;
+      measure.appendChild(span);
+      const w = span.getBoundingClientRect().width;
+      measure.removeChild(span);
+      return w;
+    };
+
+    let bestK = 0;
+    for (let k = list.length; k >= 0; k -= 1) {
+      let total = 0;
+      for (let i = 0; i < k; i += 1) {
+        total += widths[i] ?? 0;
+        if (i > 0) total += gap;
+      }
+      const hidden = list.length - k;
+      if (hidden > 0) {
+        total += gap + measurePlusWidth(hidden);
+      }
+      if (total <= avail + 1) {
+        bestK = k;
+        break;
+      }
+    }
+
+    setVisibleCount(bestK);
+  }, []);
+
+  useLayoutEffect(() => {
+    recompute();
+    const wrap = wrapRef.current;
+    if (!wrap || typeof ResizeObserver === "undefined") return;
+
+    const ro = new ResizeObserver(() => {
+      recompute();
+    });
+    ro.observe(wrap);
+    return () => {
+      ro.disconnect();
+    };
+  }, [pillsSignature, recompute]);
+
+  const hiddenCount = pills.length - visibleCount;
+
+  return (
+    <div ref={wrapRef} className="relative min-w-0 w-full">
+      <div
+        ref={measureRef}
+        className="pointer-events-none absolute left-0 top-0 -z-10 flex w-max gap-2 opacity-0 select-none"
+        aria-hidden
+      >
+        {pills.map((pill, index) => (
+          <span key={`${pill}-${index}`} data-pill-label className={SEGMENT_PILL_CLASS}>
+            {pill}
+          </span>
+        ))}
+      </div>
+      <div
+        className="flex min-w-0 flex-nowrap items-center gap-2"
+        data-slot="host-segment-pills-visible"
+      >
+        {pills.slice(0, visibleCount).map((pill, index) => (
+          <span key={`${pill}-${index}`} className={SEGMENT_PILL_CLASS}>
+            {pill}
+          </span>
+        ))}
+        {hiddenCount > 0 ? (
+          <span className={SEGMENT_PILL_CLASS}>+{hiddenCount}</span>
+        ) : null}
+      </div>
+    </div>
+  );
+}
 
 function formatUsd(value: number) {
   return new Intl.NumberFormat("en-US", {
@@ -110,14 +236,15 @@ function stableHash(input: string): number {
 
 function formatUrgencyHoursRemaining(totalHours: number): string {
   if (totalHours < 24) {
-    return `${totalHours}h remaining`;
+    const h = totalHours;
+    return `${h} ${h === 1 ? "hour" : "hours"} remaining`;
   }
   const days = Math.floor(totalHours / 24);
   const rest = totalHours % 24;
   if (rest === 0) {
-    return `${days}d remaining`;
+    return `${days} ${days === 1 ? "day" : "days"} remaining`;
   }
-  return `${days}d ${rest}h remaining`;
+  return `${days} ${days === 1 ? "day" : "days"} ${rest} ${rest === 1 ? "hour" : "hours"} remaining`;
 }
 
 /** Display-only urgency window; stable per host. Shorter when the modeled pool is almost gone. */
@@ -251,8 +378,6 @@ export default function HomePage() {
                   const titleForAlt = displayName ?? handleDisplay;
                   const profileImageUrl = host.profile?.profile_image_url;
                   const segmentPills = getSegmentPills(host);
-                  const visibleSegmentPills = segmentPills.slice(0, 2);
-                  const hiddenSegmentCount = Math.max(segmentPills.length - 2, 0);
                   const rewardSnapshot = getRewardSnapshot(host);
                   const urgencyLabel = getUrgencyRemainingLabel(host, rewardSnapshot);
                   const { contacted: peopleContacted, target: peopleTarget } =
@@ -271,74 +396,55 @@ export default function HomePage() {
                     <Link
                       key={host.project_handle}
                       href={`/project/${encodeURIComponent(host.project_handle)}`}
-                      className="group flex h-full flex-col overflow-hidden rounded-[24px] border border-card-border/70 bg-white px-5 py-5 shadow-[0_14px_36px_rgba(15,23,42,0.08)] transition-all duration-200 hover:-translate-y-0.5 hover:border-primary-border hover:shadow-[0_22px_44px_rgba(15,23,42,0.12)] dark:border-[rgba(146,164,187,0.14)] dark:bg-[rgba(20,22,26,0.92)] dark:hover:shadow-[0_20px_40px_rgba(0,0,0,0.3)] sm:px-6 sm:py-6"
+                      className="group flex h-full flex-col overflow-hidden rounded-[24px] border border-card-border/70 bg-white px-5 py-5 shadow-[0_14px_36px_rgba(15,23,42,0.08)] transition-all duration-200 hover:-translate-y-0.5 hover:border-primary-border hover:shadow-[0_22px_44px_rgba(15,23,42,0.12)] dark:border-[rgba(146,164,187,0.14)] dark:bg-[rgba(20,22,26,0.92)] dark:hover:shadow-[0_20px_40px_rgba(0,0,0,0.3)]"
                     >
-                      <div className="flex h-full min-h-0 flex-col gap-5">
+                      <div className="flex h-full min-h-0 flex-col gap-3">
+                        <div className="flex justify-end">
+                          <span className="text-[12px] font-medium leading-snug text-red">
+                            {urgencyLabel}
+                          </span>
+                        </div>
+
                         <div className="flex items-start gap-3">
                           {profileImageUrl ? (
                             <img
                               src={profileImageUrl}
                               alt={`${titleForAlt} profile image`}
-                              className="h-12 w-12 shrink-0 rounded-xl border border-black/10 object-cover dark:border-white/10"
+                              className="h-10 w-10 shrink-0 rounded-2xl border border-black/10 object-cover dark:border-white/10"
                               loading="lazy"
                             />
                           ) : (
-                            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-black/10 bg-secondary-bg text-xs font-semibold leading-none text-primary-text dark:border-white/10 dark:bg-[#171c23]">
+                            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-black/10 bg-secondary-bg text-[11px] font-semibold leading-none text-primary-text dark:border-white/10 dark:bg-[#171c23]">
                               {getProjectInitials(host.project_handle)}
                             </div>
                           )}
 
                           <div className="min-w-0 flex-1">
-                            <div className="mb-1.5 flex justify-end">
-                              <span className="inline-flex shrink-0 items-center whitespace-nowrap rounded-full border border-red/20 bg-red-bg px-2.5 py-1 text-[13px] font-semibold tabular-nums leading-none text-red dark:border-red/30 dark:text-red">
-                                {urgencyLabel}
-                              </span>
-                            </div>
-                            <h2 className="truncate text-lg font-semibold leading-tight tracking-normal text-primary-text">
+                            <h2 className="truncate text-[15px] font-bold leading-tight tracking-normal text-primary-text">
                               {displayName ?? handleDisplay}
                             </h2>
                             {displayName ? (
-                              <p className="mt-0.5 truncate text-sm font-normal leading-snug text-secondary-text">
+                              <p className="mt-0.5 truncate text-[13px] font-normal leading-snug text-secondary-text">
                                 {handleDisplay}
                               </p>
                             ) : null}
                           </div>
                         </div>
 
-                        <p className="line-clamp-1 text-[13px] leading-snug text-secondary-text">
+                        <p
+                          className="min-w-0 truncate text-[13px] italic leading-snug text-secondary-text"
+                          title={summaryText}
+                        >
                           {summaryText}
                         </p>
 
-                        <div className="flex min-w-0 flex-nowrap items-center gap-2 overflow-hidden">
-                          <Badge
-                            variant="red"
-                            className="shrink-0 px-4 py-[9px] text-[13px]"
-                          >
-                            Project
-                          </Badge>
-                          {visibleSegmentPills.map((pill) => (
-                            <span
-                              key={pill}
-                              className="inline-flex w-fit shrink-0 items-center whitespace-nowrap rounded-full bg-blue-bg px-3 py-1 text-[12px] font-medium text-blue dark:bg-blue-500/15 dark:text-blue-400"
-                            >
-                              {pill}
-                            </span>
-                          ))}
-                          {hiddenSegmentCount > 0 ? (
-                            <span className="inline-flex shrink-0 items-center rounded-full border border-subtle-border bg-secondary-bg px-3 py-1 text-[12px] font-medium text-secondary-text">
-                              +{hiddenSegmentCount}
-                            </span>
-                          ) : null}
-                        </div>
+                        <HostSegmentPillsRow pills={segmentPills} />
 
-                        <div className="rounded-2xl border border-subtle-border bg-secondary-bg/70 p-4 dark:bg-secondary-bg/40">
-                          <p className="text-xs font-semibold uppercase tracking-[0.08em] text-tertiary-text">
-                            Rewards distributed
-                          </p>
-                          <div className="mt-3 flex flex-wrap items-baseline gap-x-1">
+                        <div className="flex flex-col gap-2">
+                          <div className="flex flex-wrap items-baseline gap-x-1 gap-y-0.5">
                             <span
                               className={cn(
-                                "font-heading text-[1.75rem] font-medium leading-none tracking-[-0.03em]",
+                                "text-[1.5rem] font-bold leading-none tracking-tight",
                                 rewardSnapshot.isLowRemaining
                                   ? "text-red"
                                   : "text-primary-text",
@@ -348,40 +454,51 @@ export default function HomePage() {
                             </span>
                             <span
                               className={cn(
-                                "text-base font-normal leading-none text-secondary-text",
-                                rewardSnapshot.isLowRemaining ? "text-red" : undefined,
+                                "text-base font-normal leading-none",
+                                rewardSnapshot.isLowRemaining
+                                  ? "text-red/60"
+                                  : "text-tertiary-text dark:text-secondary-text",
                               )}
                             >
-                              {" "}
-                              / {formatUsd(rewardSnapshot.rewardTarget)}
+                              /
+                            </span>
+                            <span
+                              className={cn(
+                                "text-base font-medium leading-none tracking-tight",
+                                rewardSnapshot.isLowRemaining
+                                  ? "text-red/60"
+                                  : "text-tertiary-text dark:text-secondary-text",
+                              )}
+                            >
+                              {formatUsd(rewardSnapshot.rewardTarget)}
                             </span>
                           </div>
                           <div
-                            className="mt-3 w-full overflow-hidden rounded-full bg-primary-text/10 dark:bg-white/15"
+                            className="h-1 w-full overflow-hidden rounded-full bg-[#f0f0f2] dark:bg-white/[0.08]"
                             role="progressbar"
                             aria-valuemin={0}
                             aria-valuemax={100}
                             aria-valuenow={Math.round(rewardProgressPct)}
                           >
                             <div
-                              className="h-[3px] rounded-full bg-primary-text transition-[width] duration-300 dark:bg-white"
+                              className="h-full rounded-full bg-red transition-[width] duration-500 dark:bg-red"
                               style={{ width: `${rewardProgressPct}%` }}
                             />
                           </div>
-                          <p className="mt-3 text-sm text-secondary-text">
-                            {peopleContacted.toLocaleString()} of{" "}
+                          <p className="text-[12px] leading-snug text-secondary-text">
+                            {peopleContacted.toLocaleString()} out of{" "}
                             {peopleTarget.toLocaleString()} people contacted
                           </p>
                         </div>
 
-                        <div className="mt-auto flex items-center justify-between gap-4 border-t border-subtle-border pt-4">
-                          <span className="flex items-center gap-2 text-[13px] font-medium text-primary-text">
-                            <Users className="h-[15px] w-[15px] shrink-0 text-secondary-text" />
+                        <div className="mt-auto flex items-center justify-between gap-3 border-t border-subtle-border pt-3">
+                          <span className="flex items-center gap-1.5 text-[13px] font-medium text-secondary-text">
+                            <Users className="h-[14px] w-[14px] shrink-0" />
                             {host.total_participants.toLocaleString()} participants
                           </span>
-                          <span className="inline-flex items-center gap-1.5 text-[13px] font-medium text-primary-text opacity-0 transition-[opacity,transform] duration-200 group-hover:translate-x-0.5 group-hover:opacity-100 group-focus-within:translate-x-0.5 group-focus-within:opacity-100">
+                          <span className="inline-flex items-center gap-1 text-[13px] font-medium text-primary-text opacity-0 transition-[opacity,transform] duration-200 group-hover:translate-x-0.5 group-hover:opacity-100 group-focus-within:translate-x-0.5 group-focus-within:opacity-100">
                             Open ICP coverage
-                            <ArrowUpRight className="h-[15px] w-[15px] shrink-0" />
+                            <ArrowUpRight className="h-[14px] w-[14px] shrink-0" />
                           </span>
                         </div>
                       </div>

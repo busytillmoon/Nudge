@@ -2083,6 +2083,14 @@
       "description": "Home host cards show a red medium-weight time-remaining label in a pill on a right-aligned row above the title, stable per host and shorter when the modeled pool is low."
     },
     {
+      "id": "home-page-host-card-bio-one-line-ellipsis",
+      "addedOn": "2026-04-04",
+      "file": "tests/app/home.page.dom.test.tsx",
+      "layer": "page-smoke",
+      "area": "home",
+      "description": "Home host cards show profile bio on a single line with ellipsis overflow and a title attribute carrying the full string."
+    },
+    {
       "id": "project-handle-stacked-coverage-sections",
       "addedOn": "2026-04-04",
       "file": "tests/app/project-handle.page.dom.test.tsx",

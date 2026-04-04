@@ -96,37 +96,33 @@ describe("HomePage", () => {
       "https://example.com/dopamyn.png",
     );
     expect(dopamynCard).not.toBeNull();
+    const dopamynPillsVisible = dopamynCard!.querySelector(
+      '[data-slot="host-segment-pills-visible"]',
+    );
+    expect(dopamynPillsVisible).not.toBeNull();
     expect(
-      within(dopamynCard as HTMLElement).getByText("Project", { exact: true }),
+      within(dopamynPillsVisible as HTMLElement).getByText("Web3 growth teams"),
     ).toBeInTheDocument();
     expect(
-      within(dopamynCard as HTMLElement).getByText("Web3 growth teams"),
+      within(dopamynPillsVisible as HTMLElement).getByText("Scaled audience"),
     ).toBeInTheDocument();
     expect(
-      within(dopamynCard as HTMLElement).getByText("Scaled audience"),
-    ).toBeInTheDocument();
-    expect(
-      within(dopamynCard as HTMLElement).getByText("+1"),
+      within(dopamynPillsVisible as HTMLElement).getByText("+1"),
     ).toBeInTheDocument();
     expect(within(dopamynCard as HTMLElement).getByText("$4,200")).toBeInTheDocument();
-    expect(
-      within(dopamynCard as HTMLElement).getByText("/ $5,200"),
-    ).toBeInTheDocument();
+    expect(within(dopamynCard as HTMLElement).getByText("$5,200")).toBeInTheDocument();
     expect(
       within(dopamynCard as HTMLElement).getByText("240 participants"),
-    ).toBeInTheDocument();
-    expect(
-      within(dopamynCard as HTMLElement).getByText("Rewards distributed"),
     ).toBeInTheDocument();
     expect(
       within(dopamynCard as HTMLElement).getByText("Campaign OS for smart distribution teams."),
     ).toBeInTheDocument();
     expect(
-      within(dopamynCard as HTMLElement).getByText(/240 of 8,200 people contacted/i),
+      within(dopamynCard as HTMLElement).getByText(/240 out of 8,200 people contacted/i),
     ).toBeInTheDocument();
     const rewardBar = within(dopamynCard as HTMLElement).getByRole("progressbar");
     const rewardBarFill = Array.from(rewardBar.children).find((el) =>
-      (el as HTMLElement).className.includes("h-[3px]"),
+      (el as HTMLElement).className.includes("h-full"),
     );
     expect(rewardBarFill).toBeTruthy();
     expect(
@@ -149,17 +145,34 @@ describe("HomePage", () => {
     expect(builderCard).not.toBeNull();
 
     const dopamynDistributed = within(dopamynCard as HTMLElement).getByText("$4,200");
-    const dopamynTarget = within(dopamynCard as HTMLElement).getByText("/ $5,200");
+    const dopamynTarget = within(dopamynCard as HTMLElement).getByText("$5,200");
     expect(dopamynDistributed).toHaveClass("text-red");
     expect(dopamynTarget).toHaveClass("text-red");
 
     const builderDistributed = within(builderCard as HTMLElement).getByText("$2,800");
-    const builderTarget = within(builderCard as HTMLElement).getByText("/ $3,800");
+    const builderTarget = within(builderCard as HTMLElement).getByText("$3,800");
     expect(builderDistributed).not.toHaveClass("text-red");
     expect(builderTarget).not.toHaveClass("text-red");
   });
 
-  it("[home-page-host-card-urgency-time-remaining] shows a semibold red time-remaining label in a right-aligned pill row above the project title", async () => {
+  it("[home-page-host-card-bio-one-line-ellipsis] keeps host bio on one line with truncation and a native title for full text", async () => {
+    render(React.createElement(HomePage));
+
+    const dopamynHeading = await screen.findByRole("heading", { name: "Dopamyn" });
+    const dopamynCard = dopamynHeading.closest("a");
+    expect(dopamynCard).not.toBeNull();
+
+    const bio = within(dopamynCard as HTMLElement).getByText(
+      "Campaign OS for smart distribution teams.",
+    );
+    expect(bio).toHaveClass("truncate", "min-w-0");
+    expect(bio).toHaveAttribute(
+      "title",
+      "Campaign OS for smart distribution teams.",
+    );
+  });
+
+  it("[home-page-host-card-urgency-time-remaining] shows a medium-weight red time-remaining label right-aligned on its own row above the profile", async () => {
     render(React.createElement(HomePage));
 
     const dopamynHeading = await screen.findByRole("heading", { name: "Dopamyn" });
@@ -170,11 +183,13 @@ describe("HomePage", () => {
     expect(dopamynCard).not.toBeNull();
     expect(builderCard).not.toBeNull();
 
-    const dopamynUrgency = within(dopamynCard as HTMLElement).getByText("22h remaining");
-    expect(dopamynUrgency).toHaveClass("text-[13px]", "font-semibold", "text-red");
+    const dopamynUrgency = within(dopamynCard as HTMLElement).getByText("22 hours remaining");
+    expect(dopamynUrgency).toHaveClass("text-[12px]", "font-medium", "text-red");
 
-    const builderUrgency = within(builderCard as HTMLElement).getByText("2d 7h remaining");
-    expect(builderUrgency).toHaveClass("text-[13px]", "font-semibold", "text-red");
+    const builderUrgency = within(builderCard as HTMLElement).getByText(
+      "2 days 7 hours remaining",
+    );
+    expect(builderUrgency).toHaveClass("text-[12px]", "font-medium", "text-red");
   });
 
   it("[home-page-host-card-links-to-project-icp-report] links each host card to the matching project icp coverage route", async () => {

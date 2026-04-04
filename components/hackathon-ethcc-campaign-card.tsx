@@ -50,8 +50,6 @@ const DEMO_ROWS: EthccContributionRow[] = [
   },
 ];
 
-const dmAllClass =
-  "rounded-full bg-[#111827] px-4 py-2 font-body text-[10px] font-bold uppercase tracking-wide text-white dark:bg-[#f3f1ee] dark:text-[#111827]";
 
 export type EthccCampaignCardProps = {
   className?: string;
@@ -111,39 +109,39 @@ export function EthccCampaignCard({
   return (
     <article
       className={cn(
-        "w-full max-w-[380px] rounded-[24px] border border-[#e5e7eb] bg-white p-6 shadow-[0_12px_40px_rgba(15,23,42,0.08)] dark:border-white/[0.1] dark:bg-[#1b1d22] dark:shadow-[0_22px_44px_rgba(0,0,0,0.45)]",
+        "flex w-full max-w-[380px] flex-col overflow-hidden rounded-[24px] border border-card-border/70 bg-white px-5 py-5 transition-all duration-200 dark:border-[rgba(146,164,187,0.14)] dark:bg-[#1c1f26] hover:-translate-y-px hover:shadow-[0_14px_36px_rgba(15,23,42,0.10)] dark:hover:shadow-[0_14px_36px_rgba(0,0,0,0.35)]",
         linkWrapped && "max-w-none",
         className,
       )}
     >
-      <div className="flex items-center justify-between gap-3">
-        <span className="max-w-[min(100%,11rem)] truncate rounded-full bg-[#f3f4f6] px-2.5 py-1 font-body text-[11px] font-medium text-[#4b5563] dark:bg-white/[0.08] dark:text-[#b4b0bc]">
+      {/* Top row: category tag + countdown */}
+      <div className="flex shrink-0 items-center justify-between gap-2">
+        <span className="inline-flex h-6 items-center rounded-full bg-[#f4f4f6] px-2.5 font-body text-[12px] font-semibold text-secondary-text dark:bg-white/[0.10] dark:text-white/60">
           {categoryTag}
         </span>
         <span
           className={cn(
-            "shrink-0 font-body text-[12px] font-semibold tabular-nums",
-            topRightUrgent
-              ? "text-[#ef4444]"
-              : "text-[#6b7280] dark:text-[#9c98a4]",
+            "shrink-0 font-body text-[12px] font-medium tabular-nums",
+            topRightUrgent ? "text-red" : "text-secondary-text dark:text-white/50",
           )}
         >
           {topRightLabel}
         </span>
       </div>
 
-      <div className="mt-5 flex gap-3">
+      {/* Identity: avatar + name + handle */}
+      <div className="mt-3 flex items-center gap-3">
         {profileImageUrl ? (
           <img
             src={profileImageUrl}
             alt={profileImageAlt ?? ""}
-            className="h-12 w-12 shrink-0 rounded-full border border-black/10 object-cover dark:border-white/10"
+            className="h-10 w-10 shrink-0 rounded-2xl border border-black/10 object-cover dark:border-white/10"
             loading="lazy"
           />
         ) : (
           <div
             className={cn(
-              "flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-[14px] font-semibold",
+              "flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl text-[12px] font-bold text-white",
               identityAvatarClassName,
             )}
             aria-hidden
@@ -151,26 +149,31 @@ export function EthccCampaignCard({
             {initials}
           </div>
         )}
-        <div className="min-w-0 text-left">
-          <h2 className="truncate font-body text-[16px] font-bold tracking-[-0.02em] text-black dark:text-[#f3f1ee]">
+        <div className="min-w-0">
+          <p className="truncate font-body text-[14px] font-medium leading-tight tracking-normal text-primary-text dark:text-white">
             {title}
-          </h2>
-          <p className="mt-0.5 truncate font-body text-[13px] text-[#6b7280] dark:text-[#9c98a4]">
+          </p>
+          <p className="font-body text-[12px] text-secondary-text dark:text-white/50">
             {handleLine}
           </p>
         </div>
       </div>
 
-      <div className="mt-6 text-left">
-        <p className="font-body text-[24px] font-bold tracking-[-0.03em] text-black dark:text-[#f3f1ee]">
-          {formattedRaised}
-          <span className="text-[16px] font-medium text-[#6b7280] dark:text-[#9c98a4]">
-            {" "}
-            / {formattedGoal}
+      {/* Funding progress */}
+      <div className="mt-3">
+        <div className="flex items-baseline gap-1">
+          <span className="font-body text-[24px] font-bold tabular-nums leading-none tracking-tight text-primary-text dark:text-white">
+            {formattedRaised}
           </span>
-        </p>
+          <span className="font-body text-base font-normal leading-none text-tertiary-text dark:text-white/45">
+            /
+          </span>
+          <span className="font-body text-base font-medium leading-none tracking-tight text-tertiary-text dark:text-white/45">
+            {formattedGoal}
+          </span>
+        </div>
         <div
-          className="mt-3 h-2 w-full overflow-hidden rounded-full bg-[#e5e7eb] dark:bg-white/[0.12]"
+          className="mt-2.5 h-1 w-full overflow-hidden rounded-full bg-[#f0f0f2] dark:bg-white/[0.08]"
           role="progressbar"
           aria-valuenow={pct}
           aria-valuemin={0}
@@ -178,76 +181,91 @@ export function EthccCampaignCard({
           aria-label="Campaign funding progress"
         >
           <div
-            className="h-full min-h-[8px] rounded-full bg-black dark:bg-[#f3f1ee]"
+            className="h-full rounded-full bg-red transition-all duration-500 dark:bg-red"
             style={{ width: `${pct}%` }}
           />
         </div>
       </div>
 
-      <div className="mt-5 flex items-center justify-between gap-3">
-        <p className="min-w-0 font-body text-[13px] leading-snug">
-          <span className="font-semibold text-[#10b981]">{formattedClaimable}</span>
-          <span className="text-[#6b7280] dark:text-[#9c98a4]">
-            {" "}
-            available to claim
-          </span>
-        </p>
-        {linkWrapped ? (
-          <span className={cn(dmAllClass, "shrink-0")} aria-hidden>
-            DM All
-          </span>
-        ) : (
-          <button type="button" className={cn(dmAllClass, "shrink-0")}>
-            DM All
-          </button>
-        )}
-      </div>
-
-      <div className="mt-4 space-y-2">
-        {rows.map((row, i) => (
-          <div
-            key={i}
-            className="flex items-center gap-2.5 rounded-xl bg-[#f9fafb] px-3 py-2.5 dark:bg-white/[0.06]"
-          >
-            <span
-              className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#9ca3af]"
-              aria-hidden
-            />
-            {row.kind === "profile" ? (
-              <>
-                <div
-                  className={cn(
-                    "flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[10px] font-bold",
-                    row.rowAvatar.className,
-                  )}
-                  aria-hidden
-                >
-                  {row.rowAvatar.initials}
-                </div>
-                <div className="min-w-0 flex-1 text-left">
-                  <p className="truncate font-body text-[12px] font-bold text-black dark:text-[#f3f1ee]">
-                    {row.name}
-                  </p>
-                  <p className="truncate font-body text-[11px] text-[#6b7280] dark:text-[#9c98a4]">
-                    {row.subtitle}
-                  </p>
-                </div>
-              </>
-            ) : (
-              <div className="min-w-0 flex-1 text-left">
-                <p className="font-body text-[11px] italic leading-snug text-[#6b7280] dark:text-[#9c98a4]">
-                  &ldquo;{row.quote}&rdquo;
-                </p>
-              </div>
-            )}
-            <span className="shrink-0 font-body text-[11px] tabular-nums text-[#9ca3af]">
-              {row.bonusLabel}
-            </span>
-            <span className="shrink-0 font-body text-[12px] font-bold tabular-nums text-[#10b981]">
-              {row.amount}
-            </span>
+      {/* Claim + task rows */}
+      <div className="mt-3 space-y-3">
+        {/* Claimable + DM All */}
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <div className="min-w-0">
+            <p className="inline-flex min-w-0 max-w-full flex-nowrap items-baseline gap-x-1.5 font-body text-[14px] leading-tight">
+              <span className="shrink-0 font-semibold tabular-nums tracking-tight text-green">
+                {formattedClaimable}
+              </span>
+              <span className="min-w-0 font-medium text-tertiary-text dark:text-white/45">
+                available to claim
+              </span>
+            </p>
           </div>
-        ))}
+          {linkWrapped ? (
+            <span
+              className="inline-flex h-6 shrink-0 items-center rounded-full border-0 bg-transparent px-3 font-body text-[12px] font-semibold text-tertiary-text shadow-none dark:text-white/50"
+              aria-hidden
+            >
+              DM All
+            </span>
+          ) : (
+            <button
+              type="button"
+              className="inline-flex h-6 shrink-0 items-center rounded-full border-0 bg-transparent px-3 font-body text-[12px] font-semibold text-tertiary-text shadow-none transition-colors hover:text-red dark:text-white/50 dark:hover:text-red"
+            >
+              DM All
+            </button>
+          )}
+        </div>
+
+        {/* Activity rows */}
+        <div className="space-y-2">
+          {rows.map((row, i) => (
+            <div
+              key={i}
+              className="group/taskrow flex items-center justify-between gap-3 rounded-2xl bg-[#f7f7f8] px-3 py-2.5 dark:bg-white/[0.05]"
+            >
+              <div className="flex min-w-0 flex-1 items-start gap-2">
+                {row.kind === "profile" ? (
+                  <div className="flex min-w-0 flex-1 gap-2.5">
+                    <div
+                      className={cn(
+                        "flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[9px] font-bold text-white",
+                        row.rowAvatar.className,
+                      )}
+                      aria-hidden
+                    >
+                      {row.rowAvatar.initials}
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <p className="truncate font-body text-[13px] font-medium leading-tight text-primary-text dark:text-white">
+                        {row.name}
+                      </p>
+                      <p className="truncate font-body text-[11px] text-secondary-text dark:text-white/50">
+                        {row.subtitle}
+                      </p>
+                    </div>
+                  </div>
+                ) : (
+                  <p className="min-w-0 flex-1 truncate font-body text-[13px] font-medium italic leading-tight text-secondary-text dark:text-white/50">
+                    &ldquo;{row.quote}&rdquo;
+                  </p>
+                )}
+              </div>
+              <span className="shrink-0 font-body text-[13px] font-medium tabular-nums text-tertiary-text transition-colors duration-150 dark:text-white/45 group-hover/taskrow:text-red">
+                {row.bonusLabel}
+              </span>
+              <div className="flex shrink-0 items-center gap-2">
+                <button
+                  type="button"
+                  className="inline-flex h-6 items-center justify-center rounded-full border-0 bg-transparent px-3 font-body text-[12px] font-semibold text-tertiary-text shadow-none transition-colors duration-150 hover:text-red dark:text-white/50 dark:hover:text-red max-md:opacity-100 md:opacity-0 md:group-hover/taskrow:opacity-100 md:group-focus-within/taskrow:opacity-100 md:pointer-events-none md:group-hover/taskrow:pointer-events-auto md:group-focus-within/taskrow:pointer-events-auto"
+                >
+                  {row.kind === "profile" ? "DM" : "Reply"}
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
     </article>
   );

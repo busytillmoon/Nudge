@@ -34,12 +34,12 @@ function IcpFunnelBarRow({
   const w = Math.min(100, Math.max(2, barWidthPct));
   return (
     <div className="contents">
-      <span className="text-sm font-medium text-primary-text">{label}</span>
-      <span className="tabular-nums text-sm font-semibold text-primary-text text-right">
+      <span className="text-sm font-medium text-primary-text leading-none">{label}</span>
+      <span className="tabular-nums text-sm font-semibold text-primary-text text-right leading-none">
         {formatFull(value)}
       </span>
       <div className="col-span-2 mt-1.5">
-        <div className="h-2 w-full overflow-hidden rounded-full bg-secondary-bg">
+        <div className="h-1.5 w-full overflow-hidden rounded-full bg-secondary-bg">
           {!trackOnly && barClassName ? (
             <div
               className={cn("h-full min-w-[2px] rounded-full", barClassName)}
@@ -92,31 +92,35 @@ export function IcpCoverageSummaryCardWithCta({
         role="region"
         aria-label={summaryAria}
       >
-        <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-3 gap-y-6 items-start">
-          <div className="contents">
-            <div className="min-w-0">
-              <p className="text-xs font-medium text-tertiary-text">Warm ICP accounts</p>
-              <p className="mt-2 text-sm leading-snug text-secondary-text">
-                {icpFollowerPctLabel}% of the current follower base matches the ICP.
+        <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-4 items-start">
+          {/* Top summary rows */}
+          <div className="col-span-2 grid grid-cols-subgrid gap-x-4 gap-y-5">
+            <div className="contents">
+              <div className="min-w-0">
+                <p className="text-xs font-medium text-tertiary-text">Warm ICP accounts</p>
+                <p className="mt-1.5 text-sm leading-snug text-secondary-text">
+                  {icpFollowerPctLabel}% of the current follower base matches the ICP.
+                </p>
+              </div>
+              <p className="font-seasonMix text-3xl font-medium tabular-nums tracking-tight text-primary-text text-right leading-none pt-0.5">
+                {formatFull(warm)}
               </p>
             </div>
-            <p className="font-seasonMix text-3xl font-medium tabular-nums tracking-tight text-primary-text text-right leading-none">
-              {formatFull(warm)}
-            </p>
-          </div>
-          <div className="contents">
-            <div className="min-w-0">
-              <p className="text-xs font-medium text-tertiary-text">Untouched ICP gap</p>
-              <p className="mt-2 text-sm leading-snug text-secondary-text">
-                Accounts still outside your current reach.
+            <div className="contents">
+              <div className="min-w-0">
+                <p className="text-xs font-medium text-tertiary-text">Untouched ICP gap</p>
+                <p className="mt-1.5 text-sm leading-snug text-secondary-text">
+                  Accounts still outside your current reach.
+                </p>
+              </div>
+              <p className="font-seasonMix text-3xl font-medium tabular-nums tracking-tight text-primary-text text-right leading-none pt-0.5">
+                {formatFull(untouchedGap)}
               </p>
             </div>
-            <p className="font-seasonMix text-3xl font-medium tabular-nums tracking-tight text-primary-text text-right leading-none">
-              {formatFull(untouchedGap)}
-            </p>
           </div>
 
-          <div className="col-span-2 mt-8 grid grid-cols-subgrid items-baseline gap-x-3 gap-y-5 border-t border-subtle-border pt-6">
+          {/* Funnel rows */}
+          <div className="col-span-2 grid grid-cols-subgrid gap-x-4 gap-y-4 border-t border-subtle-border pt-5 mt-5">
             <IcpFunnelBarRow label="Warm" value={warm} barWidthPct={0} trackOnly />
             <IcpFunnelBarRow
               label="Contacted"
