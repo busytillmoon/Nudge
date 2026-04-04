@@ -1,5 +1,5 @@
-import { IcpCoveragePage } from "@/features/profile-reports/components/IcpCoveragePage";
+import { TargetUsersPageClient } from "@/features/profile-reports/components/TargetUsersPageClient";
 
 export default function TargetUsersPage() {
-  return <IcpCoveragePage />;
+  return <TargetUsersPageClient />;
 }
