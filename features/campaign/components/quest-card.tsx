@@ -11,14 +11,17 @@ import {
 import { useIsMobile } from "@/hooks/use-mobile";
 import { Quest, QuestDetails } from "@/lib/types";
 import {
+  Clock,
   Link2,
   Trophy,
   Users,
+  MessageSquareIcon,
 } from "@/components/icons";
 import { useState } from "react";
 import { useGradientFromImage } from "@/hooks/useDominantColor";
-import { usdChainIcon, truncateText } from "@/lib/helper";
+import { chainIcon, usdChainIcon, truncateText } from "@/lib/helper";
 import { QuestTypeBadge } from "@/features/campaign/components/quest-type-badge";
+import { normalizeCampaignAddons } from "@/features/campaign/create/addons-rules";
 
 interface QuestCardProps {
   quest: Quest | QuestDetails;
@@ -103,73 +106,75 @@ export const QuestCard = ({
 
   const primaryTask =
     quest.tasks && quest.tasks.length > 0 ? quest.tasks[0] : null;
+  const hasDmServiceAddon =
+    quest.has_dm_service_addon ??
+    normalizeCampaignAddons(quest.addons).dm_service;
+
   const isAllowed = true;
 
   return (
     <div
       key={quest.id}
-      className={`p-4 transition-all duration-200 relative overflow-hidden border border-card-border rounded-[20px] bg-secondary-bg dark:[background:var(--quest-gradient)] ${
-        isFullWidth ? "w-full" : ""
-      }
-               ${
-                 quest.start_date && !hasQuestStarted(quest.start_date)
-                   ? "opacity-70 cursor-not-allowed"
-                   : verifyingQuestId === quest.id
-                   ? "opacity-70 cursor-wait"
-                   : isAllowed
-                   ? "opacity-100 cursor-pointer"
-                   : "opacity-100 cursor-pointer"
-               }`}
+      className={`p-4 transition-all duration-200 relative overflow-hidden border border-card-border rounded-[20px] bg-secondary-bg dark:[background:var(--quest-gradient)] ${isFullWidth ? "w-full" : ""
+        }
+               ${quest.start_date && !hasQuestStarted(quest.start_date)
+          ? "opacity-70 cursor-not-allowed"
+          : verifyingQuestId === quest.id
+            ? "opacity-70 cursor-wait"
+            : isAllowed
+              ? "opacity-100 cursor-pointer"
+              : "opacity-100 cursor-pointer"
+        }`}
       style={
         {
           "--quest-gradient": gradientBg,
         } as React.CSSProperties
       }
-      // style={{
-      //   background: profileColors[quest.id]
-      //     ? (() => {
-      //         // Create a lighter, more vibrant version of the dominant color
-      //         const hex = profileColors[quest.id];
-      //         const rgb = parseInt(hex.slice(1), 16);
-      //         const r = (rgb >> 16) & 255;
-      //         const g = (rgb >> 8) & 255;
-      //         const b = rgb & 255;
+    // style={{
+    //   background: profileColors[quest.id]
+    //     ? (() => {
+    //         // Create a lighter, more vibrant version of the dominant color
+    //         const hex = profileColors[quest.id];
+    //         const rgb = parseInt(hex.slice(1), 16);
+    //         const r = (rgb >> 16) & 255;
+    //         const g = (rgb >> 8) & 255;
+    //         const b = rgb & 255;
 
-      //         // Calculate brightness and create lighter variant for darker colors
-      //         const brightness = (r + g + b) / 3;
-      //         const isDarkColor = brightness < 100;
+    //         // Calculate brightness and create lighter variant for darker colors
+    //         const brightness = (r + g + b) / 3;
+    //         const isDarkColor = brightness < 100;
 
-      //         if (isDarkColor) {
-      //           // For dark colors, create a lighter, more vibrant version
-      //           const lightenFactor = 1.8;
-      //           const lightR = Math.min(
-      //             255,
-      //             Math.round(r * lightenFactor)
-      //           );
-      //           const lightG = Math.min(
-      //             255,
-      //             Math.round(g * lightenFactor)
-      //           );
-      //           const lightB = Math.min(
-      //             255,
-      //             Math.round(b * lightenFactor)
-      //           );
-      //           const lightHex = `#${lightR
-      //             .toString(16)
-      //             .padStart(2, "0")}${lightG
-      //             .toString(16)
-      //             .padStart(2, "0")}${lightB
-      //             .toString(16)
-      //             .padStart(2, "0")}`;
+    //         if (isDarkColor) {
+    //           // For dark colors, create a lighter, more vibrant version
+    //           const lightenFactor = 1.8;
+    //           const lightR = Math.min(
+    //             255,
+    //             Math.round(r * lightenFactor)
+    //           );
+    //           const lightG = Math.min(
+    //             255,
+    //             Math.round(g * lightenFactor)
+    //           );
+    //           const lightB = Math.min(
+    //             255,
+    //             Math.round(b * lightenFactor)
+    //           );
+    //           const lightHex = `#${lightR
+    //             .toString(16)
+    //             .padStart(2, "0")}${lightG
+    //             .toString(16)
+    //             .padStart(2, "0")}${lightB
+    //             .toString(16)
+    //             .padStart(2, "0")}`;
 
-      //           return `radial-gradient(ellipse at center top, ${lightHex}70 0%, ${lightHex}50 25%, ${lightHex}30 40%, ${hex}20 70%, transparent 85%)`;
-      //         } else {
-      //           // For bright colors, use original color
-      //           return `radial-gradient(ellipse at center top, ${hex}30 0%, ${hex}20 25%, ${hex}15 50%, transparent 80%)`;
-      //         }
-      //       })()
-      //     : "transparent",
-      // }}
+    //           return `radial-gradient(ellipse at center top, ${lightHex}70 0%, ${lightHex}50 25%, ${lightHex}30 40%, ${hex}20 70%, transparent 85%)`;
+    //         } else {
+    //           // For bright colors, use original color
+    //           return `radial-gradient(ellipse at center top, ${hex}30 0%, ${hex}20 25%, ${hex}15 50%, transparent 80%)`;
+    //         }
+    //       })()
+    //     : "transparent",
+    // }}
     >
       {/* Top Section - Reward Amount and Action Button */}
       <div className="mb-4 flex items-start justify-between gap-2">
@@ -191,6 +196,25 @@ export const QuestCard = ({
             </span>
           </div>
           <QuestTypeBadge quest={quest} />
+          {hasDmServiceAddon && (
+            <div
+              className="nded-full flex items-center"
+              title="DM service add-on enabled"
+            >
+              <MessageSquareIcon className="w-4 h-4 text-red" />
+              {/* <span className="text-primary-text text-xs font-medium">DM</span> */}
+            </div>
+          )}
+          {quest.chain && (
+            <img
+              src={chainIcon(quest.chain)}
+              alt={quest.chain}
+              className="w-4 h-4 object-contain rounded-full"
+              onError={(e) => {
+                e.currentTarget.style.display = "none";
+              }}
+            />
+          )}
         </div>
         <div className="flex shrink-0 items-center gap-2">
           {onShareLink && (
@@ -214,8 +238,10 @@ export const QuestCard = ({
             }}
             variant="secondary"
             size="xs"
+          // className="text-secondary-text border-primary-border hover:bg-tertiary-bg hover:text-primary-text"
           >
-            <span>Select</span>
+            <span className="sm:hidden">Rules</span>
+            <span className="hidden sm:inline">Participation Rules</span>
           </Button>
         </div>
       </div>
@@ -257,8 +283,52 @@ export const QuestCard = ({
                 {quest.total_participants || 0} Participants
               </span>
             </div>
+            {!isMobile && quest.start_date && quest.end_date && (
+              <div className=" flex items-center gap-2 text-sm">
+                <Clock className="w-4 h-4 text-secondary-text" />
+                <span className="text-secondary-text">
+                  <span className=" text-secondary-text">
+                    {formatTime24Hour(new Date(quest.start_date))}
+                  </span>{" "}
+                  <span className="text-tertiary-text">
+                    {formatDateWithOrdinal(new Date(quest.start_date))}
+                  </span>{" "}
+                  <span className=" text-secondary-text">-</span>{" "}
+                  <span className=" text-secondary-text">
+                    {formatTime24Hour(new Date(quest.end_date))}
+                  </span>{" "}
+                  <span className="text-tertiary-text">
+                    {formatDateWithOrdinal(new Date(quest.end_date))}
+                  </span>
+                </span>
+              </div>
+            )}
           </div>
+          {/* <div className="flex items-center gap-2">
+                    <Clock className="w-4 h-4 text-gray-400" />
+                    <span className="text-gray-400 text-sm">{timeInfo}</span>
+                    </div> */}
         </div>
+        {isMobile && quest.start_date && quest.end_date && (
+          <div className=" flex items-center gap-2 text-sm">
+            <Clock className="w-4 h-4 text-secondary-text" />
+            <span className="text-secondary-text">
+              <span className=" text-secondary-text">
+                {formatTime24Hour(new Date(quest.start_date))}
+              </span>{" "}
+              <span className="text-tertiary-text">
+                {formatDateWithOrdinal(new Date(quest.start_date))}
+              </span>{" "}
+              <span className=" text-secondary-text">-</span>{" "}
+              <span className=" text-secondary-text">
+                {formatTime24Hour(new Date(quest.end_date))}
+              </span>{" "}
+              <span className="text-tertiary-text">
+                {formatDateWithOrdinal(new Date(quest.end_date))}
+              </span>
+            </span>
+          </div>
+        )}
 
         {/* Profile Image in Bottom Right */}
         <div className="absolute -bottom-8 -right-8">
