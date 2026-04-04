@@ -396,9 +396,9 @@ export default function HomePage() {
                     <Link
                       key={host.project_handle}
                       href={`/project/${encodeURIComponent(host.project_handle)}`}
-                      className="group relative flex h-full flex-col overflow-hidden rounded-[28px] border border-black/[0.06] bg-gradient-to-br from-white via-white to-[#f4f6fa] px-6 py-5 shadow-[0_2px_8px_rgba(15,23,42,0.04),0_8px_28px_rgba(15,23,42,0.06)] transition-all duration-250 hover:-translate-y-1 hover:border-black/[0.10] hover:shadow-[0_8px_36px_rgba(15,23,42,0.12)] dark:border-white/[0.07] dark:bg-none dark:bg-[rgba(21,24,30,0.96)] dark:[background-image:linear-gradient(135deg,rgba(30,34,42,0.98),rgba(18,21,27,0.96))] dark:hover:shadow-[0_8px_36px_rgba(0,0,0,0.44)]"
+                      className="group relative flex h-full flex-col overflow-hidden rounded-[28px] border border-black/[0.06] bg-gradient-to-br from-white via-white to-[#f4f6fa] px-6 py-6 shadow-[0_2px_8px_rgba(15,23,42,0.04),0_8px_28px_rgba(15,23,42,0.06)] transition-all duration-250 hover:-translate-y-1 hover:border-black/[0.10] hover:shadow-[0_8px_36px_rgba(15,23,42,0.12)] dark:border-white/[0.07] dark:bg-none dark:bg-[rgba(21,24,30,0.96)] dark:[background-image:linear-gradient(135deg,rgba(30,34,42,0.98),rgba(18,21,27,0.96))] dark:hover:shadow-[0_8px_36px_rgba(0,0,0,0.44)]"
                     >
-                      <div className="flex h-full min-h-0 flex-col gap-4">
+                      <div className="flex h-full min-h-0 flex-col gap-5">
                         {/* Header: avatar + name + urgency */}
                         <div className="flex items-center gap-3">
                           {profileImageUrl ? (
@@ -415,7 +415,7 @@ export default function HomePage() {
                           )}
 
                           <div className="min-w-0 flex-1">
-                            <h2 className="truncate text-[15px] font-bold leading-tight tracking-[-0.01em] text-primary-text">
+                            <h2 className="truncate text-[15px] font-semibold leading-tight tracking-[-0.01em] text-primary-text">
                               {displayName ?? handleDisplay}
                             </h2>
                             {displayName ? (
@@ -426,14 +426,14 @@ export default function HomePage() {
                           </div>
 
                           {urgencyLabel ? (
-                            <span className="shrink-0 rounded-full bg-red/[0.08] px-2.5 py-1.5 text-[11px] font-semibold leading-none text-red">
+                            <span className="shrink-0 rounded-full bg-red/[0.08] px-2.5 py-1.5 text-[11px] font-medium leading-none text-red">
                               {urgencyLabel}
                             </span>
                           ) : null}
                         </div>
 
                         <p
-                          className="line-clamp-1 min-w-0 text-[13px] leading-[1.45] text-secondary-text"
+                          className="line-clamp-2 min-w-0 text-[13px] leading-relaxed text-secondary-text"
                           title={summaryText}
                         >
                           {summaryText}
@@ -441,15 +441,15 @@ export default function HomePage() {
 
                         <HostSegmentPillsRow pills={segmentPills} />
 
-                        {/* Reward / budget section */}
-                        <div className="rounded-[16px] bg-black/[0.025] px-4 py-3 dark:bg-white/[0.04]">
-                          <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-tertiary-text">
+                        {/* Reward / budget section — no box */}
+                        <div className="space-y-3 border-t border-black/[0.05] pt-4 dark:border-white/[0.06]">
+                          <p className="text-[10px] font-medium uppercase tracking-[0.18em] text-tertiary-text">
                             Distributed&ensp;/&ensp;Pool
                           </p>
-                          <div className="mb-2.5 flex flex-wrap items-baseline gap-x-1 gap-y-0.5">
+                          <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
                             <span
                               className={cn(
-                                "text-[1.25rem] font-bold leading-none tracking-tight",
+                                "font-seasonMix text-[2rem] font-medium leading-none tracking-[-0.02em]",
                                 rewardSnapshot.isLowRemaining
                                   ? "text-red"
                                   : "text-primary-text",
@@ -459,17 +459,17 @@ export default function HomePage() {
                             </span>
                             <span
                               className={cn(
-                                "text-sm font-normal leading-none",
+                                "text-base font-normal leading-none",
                                 rewardSnapshot.isLowRemaining
-                                  ? "text-red/50"
-                                  : "text-tertiary-text dark:text-secondary-text",
+                                  ? "text-red/40"
+                                  : "text-tertiary-text",
                               )}
                             >
                               /
                             </span>
                             <span
                               className={cn(
-                                "text-sm font-medium leading-none tracking-tight",
+                                "font-seasonMix text-[1.1rem] font-normal leading-none tracking-tight",
                                 rewardSnapshot.isLowRemaining
                                   ? "text-red/50"
                                   : "text-tertiary-text dark:text-secondary-text",
@@ -479,7 +479,7 @@ export default function HomePage() {
                             </span>
                           </div>
                           <div
-                            className="h-[4px] w-full overflow-hidden rounded-full bg-black/[0.06] dark:bg-white/[0.08]"
+                            className="h-[3px] w-full overflow-hidden rounded-full bg-black/[0.06] dark:bg-white/[0.08]"
                             role="progressbar"
                             aria-valuemin={0}
                             aria-valuemax={100}
@@ -492,13 +492,13 @@ export default function HomePage() {
                           </div>
                         </div>
 
-                        <div className="mt-auto flex items-center justify-between gap-3">
+                        <div className="mt-auto flex items-center justify-between gap-3 pt-1">
                           <span className="flex items-center gap-1.5 text-[13px] text-secondary-text">
                             <Users className="h-[13px] w-[13px] shrink-0 text-tertiary-text" />
-                            <span className="font-semibold text-primary-text">{host.total_participants.toLocaleString()}</span>
+                            <span className="font-medium text-primary-text">{host.total_participants.toLocaleString()}</span>
                             &nbsp;participants
                           </span>
-                          <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-red/[0.08] px-3 py-1.5 text-[12px] font-semibold text-red transition-all duration-200 group-hover:bg-red group-hover:text-white">
+                          <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-red/[0.08] px-3 py-1.5 text-[12px] font-medium text-red transition-all duration-200 group-hover:bg-red group-hover:text-white">
                             View
                             <ArrowUpRight className="h-3 w-3 shrink-0" />
                           </span>
