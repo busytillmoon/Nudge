@@ -192,9 +192,7 @@ describe("Onboarding page", () => {
     expect(submittedState?.socialLinks?.website).toEqual("https://dopamyn.fun");
 
     await user.click(screen.getAllByRole("button", { name: "Continue" }).at(-1)!);
-    expect(mocks.replace.mock.calls[0]?.[0]).toEqual(
-      "/data-room/target-users?source=hackathon&handle=dopamynhq"
-    );
+    expect(mocks.replace.mock.calls[0]?.[0]).toEqual("/project/dopamynhq");
   }, 15000);
 
   it("[onboarding-page-project-icp-cache-hit-redirect] shows cached ICP coverage inline without leaving onboarding first", async () => {
