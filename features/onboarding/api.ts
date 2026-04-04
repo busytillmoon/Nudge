@@ -39,6 +39,7 @@ export interface TwitterProfile {
 }
 
 export interface SocialLinks {
+  twitter?: string;
   website?: string;
   telegram?: string;
   discord?: string;
@@ -176,7 +177,7 @@ function transformApiFormatToState(apiData: UserInfoApiResponse): Partial<Onboar
       const value = apiSocialLinks[key as keyof SocialLinks];
       if (value && typeof value === "string") {
         // Map known fields directly
-        if (["website", "telegram", "discord", "github", "youtube", "tiktok", "medium", "instagram", "linktree", "whitepaper"].includes(key)) {
+        if (["twitter", "website", "telegram", "discord", "github", "youtube", "tiktok", "medium", "instagram", "linktree", "whitepaper"].includes(key)) {
           socialLinks[key] = value;
         } else if (key.startsWith("other_link_")) {
           // Keep other_link_* fields as-is, they'll be handled by the UI
@@ -307,6 +308,7 @@ function transformStateToApiFormat(state: OnboardingState): UserInfoApiPayload {
     const socialLinksData = state.socialLinks; // Store in local variable for type narrowing
 
     // Map common social link fields
+    if (socialLinksData.twitter) socialLinks.twitter = socialLinksData.twitter;
     if (socialLinksData.website) socialLinks.website = socialLinksData.website;
     if (socialLinksData.telegram) socialLinks.telegram = socialLinksData.telegram;
     if (socialLinksData.discord) socialLinks.discord = socialLinksData.discord;
@@ -320,7 +322,7 @@ function transformStateToApiFormat(state: OnboardingState): UserInfoApiPayload {
 
     // Map other_link_1, other_link_2, etc.
     Object.keys(socialLinksData).forEach((key) => {
-      if (!["website", "telegram", "discord", "github", "youtube", "tiktok", "medium", "instagram", "linktree", "whitepaper"].includes(key)) {
+      if (!["twitter", "website", "telegram", "discord", "github", "youtube", "tiktok", "medium", "instagram", "linktree", "whitepaper"].includes(key)) {
         // For any other links, try to map them to other_link_1, other_link_2, etc.
         const otherLinkIndex = Object.keys(socialLinks).filter(k => k.startsWith("other_link_")).length + 1;
         const otherLinkKey = `other_link_${otherLinkIndex}` as `other_link_${number}`;

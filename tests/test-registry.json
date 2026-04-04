@@ -2003,6 +2003,14 @@
       "description": "The home page keeps the List your project CTA wired to the fresh brand onboarding flow."
     },
     {
+      "id": "onboarding-page-project-details-required",
+      "addedOn": "2026-04-04",
+      "file": "tests/app/onboarding.page.dom.test.tsx",
+      "layer": "page-smoke",
+      "area": "onboarding",
+      "description": "The onboarding page blocks continue until both project fields are provided, then hands off into a chat-style Dopamyn analysis that renders ICP segments before the user continues."
+    },
+    {
       "id": "project-handle-defaults-to-icp-coverage-tab",
       "addedOn": "2026-04-04",
       "file": "tests/app/project-handle.page.dom.test.tsx",
