@@ -1,12 +1,13 @@
 "use client";
 
+import Link from "next/link";
 import { QuestsGrid } from "@/features/campaign/components/quests-grid";
 import { QuestsTable } from "@/features/campaign/components/quest-table";
 import { useUser } from "@/lib/auth/context/user-context";
 import { getClerkToken } from "@/lib/auth/clerk-token";
 import { useTwitterDatabaseSync } from "@/hooks/useTwitterDatabaseSync";
 import { Quest, QuestTask } from "@/lib/types";
-import { ChevronDown, ChevronUp, Loader2, Trophy } from "@/components/icons";
+import { ChevronDown, ChevronUp, Loader2, Plus, Trophy } from "@/components/icons";
 import { TgIcon } from "@/public/icons/TgIcon";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useMemo, useState } from "react";
@@ -353,16 +354,28 @@ export function QuestsClient() {
           size="md"
           className="mb-0"
           action={
-            <Button
-              type="button"
-              variant={"secondary"}
-              size={"sm"}
-              className="flex h-8 gap-1.5 rounded-full border border-black bg-black px-3.5 text-[13px] font-medium text-white hover:bg-black/90 hover:text-white dark:border-white dark:bg-white dark:text-black dark:hover:bg-white/90 dark:hover:text-black sm:flex-none"
-              onClick={handleOpenTelegramBot}
-            >
-              <span>Turn on notifications</span>
-              <TgIcon className="h-3.5 w-3.5 text-white dark:text-black" />
-            </Button>
+            <div className="flex items-center gap-2">
+              <Button
+                asChild
+                size="sm"
+                className="flex h-8 gap-1.5 rounded-full px-3.5 text-[13px] font-medium"
+              >
+                <Link href="/studio/campaigns/create/new">
+                  <Plus className="h-3.5 w-3.5" />
+                  Create Campaign
+                </Link>
+              </Button>
+              <Button
+                type="button"
+                variant="ghost"
+                size="sm"
+                className="hidden h-8 gap-1.5 rounded-full px-3 text-[13px] font-medium sm:flex"
+                onClick={handleOpenTelegramBot}
+              >
+                <TgIcon className="h-3.5 w-3.5" />
+                <span>Notifications</span>
+              </Button>
+            </div>
           }
         />
       </PageSection>
@@ -433,6 +446,12 @@ export function QuestsClient() {
               <p className="text-muted-foreground mb-4">
                 Get started by creating your first campaign
               </p>
+              <Button asChild>
+                <Link href="/studio/campaigns/create/new">
+                  <Plus className="h-4 w-4" />
+                  Create Campaign
+                </Link>
+              </Button>
             </div>
           )}
         </PageTableArea>

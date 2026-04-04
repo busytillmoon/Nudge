@@ -11,17 +11,14 @@ import {
 import { useIsMobile } from "@/hooks/use-mobile";
 import { Quest, QuestDetails } from "@/lib/types";
 import {
-  Clock,
   Link2,
   Trophy,
   Users,
-  MessageSquareIcon,
 } from "@/components/icons";
 import { useState } from "react";
 import { useGradientFromImage } from "@/hooks/useDominantColor";
-import { chainIcon, usdChainIcon, truncateText } from "@/lib/helper";
+import { usdChainIcon, truncateText } from "@/lib/helper";
 import { QuestTypeBadge } from "@/features/campaign/components/quest-type-badge";
-import { normalizeCampaignAddons } from "@/features/campaign/create/addons-rules";
 
 interface QuestCardProps {
   quest: Quest | QuestDetails;
@@ -106,10 +103,6 @@ export const QuestCard = ({
 
   const primaryTask =
     quest.tasks && quest.tasks.length > 0 ? quest.tasks[0] : null;
-  const hasDmServiceAddon =
-    quest.has_dm_service_addon ??
-    normalizeCampaignAddons(quest.addons).dm_service;
-
   const isAllowed = true;
 
   return (
@@ -198,25 +191,6 @@ export const QuestCard = ({
             </span>
           </div>
           <QuestTypeBadge quest={quest} />
-          {hasDmServiceAddon && (
-            <div
-              className="nded-full flex items-center"
-              title="DM service add-on enabled"
-            >
-              <MessageSquareIcon className="w-4 h-4 text-red" />
-              {/* <span className="text-primary-text text-xs font-medium">DM</span> */}
-            </div>
-          )}
-          {quest.chain && (
-            <img
-              src={chainIcon(quest.chain)}
-              alt={quest.chain}
-              className="w-4 h-4 object-contain rounded-full"
-              onError={(e) => {
-                e.currentTarget.style.display = "none";
-              }}
-            />
-          )}
         </div>
         <div className="flex shrink-0 items-center gap-2">
           {onShareLink && (
@@ -240,10 +214,8 @@ export const QuestCard = ({
             }}
             variant="secondary"
             size="xs"
-            // className="text-secondary-text border-primary-border hover:bg-tertiary-bg hover:text-primary-text"
           >
-            <span className="sm:hidden">Rules</span>
-            <span className="hidden sm:inline">Participation Rules</span>
+            <span>Select</span>
           </Button>
         </div>
       </div>
@@ -285,52 +257,8 @@ export const QuestCard = ({
                 {quest.total_participants || 0} Participants
               </span>
             </div>
-            {!isMobile && quest.start_date && quest.end_date && (
-              <div className=" flex items-center gap-2 text-sm">
-                <Clock className="w-4 h-4 text-secondary-text" />
-                <span className="text-secondary-text">
-                  <span className=" text-secondary-text">
-                    {formatTime24Hour(new Date(quest.start_date))}
-                  </span>{" "}
-                  <span className="text-tertiary-text">
-                    {formatDateWithOrdinal(new Date(quest.start_date))}
-                  </span>{" "}
-                  <span className=" text-secondary-text">-</span>{" "}
-                  <span className=" text-secondary-text">
-                    {formatTime24Hour(new Date(quest.end_date))}
-                  </span>{" "}
-                  <span className="text-tertiary-text">
-                    {formatDateWithOrdinal(new Date(quest.end_date))}
-                  </span>
-                </span>
-              </div>
-            )}
           </div>
-          {/* <div className="flex items-center gap-2">
-                    <Clock className="w-4 h-4 text-gray-400" />
-                    <span className="text-gray-400 text-sm">{timeInfo}</span>
-                    </div> */}
         </div>
-        {isMobile && quest.start_date && quest.end_date && (
-          <div className=" flex items-center gap-2 text-sm">
-            <Clock className="w-4 h-4 text-secondary-text" />
-            <span className="text-secondary-text">
-              <span className=" text-secondary-text">
-                {formatTime24Hour(new Date(quest.start_date))}
-              </span>{" "}
-              <span className="text-tertiary-text">
-                {formatDateWithOrdinal(new Date(quest.start_date))}
-              </span>{" "}
-              <span className=" text-secondary-text">-</span>{" "}
-              <span className=" text-secondary-text">
-                {formatTime24Hour(new Date(quest.end_date))}
-              </span>{" "}
-              <span className="text-tertiary-text">
-                {formatDateWithOrdinal(new Date(quest.end_date))}
-              </span>
-            </span>
-          </div>
-        )}
 
         {/* Profile Image in Bottom Right */}
         <div className="absolute -bottom-8 -right-8">

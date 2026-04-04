@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import {
   ReactNode,
   type CSSProperties,
@@ -2079,147 +2080,30 @@ export function ActionCampaignPage({ actionKind }: ActionCampaignPageProps) {
         size="md"
         className="mb-6 sm:items-center"
         action={
-          actionKind === "x_dm" ? (
-            <div className="w-full md:w-auto md:shrink-0">
-              {ownDailyLimitValue ? (
-                <div className="flex flex-col items-end gap-1 text-right">
-                  <p className="text-[13px] font-body font-medium leading-4 text-secondary-text">
-                    Remaining DMs
-                  </p>
-                  <p className="text-[16px] font-body leading-5 text-primary-text">
-                    {ownDailyLimitValue}
-                  </p>
-                </div>
-              ) : (
-                <>
-                  <div className="flex items-center justify-between gap-3 rounded-full border border-subtle-border bg-primary-card px-4 py-3 md:justify-end">
-                    <div className="min-w-0">
-                      {ownConnectionState === "checking" ? (
-                        <p className="flex items-center gap-1 text-sm text-secondary-text">
-                          <Loader2 className="h-3 w-3 animate-spin" />
-                          Checking DM quota
-                        </p>
-                      ) : (
-                        <p className="text-sm text-secondary-text">
-                          {ownConnectionWidgetMessage || "Connect your X account to send DMs."}
-                        </p>
-                      )}
-                    </div>
-                    {showOwnConnectionAction ? (
-                      <ConnectDmButton
-                        showConnectAnother={false}
-                        showStatusBadge={false}
-                        size="sm"
-                        statusOverride={{
-                          dm_connected: false,
-                          needs_reconnect: ownConnectionState === "reconnect",
-                        }}
-                        connectLabel={ownConnectionButtonLabel}
-                        reconnectLabel="Reconnect"
-                        connectedButtonLabel="Reconnect"
-                      />
-                    ) : null}
-                  </div>
-                  {ownConnectionWidgetMessage ? (
-                    <p
-                      className={`mt-2 text-xs md:text-right ${ownConnectionState === "reconnect" ? "text-red" : "text-secondary-text"
-                        }`}
-                    >
-                      {ownConnectionWidgetMessage}
-                    </p>
-                  ) : null}
-                </>
+          (actionKind === "x_dm" || actionKind === "x_reply") ? (
+            <div className="flex flex-col items-end gap-2">
+              <Button asChild size="sm" className="rounded-full">
+                <Link href="/studio/campaigns/create/new">Create Campaign</Link>
+              </Button>
+              {actionKind === "x_dm" && showOwnConnectionAction && (
+                <ConnectDmButton
+                  showConnectAnother={false}
+                  showStatusBadge={false}
+                  size="sm"
+                  statusOverride={{
+                    dm_connected: false,
+                    needs_reconnect: ownConnectionState === "reconnect",
+                  }}
+                  connectLabel={ownConnectionButtonLabel}
+                  reconnectLabel="Reconnect"
+                  connectedButtonLabel="Reconnect"
+                />
               )}
-            </div>
-          ) : actionKind === "x_reply" ? (
-            <div className="w-full md:w-auto md:shrink-0">
-              <div className="flex flex-col items-end gap-1 text-right">
-                <p className="text-[13px] font-body font-medium leading-4 text-secondary-text">
-                  Remaining replies
-                </p>
-                <p className="text-[16px] font-body leading-5 text-primary-text">8 / 12</p>
-              </div>
             </div>
           ) : null
         }
       />
 
-      {actionKind === "x_dm" && (
-        <div
-          data-testid="dm-earnings-card"
-          aria-busy={showDmEarningsSkeleton ? true : undefined}
-          className="rounded-2xl border border-subtle-border bg-floating-surface-soft-bg p-4 shadow-[0_10px_30px_rgba(25,28,29,0.05),0_2px_8px_rgba(25,28,29,0.04)] dark:shadow-[0_20px_48px_rgba(0,0,0,0.42),0_2px_10px_rgba(0,0,0,0.28),inset_0_1px_0_rgba(255,255,255,0.04)]"
-        >
-          <div className="flex items-center justify-between">
-            <p className="text-sm font-semibold text-primary-text">Your DM Earnings</p>
-            <Button
-              type="button"
-              size="sm"
-              variant="outline"
-              disabled={showDmEarningsSkeleton}
-              onClick={() => {
-                setExpandedEarningsCampaigns(new Set());
-                setIsEarningsReportOpen(true);
-              }}
-              className="h-7 rounded-full px-3 text-xs font-medium"
-            >
-              Detailed Earning Report
-            </Button>
-          </div>
-          <div className="mt-3 flex flex-wrap gap-6">
-            <div>
-              <p className="text-xs text-secondary-text">Total Earned</p>
-              {showDmEarningsSkeleton ? (
-                <Skeleton className="mt-1 h-6 w-20" />
-              ) : (
-                <p className="text-lg font-semibold text-primary-text">
-                  {formatRewardPerAction(dmEarnings?.total_earned_usd ?? 0)}
-                </p>
-              )}
-            </div>
-            <div>
-              <p className="text-xs text-secondary-text">Pending</p>
-              {showDmEarningsSkeleton ? (
-                <Skeleton className="mt-1 h-6 w-16" />
-              ) : (
-                <p
-                  className={cn(
-                    "text-lg font-semibold",
-                    (dmEarnings?.total_pending_usd ?? 0) > 0 ? "text-red" : "text-primary-text",
-                  )}
-                >
-                  {formatRewardPerAction(dmEarnings?.total_pending_usd ?? 0)}
-                </p>
-              )}
-            </div>
-            <div>
-              <p className="text-xs text-secondary-text">Claimed</p>
-              {showDmEarningsSkeleton ? (
-                <Skeleton className="mt-1 h-6 w-16" />
-              ) : (
-                <p
-                  className={cn(
-                    "text-lg font-semibold",
-                    (dmEarnings?.total_claimed_usd ?? 0) > 0 ? "text-green-600" : "text-primary-text",
-                  )}
-                >
-                  {formatRewardPerAction(dmEarnings?.total_claimed_usd ?? 0)}
-                </p>
-              )}
-            </div>
-            <div>
-              <p className="text-xs text-secondary-text">Campaigns</p>
-              {showDmEarningsSkeleton ? (
-                <Skeleton className="mt-1 h-6 w-10" />
-              ) : (
-                <p className="text-lg font-semibold text-primary-text">
-                  {dmEarnings?.total_campaigns ?? 0}
-                </p>
-              )}
-            </div>
-          </div>
-        </div>
-      )}
 
       {actionKind === "x_dm" &&
         !isLoading &&
@@ -2314,9 +2198,12 @@ export function ActionCampaignPage({ actionKind }: ActionCampaignPageProps) {
             <ReplyGuyTasksDemo />
           ) : (
             <div className="rounded-xl border border-subtle-border bg-primary-card p-8 text-center">
-              <p className="text-sm text-secondary-text">
-                No eligible DM actions right now.
-              </p>
+              <MessageSquareIcon className="w-12 h-12 text-tertiary-text mx-auto mb-4" />
+              <h3 className="text-lg font-semibold text-primary-text mb-2">Send messages to your audience</h3>
+              <p className="text-sm text-secondary-text mb-4">Create a DM campaign to reach your target accounts.</p>
+              <Button asChild>
+                <Link href="/studio/campaigns/create/new">Create Campaign</Link>
+              </Button>
             </div>
           )
         ) : actionKind === "x_dm" ? (

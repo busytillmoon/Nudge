@@ -3,11 +3,11 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
-  Trophy,
   DollarSign,
-  User,
-  Menu,
+  Plus,
   RadioTower,
+  Trophy,
+  User,
 } from "@/components/icons";
 import { cn } from "@/lib/utils";
 import { useUser } from "@/lib/auth/context/user-context";
@@ -47,14 +47,7 @@ export default function MobileBottomNav() {
       {/* Bottom Navigation Bar */}
       <nav className="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-primary-bg border-t border-subtle-border px-2 py-1">
         <div className="flex items-center justify-around max-w-screen-xl mx-auto">
-          {/* Hamburger Menu */}
-          <button
-            onClick={() => setIsMenuOpen(true)}
-            className="flex flex-col items-center justify-center p-3 rounded-lg transition-colors min-w-0 flex-1 text-primary-text hover:text-red"
-          >
-            <Menu className="w-5 h-5 mb-2" />
-            <span className="text-sm font-medium">Menu</span>
-          </button>
+          {/* Home */}
           <Link
             href="/studio/campaigns"
             className={cn(
@@ -65,42 +58,33 @@ export default function MobileBottomNav() {
             )}
           >
             <RadioTower className="w-5 h-5 mb-2" />
-            <span className="text-sm font-medium">Campaigns</span>
+            <span className="text-sm font-medium">Home</span>
           </Link>
 
-          {/* Login/Profile */}
-          {isAuthenticated && user ? (
-            <Link
-              href="/home"
-              className={cn(
-                "flex flex-col items-center justify-center p-3 rounded-lg transition-colors min-w-0 flex-1",
-                pathname?.startsWith("/home")
-                  ? "text-red"
-                  : "text-primary-text hover:text-red"
-              )}
-            >
-              {user.profile_image_url ? (
-                <div className="w-5 h-5 rounded-full overflow-hidden mb-2">
-                  <img
-                    src={user.profile_image_url}
-                    alt="Profile"
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-              ) : (
-                <User className="w-5 h-5 mb-2" />
-              )}
-              <span className="text-sm font-medium">Profile</span>
-            </Link>
-          ) : (
-            <button
-              onClick={handleLoginClick}
-              className="flex flex-col items-center justify-center p-3 rounded-lg transition-colors min-w-0 flex-1 text-primary-text hover:text-red"
-            >
-              <User className="w-5 h-5 mb-2" />
-              <span className="text-sm font-medium">Login</span>
-            </button>
-          )}
+          {/* Create — primary CTA */}
+          <Link
+            href="/studio/campaigns/create/new"
+            className="flex flex-col items-center justify-center p-3 rounded-lg transition-colors min-w-0 flex-1 text-red"
+          >
+            <div className="flex h-8 w-8 items-center justify-center rounded-full bg-red/10 mb-1">
+              <Plus className="w-5 h-5" />
+            </div>
+            <span className="text-sm font-medium">Create</span>
+          </Link>
+
+          {/* Activity */}
+          <Link
+            href="/my-earnings"
+            className={cn(
+              "flex flex-col items-center justify-center p-3 rounded-lg transition-colors min-w-0 flex-1",
+              pathname?.startsWith("/my-earnings")
+                ? "text-red"
+                : "text-primary-text hover:text-red"
+            )}
+          >
+            <Trophy className="w-5 h-5 mb-2" />
+            <span className="text-sm font-medium">Activity</span>
+          </Link>
         </div>
       </nav>
 
