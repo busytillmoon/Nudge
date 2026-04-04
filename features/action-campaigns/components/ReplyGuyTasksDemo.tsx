@@ -36,6 +36,13 @@ type DemoRow = {
   metrics?: { replies: string; reposts: string; likes: string; views: string };
 };
 
+type DemoCampaign = {
+  id: string;
+  title: string;
+  projectHandle: string;
+  rows: DemoRow[];
+};
+
 /** Reply-only sample rows — no DM tasks; use `/studio/dm-actions` for DM workflows. */
 const DEMO_ROWS: DemoRow[] = [
   {
@@ -94,6 +101,114 @@ const DEMO_ROWS: DemoRow[] = [
     tweetBody:
       "If you are pre-PMF, the CEO should still be in sales calls. Not because no one else can do it — because you learn 10x faster when you hear “no” yourself.",
     metrics: { replies: "94", reposts: "198", likes: "2.1K", views: "89K" },
+  },
+];
+
+const ALL_REPLY_CAMPAIGNS: DemoCampaign[] = [
+  {
+    id: "base-season",
+    title: "Announce Base Season Launch",
+    projectHandle: "dopamyn_fun",
+    rows: DEMO_ROWS,
+  },
+  {
+    id: "aave-summer",
+    title: "Aave DeFi Summer Reboot",
+    projectHandle: "aaveaave",
+    rows: [
+      {
+        id: "aave-r1",
+        handle: "@whale_watch_eth",
+        displayName: "Whale Watcher",
+        initials: "WW",
+        message: "Reply to their DeFi thread with a stat on Aave's TVL growth — adds credibility to our narrative.",
+        rewardLabel: "2.50 USDC",
+        timerLabel: "5d 4h remaining",
+        rowStatus: "cta",
+        tweetBody: "DeFi is back. TVL across the top 5 protocols just hit a 2-year high. The question isn't if — it's which protocols survive the next cycle.",
+        metrics: { replies: "241", reposts: "580", likes: "4.1K", views: "210K" },
+      },
+      {
+        id: "aave-r2",
+        handle: "@token_maxi_alex",
+        displayName: "Token Maxi Alex",
+        initials: "TA",
+        message: "Quote-tweet with a one-liner on yield opportunities — ties directly into the Aave Summer campaign angle.",
+        rewardLabel: "2.00 USDC",
+        timerLabel: "3d 18h remaining",
+        rowStatus: "sent",
+      },
+      {
+        id: "aave-r3",
+        handle: "@dex_trader_mia",
+        displayName: "Mia DEX",
+        initials: "DM",
+        message: "Reply with how Aave v3 integrations changed your DEX routing — personal angle converts well here.",
+        rewardLabel: "1.50 USDC",
+        timerLabel: "2d 6h remaining",
+        rowStatus: "cta",
+        tweetBody: "Gas fees on mainnet are actually reasonable again. Haven't said that since 2021. Something has shifted.",
+        metrics: { replies: "132", reposts: "304", likes: "2.8K", views: "94K" },
+      },
+    ],
+  },
+  {
+    id: "uniswap-hooks",
+    title: "Uniswap v4 Hook Builders",
+    projectHandle: "uniswap",
+    rows: [
+      {
+        id: "uni-r1",
+        handle: "@zk_researcher",
+        displayName: "ZK Researcher",
+        initials: "ZR",
+        message: "Reply to their hooks thread with your take on composability — Uniswap v4 angle fits perfectly.",
+        rewardLabel: "3.00 USDC",
+        timerLabel: "7d remaining",
+        rowStatus: "sending",
+      },
+      {
+        id: "uni-r2",
+        handle: "@l2_rotator",
+        displayName: "L2 Rotator",
+        initials: "LR",
+        message: "Add a concrete example of a hook use case in the reply — keeps it specific and rewarded.",
+        rewardLabel: "1.75 USDC",
+        timerLabel: "4d 12h remaining",
+        rowStatus: "cta",
+        tweetBody: "The composability argument for L2s just got a lot stronger. Once hooks launch on Uniswap v4, the whole liquidity game changes.",
+        metrics: { replies: "88", reposts: "201", likes: "1.6K", views: "67K" },
+      },
+    ],
+  },
+  {
+    id: "ethcc-main",
+    title: "ETHCC Community Buzz",
+    projectHandle: "ethcc_official",
+    rows: [
+      {
+        id: "ethcc-r1",
+        handle: "@balajis",
+        displayName: "Balaji Srinivasan",
+        initials: "BS",
+        message: "Quote-tweet their ETHCC prediction thread — add a stat on attendee growth and link the campaign.",
+        rewardLabel: "4.00 USDC",
+        timerLabel: "6d 2h remaining",
+        rowStatus: "cta",
+        tweetBody: "ETHCC is the one conference where the ratio of builders to speculators actually flips. That's rare. That's why it matters.",
+        metrics: { replies: "312", reposts: "720", likes: "5.9K", views: "340K" },
+      },
+      {
+        id: "ethcc-r2",
+        handle: "@pmarca",
+        displayName: "Marc Andreessen",
+        initials: "MA",
+        message: "Short reply affirming the network effects point — tie in why ETHCC specifically accelerates coordination.",
+        rewardLabel: "3.00 USDC",
+        timerLabel: "2d 8h remaining",
+        rowStatus: "sent",
+      },
+    ],
   },
 ];
 
@@ -186,20 +301,128 @@ function DemoRowAction({
   );
 }
 
+function ReplyGuyTasksDemoGroup({
+  campaign,
+  verifiedIds,
+  submittingRowId,
+  onOpenCompose,
+}: {
+  campaign: DemoCampaign;
+  verifiedIds: Set<string>;
+  submittingRowId: string | null;
+  onOpenCompose: (rowId: string) => void;
+}) {
+  const [collapsed, setCollapsed] = useState(false);
+  const sentCount = campaign.rows.filter((r) => r.rowStatus === "sent" || r.rowStatus === "sending" || verifiedIds.has(r.id)).length;
+
+  return (
+    <div className="relative overflow-hidden rounded-2xl border border-subtle-border bg-floating-surface-soft-bg shadow-[0_10px_30px_rgba(25,28,29,0.05),0_2px_8px_rgba(25,28,29,0.04)] dark:shadow-[0_20px_48px_rgba(0,0,0,0.42),0_2px_10px_rgba(0,0,0,0.28),inset_0_1px_0_rgba(255,255,255,0.04)]">
+      <div className="flex flex-wrap items-center gap-3 px-4 py-3">
+        <button
+          type="button"
+          onClick={() => setCollapsed((c) => !c)}
+          aria-expanded={!collapsed}
+          className="flex min-w-0 flex-1 items-center gap-2.5 text-left"
+        >
+          <span className="flex h-6 w-6 shrink-0 items-center justify-center">
+            <ReplyCampaignIcon />
+          </span>
+          <div className="flex min-w-0 flex-1 flex-wrap items-center gap-2">
+            <p className="truncate text-base font-semibold text-primary-text">{campaign.title}</p>
+            <span className="inline-flex h-7 shrink-0 items-center rounded-full border border-table-chip-border bg-table-chip-bg px-2.5 text-sm font-medium leading-4 text-secondary-text shadow-[var(--table-chip-shadow)]">
+              {campaign.rows.length} tasks
+            </span>
+            <span className="inline-flex h-7 shrink-0 items-center gap-1.5 rounded-full border border-red/20 bg-red-bg px-2.5 text-sm font-medium leading-4 text-red">
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-red opacity-60" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-red" />
+              </span>
+              Live now {sentCount}/{campaign.rows.length} sent
+            </span>
+            <span className="text-xs text-tertiary-text">@{campaign.projectHandle}</span>
+          </div>
+        </button>
+        <button
+          type="button"
+          onClick={() => setCollapsed((c) => !c)}
+          aria-label={collapsed ? "Expand demo campaign" : "Collapse demo campaign"}
+          className="shrink-0 text-tertiary-text"
+        >
+          <ChevronDown className={cn("h-4 w-4 transition-transform duration-200", !collapsed && "rotate-180")} />
+        </button>
+      </div>
+
+      {!collapsed && (
+        <div className="px-4 pb-4">
+          <div className="space-y-4">
+            {campaign.rows.map((row) => (
+              <div
+                key={row.id}
+                data-testid="reply-demo-task-row"
+                className="overflow-hidden rounded-xl border border-subtle-border bg-primary-card shadow-[0_2px_8px_rgba(0,0,0,0.07),0_1px_2px_rgba(0,0,0,0.04)] dark:shadow-[0_4px_20px_rgba(0,0,0,0.35),0_1px_0_rgba(255,255,255,0.03)_inset]"
+              >
+                <div className="grid grid-cols-[19%_31%_15%_17%_18%] items-center">
+                  <div className="min-w-0 px-4 py-2.5">
+                    <div className="flex min-w-0 items-center gap-2.5">
+                      <Avatar className="h-6 w-6 shrink-0">
+                        <AvatarFallback className="bg-secondary-card text-[11px] font-semibold text-primary-text">
+                          {row.initials}
+                        </AvatarFallback>
+                      </Avatar>
+                      <div className="min-w-0">
+                        <p className="truncate text-[13px] font-medium leading-none text-primary-text">{row.handle}</p>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="min-w-0 px-4 py-2.5">
+                    <p className="line-clamp-2 whitespace-pre-wrap break-words text-[13px] font-medium italic leading-5 text-secondary-text">
+                      {row.message}
+                    </p>
+                  </div>
+                  <div className="px-4 py-2.5">
+                    <div className="inline-flex items-center gap-2 whitespace-nowrap">
+                      <img src="/usd_base.svg" alt="USDC" className="h-5 w-5 shrink-0 object-contain" />
+                      <p className="text-[13px] font-medium leading-none text-primary-text">{row.rewardLabel}</p>
+                    </div>
+                  </div>
+                  <div className="px-4 py-2.5">
+                    <span className="text-[13px] font-medium leading-none text-secondary-text">{row.timerLabel}</span>
+                  </div>
+                  <div className="px-4 py-2.5 text-right">
+                    <div className="ml-auto flex justify-end">
+                      <DemoRowAction
+                        row={row}
+                        verified={verifiedIds.has(row.id)}
+                        submitting={submittingRowId === row.id}
+                        onOpenCompose={() => onOpenCompose(row.id)}
+                      />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
 /**
  * Placeholder UI for Reply Actions while the reply feed is empty.
- * Matches DM quick-task campaign shell (outer card + stacked per-task primary cards); reply-only — DM tasks live on DM Actions.
+ * Supports multiple campaign groups; pass singleProject=true to show only the first campaign.
  */
-export function ReplyGuyTasksDemo() {
+export function ReplyGuyTasksDemo({ singleProject = false }: { singleProject?: boolean }) {
   const { user } = useUser();
-  const [collapsed, setCollapsed] = useState(false);
   const [composeRowId, setComposeRowId] = useState<string | null>(null);
   const [draftReply, setDraftReply] = useState("");
   const [verifiedIds, setVerifiedIds] = useState<Set<string>>(() => new Set());
   const [submittingRowId, setSubmittingRowId] = useState<string | null>(null);
   const verifyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const activeRow = composeRowId ? DEMO_ROWS.find((r) => r.id === composeRowId) : null;
+  const campaigns = singleProject ? ALL_REPLY_CAMPAIGNS.slice(0, 1) : ALL_REPLY_CAMPAIGNS;
+  const allRows = campaigns.flatMap((c) => c.rows);
+  const activeRow = composeRowId ? allRows.find((r) => r.id === composeRowId) : null;
 
   useEffect(() => {
     if (composeRowId) {
@@ -240,123 +463,15 @@ export function ReplyGuyTasksDemo() {
       className="space-y-4"
       aria-label="Reply Actions sample tasks (demo data)"
     >
-      <div
-        className="flex flex-wrap items-center gap-2"
-        aria-label="Reply Actions tasks summary (demo)"
-      >
-        <div className="inline-flex min-h-8 items-center gap-3 text-[13px] font-normal text-secondary-text">
-          <span>
-            <span className="font-semibold text-secondary-text">5</span> sample tasks
-          </span>
-          <span className="text-tertiary-text">&bull;</span>
-          <span>
-            <span className="font-semibold text-secondary-text">8.75 USDC</span> shown for layout preview
-          </span>
-        </div>
-      </div>
-
-      <div className="relative overflow-hidden rounded-2xl border border-subtle-border bg-floating-surface-soft-bg shadow-[0_10px_30px_rgba(25,28,29,0.05),0_2px_8px_rgba(25,28,29,0.04)] dark:shadow-[0_20px_48px_rgba(0,0,0,0.42),0_2px_10px_rgba(0,0,0,0.28),inset_0_1px_0_rgba(255,255,255,0.04)]">
-        <div className="flex flex-wrap items-center gap-3 px-4 py-3">
-          <button
-            type="button"
-            onClick={() => setCollapsed((c) => !c)}
-            aria-expanded={!collapsed}
-            className="flex min-w-0 flex-1 items-center gap-2.5 text-left"
-          >
-            <span className="flex h-6 w-6 shrink-0 items-center justify-center">
-              <ReplyCampaignIcon />
-            </span>
-            <div className="flex min-w-0 flex-1 flex-wrap items-center gap-2">
-              <p className="truncate text-base font-semibold text-primary-text">
-                Announce Base Season Launch
-              </p>
-              <span className="inline-flex h-7 shrink-0 items-center rounded-full border border-table-chip-border bg-table-chip-bg px-2.5 text-sm font-medium leading-4 text-secondary-text shadow-[var(--table-chip-shadow)]">
-                5 tasks
-              </span>
-              <span className="inline-flex h-7 shrink-0 items-center gap-1.5 rounded-full border border-red/20 bg-red-bg px-2.5 text-sm font-medium leading-4 text-red">
-                <span className="relative flex h-2 w-2">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-red opacity-60" />
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-red" />
-                </span>
-                Live now 3/5 sent
-              </span>
-            </div>
-          </button>
-          <button
-            type="button"
-            onClick={() => setCollapsed((c) => !c)}
-            aria-label={collapsed ? "Expand demo campaign" : "Collapse demo campaign"}
-            className="shrink-0 text-tertiary-text"
-          >
-            <ChevronDown
-              className={cn("h-4 w-4 transition-transform duration-200", !collapsed && "rotate-180")}
-            />
-          </button>
-        </div>
-
-        {!collapsed ? (
-          <div className="px-4 pb-4">
-            <div className="space-y-4">
-            {DEMO_ROWS.map((row) => (
-              <div
-                key={row.id}
-                data-testid="reply-demo-task-row"
-                className="overflow-hidden rounded-xl border border-subtle-border bg-primary-card shadow-[0_2px_8px_rgba(0,0,0,0.07),0_1px_2px_rgba(0,0,0,0.04)] dark:shadow-[0_4px_20px_rgba(0,0,0,0.35),0_1px_0_rgba(255,255,255,0.03)_inset]"
-              >
-                <div className="grid grid-cols-[19%_31%_15%_17%_18%] items-center">
-                  <div className="min-w-0 px-4 py-2.5">
-                    <div className="flex min-w-0 items-center gap-2.5">
-                      <Avatar className="h-6 w-6 shrink-0">
-                        <AvatarFallback className="bg-secondary-card text-[11px] font-semibold text-primary-text">
-                          {row.initials}
-                        </AvatarFallback>
-                      </Avatar>
-                      <div className="min-w-0">
-                        <p className="truncate text-[13px] font-medium leading-none text-primary-text">
-                          {row.handle}
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                  <div className="min-w-0 px-4 py-2.5">
-                    <p className="line-clamp-2 whitespace-pre-wrap break-words text-[13px] font-medium italic leading-5 text-secondary-text">
-                      {row.message}
-                    </p>
-                  </div>
-                  <div className="px-4 py-2.5">
-                    <div className="inline-flex items-center gap-2 whitespace-nowrap">
-                      <img
-                        src="/usd_base.svg"
-                        alt="USDC"
-                        className="h-5 w-5 shrink-0 object-contain"
-                      />
-                      <p className="text-[13px] font-medium leading-none text-primary-text">
-                        {row.rewardLabel}
-                      </p>
-                    </div>
-                  </div>
-                  <div className="px-4 py-2.5">
-                    <span className="text-[13px] font-medium leading-none text-secondary-text">
-                      {row.timerLabel}
-                    </span>
-                  </div>
-                  <div className="px-4 py-2.5 text-right">
-                    <div className="ml-auto flex justify-end">
-                      <DemoRowAction
-                        row={row}
-                        verified={verifiedIds.has(row.id)}
-                        submitting={submittingRowId === row.id}
-                        onOpenCompose={() => setComposeRowId(row.id)}
-                      />
-                    </div>
-                  </div>
-                </div>
-              </div>
-            ))}
-            </div>
-          </div>
-        ) : null}
-      </div>
+      {campaigns.map((campaign) => (
+        <ReplyGuyTasksDemoGroup
+          key={campaign.id}
+          campaign={campaign}
+          verifiedIds={verifiedIds}
+          submittingRowId={submittingRowId}
+          onOpenCompose={(rowId) => setComposeRowId(rowId)}
+        />
+      ))}
 
       <Dialog open={composeRowId !== null} onOpenChange={handleOpenChange}>
         <DialogContent

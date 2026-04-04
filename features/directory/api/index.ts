@@ -128,6 +128,8 @@ async function getDirectoryProfiles(
     params.handle_search_key = filters.handleSearchKey;
   if (filters.bioSearchKey)
     params.bio_search_key = filters.bioSearchKey;
+  if (filters.bioSearchKeyAny)
+    params.bio_search_key_any = filters.bioSearchKeyAny;
   if (filters.searchKey)
     params.search_key = filters.searchKey;
   if (filters.megaEventId)
@@ -334,11 +336,14 @@ export function useDirectoryProfiles(
   sortBy: DirectorySortKey = 'quality_score_desc',
   filters: DirectoryFilterParams = {},
   enabled: boolean = true,
+  options?: { limit?: number },
 ): UseInfiniteQueryResult<InfiniteData<DirectoryProfilesResponse>, Error> {
   return useInfiniteQuery<DirectoryProfilesResponse, Error>({
-    queryKey: ['directory', 'profiles', sortBy, filters],
+    queryKey: ['directory', 'profiles', sortBy, filters, options?.limit ?? null],
     queryFn: ({ pageParam }) =>
-      getDirectoryProfiles(sortBy, pageParam as number, filters),
+      getDirectoryProfiles(sortBy, pageParam as number, filters, {
+        limit: options?.limit,
+      }),
     initialPageParam: 0,
     getNextPageParam: (lastPage, allPages, lastPageParam) => {
       if (!lastPage || !lastPage.is_more_data) return undefined;
