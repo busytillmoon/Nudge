@@ -18,9 +18,7 @@ function getDefaultSettingsTab(
 ): DopamynSettingsPageTabId {
   if (
     tabParam === "general" ||
-    tabParam === "transactions" ||
     tabParam === "subscription" ||
-    tabParam === "capabilities" ||
     tabParam === "connectors" ||
     tabParam === "privacy"
   ) {
@@ -35,7 +33,12 @@ function getDefaultSettingsTab(
     return "subscription";
   }
 
-  if (tabParam === "account" || tabParam === "profile") {
+  if (
+    tabParam === "account" ||
+    tabParam === "profile" ||
+    tabParam === "transactions" ||
+    tabParam === "capabilities"
+  ) {
     return "general";
   }
 
