@@ -69,10 +69,14 @@ describe("HomePage", () => {
     render(React.createElement(HomePage));
 
     await waitFor(() => {
-      expect(screen.getByRole("heading", { name: "Projects" })).toBeInTheDocument();
+      expect(
+        screen.getByRole("heading", { name: "Reach Out to Your Customers" }),
+      ).toBeInTheDocument();
     });
 
-    expect(screen.getByText("Projects are the host accounts that launched campaigns.")).toBeInTheDocument();
+    expect(
+      screen.getByText("List of projects that have hosted ambassador outreach campaign"),
+    ).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "List your project" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Dopamyn" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Builder DAO" })).toBeInTheDocument();
@@ -87,15 +91,15 @@ describe("HomePage", () => {
     );
   });
 
-  it("[home-page-host-card-links-to-brand-detail] links each host card to the matching studio host detail route", async () => {
+  it("[home-page-host-card-links-to-project-icp-report] links each host card to the matching project icp coverage route", async () => {
     render(React.createElement(HomePage));
 
     const dopamynHeading = await screen.findByRole("heading", { name: "Dopamyn" });
     const dopamynCard = dopamynHeading.closest("a");
 
     expect(dopamynCard).not.toBeNull();
-    expect(dopamynCard).toHaveAttribute("href", "/studio/brands/dopamynhq");
-    expect(within(dopamynCard as HTMLElement).getByText("View profile")).toBeInTheDocument();
+    expect(dopamynCard).toHaveAttribute("href", "/project/dopamynhq");
+    expect(within(dopamynCard as HTMLElement).getByText("View report")).toBeInTheDocument();
   });
 
   it("[home-page-list-project-starts-new-project-onboarding] routes the list-your-project CTA into a fresh brand onboarding flow", async () => {

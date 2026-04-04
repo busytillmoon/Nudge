@@ -281,27 +281,6 @@ export const STUDIO_DIRECT_LINKS: NavLeaf[] = [];
 
 export const STUDIO_SECTIONS: NavSection[] = [
   {
-    id: "icp-coverage",
-    label: "ICP Coverage",
-    headingOnly: true,
-    hideHeading: true,
-    defaultOpen: true,
-    children: [
-      {
-        id: "profile-reports-target-users",
-        label: "ICP Coverage",
-        href: "/data-room/target-users",
-        icon: "/icons/dopamyn-sidebar-10.svg",
-      },
-      {
-        id: "profile-reports-target-token-buyers",
-        label: "Target token buyers",
-        href: "/data-room/target-token-buyers",
-        icon: "/icons/tag-fill.svg",
-      },
-    ],
-  },
-  {
     id: "studio-live-campaigns",
     label: "Live Campaigns",
     headingOnly: true,
@@ -325,12 +304,6 @@ export const STUDIO_SECTIONS: NavSection[] = [
         label: "Reply Actions",
         href: "/studio/reply-actions",
         icon: "/icons/dopamyn-sidebar-04.svg",
-      },
-      {
-        id: "studio-outreach",
-        label: "Outreach",
-        href: "/studio/outreach",
-        icon: "/icons/arrow-up-right-circle-dotted.svg",
       },
       // {
       //   id: "studio-integrations",

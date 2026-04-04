@@ -202,6 +202,7 @@ Routes:
 - `/data-room/target-users`
 - `/my-jobs`
 - `/my-earnings`
+- `/project/[handle]`
 
 Primary focus:
 
@@ -209,6 +210,8 @@ Primary focus:
 - KPI-to-action summary modules
 - loading/error recovery
 - job polling and stale-state handling
+- route-param handoff for project-specific tabbed views
+- tab switching across ICP coverage, target token buyers, and live campaigns
 
 ### Campaigns and claims
 

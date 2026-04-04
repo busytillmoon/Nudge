@@ -683,6 +683,14 @@
       "description": "On studio routes, the sidebar shows the outreach tab directly below DM Actions and Reply Actions and highlights it on the canonical route."
     },
     {
+      "id": "sidebar-sections-remove-project-reports-and-outreach",
+      "addedOn": "2026-04-04",
+      "file": "tests/components/sidebar.sections.test.ts",
+      "layer": "component-unit",
+      "area": "navigation",
+      "description": "The studio sidebar configuration no longer includes ICP Coverage, Target token buyers, or Outreach entries."
+    },
+    {
       "id": "sidebar-create-list-opens-inline-overlay-without-navigation",
       "addedOn": "2026-03-24",
       "file": "tests/app/sidebar.create-list-overlay.dom.test.tsx",
@@ -1971,14 +1979,6 @@
       "description": "The content generation tool returns a clear error when neither a topic nor enough context is supplied to generate content."
     },
     {
-      "id": "home-page-host-card-links-to-brand-detail",
-      "addedOn": "2026-04-04",
-      "file": "tests/app/home.page.dom.test.tsx",
-      "layer": "page-smoke",
-      "area": "home",
-      "description": "Each home page host card links directly to the matching studio host detail route."
-    },
-    {
       "id": "home-page-host-cards-render-brand-api-data",
       "addedOn": "2026-04-04",
       "file": "tests/app/home.page.dom.test.tsx",
@@ -1987,12 +1987,44 @@
       "description": "The home page renders campaign host cards directly from the campaign host API payload used by the studio hosts page."
     },
     {
+      "id": "home-page-host-card-links-to-project-icp-report",
+      "addedOn": "2026-04-04",
+      "file": "tests/app/home.page.dom.test.tsx",
+      "layer": "page-smoke",
+      "area": "home",
+      "description": "Each home page host card links directly to the matching project ICP coverage route."
+    },
+    {
       "id": "home-page-list-project-starts-new-project-onboarding",
       "addedOn": "2026-04-04",
       "file": "tests/app/home.page.dom.test.tsx",
       "layer": "page-smoke",
       "area": "home",
       "description": "The home page keeps the List your project CTA wired to the fresh brand onboarding flow."
+    },
+    {
+      "id": "project-handle-defaults-to-icp-coverage-tab",
+      "addedOn": "2026-04-04",
+      "file": "tests/app/project-handle.page.dom.test.tsx",
+      "layer": "page-smoke",
+      "area": "project",
+      "description": "The project handle route opens as a three-tab project page and defaults to the ICP Coverage tab for the requested handle."
+    },
+    {
+      "id": "project-handle-target-token-buyers-reuses-icp-ui",
+      "addedOn": "2026-04-04",
+      "file": "tests/app/project-handle.page.dom.test.tsx",
+      "layer": "page-smoke",
+      "area": "project",
+      "description": "The Target Token Buyers tab reuses the ICP-style report UI with target-buyer copy for the requested project handle."
+    },
+    {
+      "id": "project-handle-live-campaigns-tab-renders-host-campaigns",
+      "addedOn": "2026-04-04",
+      "file": "tests/app/project-handle.page.dom.test.tsx",
+      "layer": "page-smoke",
+      "area": "project",
+      "description": "The Live Campaigns tab renders active campaigns for the requested project handle."
     }
   ]
 }

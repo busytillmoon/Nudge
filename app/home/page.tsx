@@ -129,7 +129,7 @@ export default function HomePage() {
                   return (
                     <Link
                       key={host.project_handle}
-                      href={`/studio/brands/${encodeURIComponent(host.project_handle)}`}
+                      href={`/project/${encodeURIComponent(host.project_handle)}`}
                       className="group flex h-full flex-col rounded-[20px] border border-card-border/60 bg-[rgba(255,255,255,0.82)] p-5 shadow-[0_12px_32px_rgba(15,23,42,0.08)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_18px_38px_rgba(15,23,42,0.12)] dark:border-[rgba(146,164,187,0.14)] dark:bg-[rgba(20,22,26,0.92)] dark:hover:shadow-[0_20px_40px_rgba(0,0,0,0.3)]"
                     >
                       <div className="flex items-start gap-3">
@@ -208,9 +208,9 @@ export default function HomePage() {
                       </div>
 
                       <div className="mt-5 flex items-center justify-between border-t border-black/6 pt-4 text-sm text-secondary-text dark:border-white/8">
-                        <span>Open host details</span>
+                        <span>Open ICP coverage</span>
                         <span className="font-medium text-primary-text transition-transform duration-200 group-hover:translate-x-0.5">
-                          View profile
+                          View report
                         </span>
                       </div>
                     </Link>

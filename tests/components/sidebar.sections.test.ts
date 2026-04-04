@@ -1,0 +1,32 @@
+import { STUDIO_SECTIONS } from "@/components/Sidebar";
+
+describe("Sidebar sections", () => {
+  it("[sidebar-sections-remove-project-reports-and-outreach] removes the ICP coverage, target token buyers, and outreach entries from the studio sidebar configuration", () => {
+    const allChildren = STUDIO_SECTIONS.flatMap((section) => section.children);
+
+    expect(STUDIO_SECTIONS).not.toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          id: "icp-coverage",
+        }),
+      ]),
+    );
+
+    expect(allChildren).not.toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          id: "profile-reports-target-users",
+          href: "/data-room/target-users",
+        }),
+        expect.objectContaining({
+          id: "profile-reports-target-token-buyers",
+          href: "/data-room/target-token-buyers",
+        }),
+        expect.objectContaining({
+          id: "studio-outreach",
+          href: "/studio/outreach",
+        }),
+      ]),
+    );
+  });
+});
