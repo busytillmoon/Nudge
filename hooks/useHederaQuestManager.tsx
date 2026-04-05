@@ -126,7 +126,11 @@ export const useHederaQuestManager = () => {
 
       const approveTx = await tokenContract.approve(
         chainConfig.questContract.address,
-        amount
+        amount,
+        {
+          gasLimit: 1_000_000,
+          gasPrice: 1_020_000_000_000n,
+        }
       );
 
       onStepChange(
@@ -188,7 +192,11 @@ export const useHederaQuestManager = () => {
         tokenAddress,
         amount,
         deadline,
-        maxWinners
+        maxWinners,
+        {
+          gasLimit: 5_000_000,
+          gasPrice: 1_020_000_000_000n,
+        }
       );
 
       onStepChange(
@@ -250,7 +258,11 @@ export const useHederaQuestManager = () => {
         questId,
         tokenAddress,
         additionalAmount,
-        additionalWinners
+        additionalWinners,
+        {
+          gasLimit: 5_000_000,
+          gasPrice: 1_020_000_000_000n,
+        }
       );
 
       onStepChange(

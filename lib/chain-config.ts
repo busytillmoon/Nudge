@@ -26,7 +26,10 @@ export interface ChainConfig {
   gasLimit?: number;
   chainId?: number;
   // Token addresses
-  tokens: {};
+  tokens: {
+    usdc: string;
+    whbar?:string;
+  };
   // Additional metadata
   explorerUrl?: string;
   isTestnet?: boolean;
