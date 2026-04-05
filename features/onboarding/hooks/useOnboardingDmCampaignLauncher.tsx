@@ -33,7 +33,9 @@ type FlowStepTitles = {
   finalize: string;
 };
 
-const SELECTED_CHAIN_ID = "base-mainnet";
+const SELECTED_CHAIN_ID = "hedera-testnet";
+const SELECTED_CHAIN = "hedera";
+const SELECTED_CHAIN_LABEL = "Hedera Testnet";
 const FINAL_SUCCESS_STEP_TITLE = "DM campaign publishing complete";
 const DM_ADDON_CREATE_OPERATION_SCOPE = "quest_dm_addon_create";
 
@@ -291,7 +293,7 @@ export function useOnboardingDmCampaignLauncher() {
       setTransactionStepStatus(
         flowSteps.launch,
         "processing",
-        "Creating DM campaign on Base..."
+        `Creating DM campaign on ${SELECTED_CHAIN_LABEL}...`
       );
 
       let txHash = "";
@@ -337,7 +339,7 @@ export function useOnboardingDmCampaignLauncher() {
           status: "active",
           txn_hash: txHash,
           contract_status: 1,
-          blockchain: "base",
+          blockchain: SELECTED_CHAIN,
         }),
       });
 
@@ -363,7 +365,7 @@ export function useOnboardingDmCampaignLauncher() {
       setTransactionError(null);
       toast({
         title: "DM campaign launched",
-        description: "Your onboarding DM campaign is live on Base.",
+        description: `Your onboarding DM campaign is live on ${SELECTED_CHAIN_LABEL}.`,
       });
     },
     [
@@ -408,7 +410,7 @@ export function useOnboardingDmCampaignLauncher() {
         startDate: startDate.toISOString(),
         endDate: endDate.toISOString(),
         rewardPool: budgetAmount,
-        selectedChain: "base",
+        selectedChain: SELECTED_CHAIN,
         tokenAddress: chainConfig.tokens.usdc,
         defaultMessage: messageTemplate,
         totalUsersToReward: recipientCount,

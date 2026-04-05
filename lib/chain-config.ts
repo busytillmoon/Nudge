@@ -208,6 +208,7 @@ export const CHAIN_CONFIGS: Record<string, ChainConfig> = {
 // To reliably support per-chain disable flags on the client, we map
 // each chain to its explicit env var here.
 const DISABLE_FLAGS: Record<string, boolean> = {
+  "hedera-testnet": process.env.NEXT_PUBLIC_DISABLE_HEDERA_TESTNET === "true",
   "base-mainnet": process.env.NEXT_PUBLIC_DISABLE_BASE_MAINNET === "true",
   "ethereum-mainnet": process.env.NEXT_PUBLIC_DISABLE_ETHEREUM_MAINNET === "true",
   "polygon-mainnet": process.env.NEXT_PUBLIC_DISABLE_POLYGON_MAINNET === "true",

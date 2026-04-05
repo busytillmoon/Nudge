@@ -83,7 +83,7 @@ function buildDmServiceAddonCreatePayload({
 }: {
   campaign: DmServiceAddonSource;
   rewardPool: number;
-  selectedChain: "base" | "solana";
+  selectedChain: "base" | "solana" | "hedera";
   tokenAddress: string;
   defaultMessage?: string;
   submitValues?: {
@@ -174,7 +174,7 @@ function buildStandaloneDmActionCreatePayload({
   startDate: string;
   endDate: string;
   rewardPool: number;
-  selectedChain: "base" | "solana";
+  selectedChain: "base" | "solana" | "hedera";
   tokenAddress: string;
   defaultMessage?: string;
   totalUsersToReward: number;

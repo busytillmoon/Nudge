@@ -21,6 +21,10 @@ import { StepAddons } from "@/features/campaign/create/components/form-step-addo
 import { Step3 } from "@/features/campaign/create/components/form-step-3";
 import { buildDmServiceAddonCreatePayload } from "@/features/campaign/addons/dm-service";
 import {
+  getSwitchNetworkButtonText,
+  isExpectedEvmNetwork,
+} from "@/features/campaign/create/network";
+import {
   ERROR_MIN_REWARD_RAFFLE,
   validateMinRewardRaffle,
   validateMinPer4HhourRewardRaffle,
@@ -721,7 +725,7 @@ function PageWrapper({ campaign }: { campaign: TCampaign }) {
     chain: string;
     native_token: string;
   } | null>(null);
-  const [isBaseNetwork, setIsBaseNetwork] = useState(false);
+  const [isSelectedNetwork, setIsSelectedNetwork] = useState(false);
   const defaultTimeline = buildTransactionTimeline({
     isBaseChain: true,
     includeXdmFlow: false,
@@ -851,50 +855,41 @@ function PageWrapper({ campaign }: { campaign: TCampaign }) {
 
   // Note: Balance fetching is now handled by EnhancedWalletManager component
 
-  // Function to check if connected to Base network
-  const checkBaseNetwork = useCallback(async () => {
-    if (!isWalletConnected || !walletProvider) {
-      setIsBaseNetwork(false);
+  // Function to check if connected to the selected EVM network
+  const checkSelectedNetwork = useCallback(async () => {
+    if (!isWalletConnected || !walletProvider || chainConfig.type !== "EVM") {
+      setIsSelectedNetwork(false);
       return;
     }
 
     try {
       const network = await walletProvider.getNetwork();
-      const isBase = network.chainId === BigInt(8453); // Base mainnet chainId
-      const isBaseDevnet = network.chainId === BigInt(84532); // Base devnet chainId
-      setIsBaseNetwork(isBase || isBaseDevnet);
-
-      // Get network name for display
-      if (isBase) {
-      } else {
-        // Try to get network name from common chain IDs
-        const chainId = Number(network.chainId);
-        switch (chainId) {
-          case 1:
-            break;
-          case 11155111:
-            break;
-          case 84532:
-            break;
-          default:
-        }
-      }
+      setIsSelectedNetwork(
+        isExpectedEvmNetwork(network.chainId, chainConfig.chainId),
+      );
     } catch (error) {
       console.error("Error checking network:", error);
-      setIsBaseNetwork(false);
+      setIsSelectedNetwork(false);
     }
-  }, [isWalletConnected, walletProvider]);
+  }, [chainConfig.chainId, chainConfig.type, isWalletConnected, walletProvider]);
 
-  // Function to switch to Base network
-  const switchToBaseNetwork = async (
+  // Function to switch to the selected EVM network
+  const switchToSelectedNetwork = async (
     e?: React.MouseEvent<HTMLButtonElement>,
   ) => {
-    if (!isWalletConnected) return;
+    if (
+      !isWalletConnected ||
+      chainConfig.type !== "EVM" ||
+      !chainConfig.chainId ||
+      wallets.length === 0
+    ) {
+      return;
+    }
     if (e) {
       e.preventDefault();
     }
 
-    await wallets[0].switchChain(8453);
+    await wallets[0].switchChain(chainConfig.chainId);
   };
 
   // Add refs for managing form data
@@ -905,8 +900,8 @@ function PageWrapper({ campaign }: { campaign: TCampaign }) {
 
   // Check network when wallet provider changes
   useEffect(() => {
-    checkBaseNetwork();
-  }, [checkBaseNetwork]);
+    checkSelectedNetwork();
+  }, [checkSelectedNetwork]);
 
   // Scroll to top when step changes
   useEffect(() => {
@@ -2785,8 +2780,8 @@ function PageWrapper({ campaign }: { campaign: TCampaign }) {
       }
 
       // For EVM chains, check network
-      if (chainConfig.type === "EVM" && !isBaseNetwork) {
-        switchToBaseNetwork();
+      if (chainConfig.type === "EVM" && !isSelectedNetwork) {
+        switchToSelectedNetwork();
         return;
       }
 
@@ -2827,10 +2822,10 @@ function PageWrapper({ campaign }: { campaign: TCampaign }) {
       }
 
       // For EVM chains, check network
-      if (chainConfig.type === "EVM" && !isBaseNetwork) {
+      if (chainConfig.type === "EVM" && !isSelectedNetwork) {
         return {
           disabled: false,
-          text: "Switch to Base Network",
+          text: getSwitchNetworkButtonText(chainConfig.name),
         };
       }
 
@@ -2854,7 +2849,7 @@ function PageWrapper({ campaign }: { campaign: TCampaign }) {
       };
     }
     return { disabled: true, text: "Continue" };
-  }, [currentStep, isStep1Valid, isStep2Valid, isAddonsEnabledForCampaign, isAddonsStepValid, reviewStepNumber, isAppropriateWalletConnected, chainConfig, isBaseNetwork, isUpdateAction, hasSufficientBalance, walletBalances]);
+  }, [currentStep, isStep1Valid, isStep2Valid, isAddonsEnabledForCampaign, isAddonsStepValid, reviewStepNumber, isAppropriateWalletConnected, chainConfig, isSelectedNetwork, isUpdateAction, hasSufficientBalance, walletBalances]);
 
   const campaignSteps = useMemo(() => [
     { title: "Details", shortTitle: "Details" },

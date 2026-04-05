@@ -42,7 +42,7 @@ describe("buildDmServiceAddonCreatePayload", () => {
       startDate: "2026-04-05T00:00:00.000Z",
       endDate: "2026-04-08T00:00:00.000Z",
       rewardPool: 50,
-      selectedChain: "base",
+      selectedChain: "hedera",
       tokenAddress: "0x1234",
       defaultMessage: "Hey {{handle}}, quick intro from onboarding.",
       totalUsersToReward: 500,
@@ -51,6 +51,7 @@ describe("buildDmServiceAddonCreatePayload", () => {
     expect(payload.creator_x_handle).toBe("dopamyn");
     expect(payload.parent_id).toBeNull();
     expect(payload.total_users_to_reward).toBe(500);
+    expect(payload.blockchain).toBe("hedera");
     expect(payload.action_config.action_kind).toBe("x_dm");
     expect(payload.action_config.config_json.default_message).toBe(
       "Hey {{handle}}, quick intro from onboarding."

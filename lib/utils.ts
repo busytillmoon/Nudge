@@ -143,6 +143,9 @@ export function getTransactionUrl(chain: string, txHash: string): string {
   } else if (chain === "solana-mainnet" || chain === "solana") {
     // Solana transaction hash doesn't need 0x prefix
     return `https://solscan.io/tx/${txHash}`;
+  } else if (chain === "hedera-testnet" || chain === "hedera") {
+    const normalizedHash = txHash.startsWith("0x") ? txHash : `0x${txHash}`;
+    return `https://hashscan.io/testnet/transaction/${normalizedHash}`;
   }
 
   // Fallback to base for unknown chain types
