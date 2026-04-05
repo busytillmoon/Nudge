@@ -73,13 +73,13 @@ function generateTopAccounts(): TopAccount[] {
 function generateTopTweets(): TopTweet[] {
   const sampleTweets = [
     "Just discovered @dopamyn_fun and I'm blown away by the potential! 🚀",
-    "The mindshare analytics on Dopamyn are next level. This is the future of Web3 growth.",
-    "Participated in my first Dopamyn campaign and the experience was seamless. Highly recommend!",
-    "Dopamyn is revolutionizing how projects engage with their communities. Game changer!",
-    "The ambassador program on Dopamyn is incredible. Real rewards for real engagement.",
-    "Been using Dopamyn for a month now and the analytics insights are invaluable.",
-    "Dopamyn makes Web3 growth accessible to everyone. Love the platform!",
-    "The campaign structure on Dopamyn is so well thought out. Props to the team!",
+    "The mindshare analytics on Nudge are next level. This is the future of Web3 growth.",
+    "Participated in my first Nudge campaign and the experience was seamless. Highly recommend!",
+    "Nudge is revolutionizing how projects engage with their communities. Game changer!",
+    "The ambassador program on Nudge is incredible. Real rewards for real engagement.",
+    "Been using Nudge for a month now and the analytics insights are invaluable.",
+    "Nudge makes Web3 growth accessible to everyone. Love the platform!",
+    "The campaign structure on Nudge is so well thought out. Props to the team!",
   ];
 
   return SAMPLE_ACCOUNTS.slice(0, 8).map((account, index) => ({
@@ -307,9 +307,9 @@ function generateCampaigns(): Quest[] {
 export function getProjectDummyData(projectName: string = "dopamyn_fun"): ProjectDummyData {
   return {
     project: {
-      name: "Dopamyn",
+      name: "Nudge",
       handle: projectName,
-      description: "Top 100 eligible Creators on the Dopamyn Leaderboard can earn rewards for crafting content that captures their passion for all things Dopamyn",
+      description: "Top 100 eligible Creators on the Nudge Leaderboard can earn rewards for crafting content that captures their passion for all things Nudge",
       x_account: "@dopamyn_fun",
       logo: "https://pbs.twimg.com/profile_images/1978917050924818432/CB4GB7Hu_400x400.jpg",
       token: {

@@ -5,9 +5,9 @@ import type { Metadata } from "next";
 import { APP_URL } from "@/lib/constants";
 
 export const metadata: Metadata = {
-  title: "Studio Campaign Hosts | Dopamyn",
+  title: "Studio Campaign Hosts | Nudge",
   description:
-    "Explore campaign hosts on Dopamyn — participation and rewards distributed.",
+    "Explore campaign hosts on Nudge — participation and rewards distributed.",
   alternates: { canonical: `${APP_URL}/studio/brands` },
 };
 

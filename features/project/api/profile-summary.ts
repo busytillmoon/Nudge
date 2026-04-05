@@ -44,7 +44,7 @@ const DOPAMYN_PROFILE_SUMMARY: ProjectProfileSummaryResponse = {
   executive_summary: {
     "Token Utility": {
       summary:
-        "Dopamyn.fun is not associated with any native token. Quest rewards are distributed in USDC on Base.",
+        "Nudge.fun is not associated with any native token. Quest rewards are distributed in USDC on Base.",
       key_points: [
         "No native token",
         "Rewards distributed in USDC on Base",
@@ -69,7 +69,7 @@ const DOPAMYN_PROFILE_SUMMARY: ProjectProfileSummaryResponse = {
     },
     "Project Identity": {
       summary:
-        "Dopamyn positions itself as an AI copilot for performance-driven Web3 marketing and authentic engagement.",
+        "Nudge positions itself as an AI copilot for performance-driven Web3 marketing and authentic engagement.",
       key_points: [
         "AI copilot for marketing",
         "Performance-driven campaigns",
@@ -124,7 +124,7 @@ const DOPAMYN_PROFILE_SUMMARY: ProjectProfileSummaryResponse = {
     ],
     product_ecosystem: [
       {
-        name: "Dopamyn Platform (Quests)",
+        name: "Nudge Platform (Quests)",
         reference: {
           posted: "2026-03-21",
           tweetId: "2035282975504601230",
@@ -133,7 +133,7 @@ const DOPAMYN_PROFILE_SUMMARY: ProjectProfileSummaryResponse = {
           "Quest platform for Web3 campaigns on X with USDC rewards for actions such as follows, reposts, bookmarks, and likes.",
       },
       {
-        name: "Dopamyn Copilot",
+        name: "Nudge Copilot",
         reference: {
           posted: "2026-01-27",
           tweetId: "2016078755761160219",
@@ -253,7 +253,7 @@ const DOPAMYN_PROFILE_SUMMARY: ProjectProfileSummaryResponse = {
         "Expanded task coverage to include bookmark and like actions.",
     },
     {
-      name: "New Dopamyn Platform & Upcoming DM Actions",
+      name: "New Nudge Platform & Upcoming DM Actions",
       reference: {
         posted: "2026-03-16",
         tweetId: "2033610838356201823",
@@ -327,7 +327,7 @@ const DOPAMYN_PROFILE_SUMMARY: ProjectProfileSummaryResponse = {
     upcoming: [],
   },
   one_line_description:
-    "Dopamyn.fun is an AI-powered marketing copilot enabling Web3 projects to launch performance-driven social quests with instant, on-chain rewards.",
+    "Nudge.fun is an AI-powered marketing copilot enabling Web3 projects to launch performance-driven social quests with instant, on-chain rewards.",
   community_initiatives: [
     {
       name: "South Korea Community Growth Partnership with Coiniseasy",

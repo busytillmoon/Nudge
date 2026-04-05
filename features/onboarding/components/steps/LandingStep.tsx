@@ -34,7 +34,7 @@ const brandActions: RecommendedAction[] = [
   { label: "Connect channels", points: "+0.5", icon: <Plus className="w-4 h-4" /> },
   { label: "Add competitors", points: "+1", icon: <Target className="w-4 h-4" /> },
   { label: "Analyze overlap", points: "+1", icon: <BarChart3 className="w-4 h-4" /> },
-  { label: "Launch first Dopamyn campaign", points: "+2", icon: <Zap className="w-4 h-4" /> },
+  { label: "Launch first Nudge campaign", points: "+2", icon: <Zap className="w-4 h-4" /> },
 ];
 
 const individualActions: RecommendedAction[] = [

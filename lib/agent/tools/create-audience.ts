@@ -122,7 +122,7 @@ export function createCreateAudienceTool(authHeader: string | null) {
             return {
               success: false,
               error:
-                "Creating audiences requires a Dopamyn subscription. " +
+                "Creating audiences requires a Nudge subscription. " +
                 "Let me know if you'd like to check subscription options.",
               subscriptionRequired: true,
             };

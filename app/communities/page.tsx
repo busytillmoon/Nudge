@@ -7,7 +7,7 @@ const domain = APP_URL ;
 
 export const metadata: Metadata = {
   title: "Communities",
-  description: "Join Web3 communities and connect with like-minded creators and projects on Dopamyn.",
+  description: "Join Web3 communities and connect with like-minded creators and projects on Nudge.",
   alternates: {
     canonical: `${domain}/communities`,
   },

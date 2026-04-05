@@ -17,7 +17,7 @@ function PwaInstallDialog({ children }: { children?: React.ReactNode }) {
           <Image
             className="border-subtle-border border-[0.5px] rounded-lg shadow-lg shadow-black/20 dark:shadow-white/10 "
             src="/icons/icon-512.png"
-            alt="Dopamyn App Icon"
+            alt="Nudge App Icon"
             width={64}
             height={64}
           />
@@ -33,7 +33,7 @@ function PwaInstallDialog({ children }: { children?: React.ReactNode }) {
         </p>
 
         <p className="text-center pb-8 text-secondary-text">
-          You'll now be able to use Dopamyn on your Phone with 1 tap.
+          You'll now be able to use Nudge on your Phone with 1 tap.
         </p>
       </DialogContent>
     </Dialog>

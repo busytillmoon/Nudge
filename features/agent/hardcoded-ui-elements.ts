@@ -80,14 +80,14 @@ export function buildHardcodedUiElementsTranscript(
                 items: [
                   {
                     handle: "dopamynvc",
-                    name: "Dopamyn VC",
+                    name: "Nudge VC",
                     tags: ["vc"],
                     followers: 1200,
                     qualityScore: 92,
                   },
                   {
                     handle: "dopamynops",
-                    name: "Dopamyn Ops",
+                    name: "Nudge Ops",
                     tags: ["community"],
                     followers: 860,
                     qualityScore: 88,
@@ -103,14 +103,14 @@ export function buildHardcodedUiElementsTranscript(
           toolCallId: "tool-hardcoded-memory",
           state: "output-available",
           input: {
-            companyName: "Dopamyn",
+            companyName: "Nudge",
             role: "Growth lead",
             goals: ["Improve agent chat UI coverage"],
           },
           output: {
             success: true,
             agentProfile: {
-              companyName: "Dopamyn",
+              companyName: "Nudge",
               role: "Growth lead",
               goals: ["Improve agent chat UI coverage"],
             },

@@ -6,8 +6,8 @@ import { APP_URL } from "@/lib/constants";
 const domain = APP_URL;
 
 export const metadata: Metadata = {
-  title: "Followers analytics | Your Dopamyn Account & Settings",
-  description: "View and manage your Dopamyn profile. Track your earnings, referrals, leaderboard rank, and update your wallet addresses.",
+  title: "Followers analytics | Your Nudge Account & Settings",
+  description: "View and manage your Nudge profile. Track your earnings, referrals, leaderboard rank, and update your wallet addresses.",
   alternates: {
     canonical: `${domain}/data-room/follower-analytics`,
   },

@@ -42,7 +42,7 @@ export function ReferralsPanel() {
 
   const shareReferralOnTelegram = () => {
     if (!referralUrl) return;
-    const shareText = `Dopamyn is doing great by helping you turn your Web3 Influence into $$$$.\n\nJoin me on @dopamyn_fun and earn 10 DOPE upon joining with my referral URL:\n\n${referralUrl}`;
+    const shareText = `Nudge is doing great by helping you turn your Web3 Influence into $$$$.\n\nJoin me on @dopamyn_fun and earn 10 DOPE upon joining with my referral URL:\n\n${referralUrl}`;
     const url = `https://t.me/share/url?url=${encodeURIComponent(
       referralUrl
     )}&text=${encodeURIComponent(shareText)}`;

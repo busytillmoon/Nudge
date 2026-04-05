@@ -113,7 +113,7 @@ export async function GET(request: NextRequest) {
                     src={`${baseUrl}/brand/dopamyn-wordmark-dark.svg`}
                     // width={48}
                     height={48}
-                    alt="Dopamyn"
+                    alt="Nudge"
                     style={{ display: "block" }}
                   />
                   {/* <span
@@ -124,7 +124,7 @@ export async function GET(request: NextRequest) {
                       letterSpacing: "-0.02em",
                     }}
                   >
-                    Dopamyn
+                    Nudge
                   </span> */}
                 </div>
                 <div
@@ -139,7 +139,7 @@ export async function GET(request: NextRequest) {
                   }}
                 >
                   {name} Invited you <br />
-                  to join Dopamyn
+                  to join Nudge
                 </div>
                 <div
                   style={{
@@ -328,7 +328,7 @@ export async function GET(request: NextRequest) {
                   <img
                     src={`${baseUrl}/brand/dopamyn-wordmark-dark.svg`}
                     height={48}
-                    alt="Dopamyn"
+                    alt="Nudge"
                     style={{ display: "block" }}
                   />
                 </div>
@@ -344,7 +344,7 @@ export async function GET(request: NextRequest) {
                   }}
                 >
                   A creator invited you <br />
-                  to join Dopamyn
+                  to join Nudge
                 </div>
                 <div
                   style={{

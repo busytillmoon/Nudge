@@ -5,9 +5,9 @@ import { Loader2 } from "@/components/icons";
 import { IntegrationsClient } from "./IntegrationsClient";
 
 export const metadata: Metadata = {
-  title: "Integrations | Dopamyn Studio",
+  title: "Integrations | Nudge Studio",
   description:
-    "Connect external services to your Dopamyn Studio — set up 𝕏 DM automations, manage connected accounts, and streamline your outreach workflow.",
+    "Connect external services to your Nudge Studio — set up 𝕏 DM automations, manage connected accounts, and streamline your outreach workflow.",
   alternates: {
     canonical: `${APP_URL}/studio/integrations`,
   },

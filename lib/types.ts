@@ -152,8 +152,8 @@ export type UserType = {
   is_external_smart_follower?: boolean; // Backend field, is_smart_account is convenience field
   onboarding_completed?: boolean | string | number;
   subscription_type?: string | null;  // Twitter subscription type
-  dopamyn_plan_tier?: string | null;  // Dopamyn paid tier (vip, general, etc.)
-  subscription_expires_at?: string | null;  // When Dopamyn paid subscription ends
+  dopamyn_plan_tier?: string | null;  // Nudge paid tier (vip, general, etc.)
+  subscription_expires_at?: string | null;  // When Nudge paid subscription ends
 };
 
 export interface HeatmapData {

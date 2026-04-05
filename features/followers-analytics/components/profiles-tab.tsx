@@ -692,7 +692,7 @@ function FollowersList({
     }
 
     return (
-      `Dopamyn is doing great by helping you turn your Web3 Influence into $$$$.\n\n` +
+      `Nudge is doing great by helping you turn your Web3 Influence into $$$$.\n\n` +
       `Join me on @dopamyn_fun and earn 10 DOPE upon joining with my referral URL:\n` +
       `${referralUrl}`
     );
@@ -883,7 +883,7 @@ function FollowersList({
           <DialogHeader>
             <DialogTitle>Invite @{inviteTarget?.username}</DialogTitle>
             <DialogDescription>
-              Choose how you want to invite this account to Dopamyn.
+              Choose how you want to invite this account to Nudge.
             </DialogDescription>
           </DialogHeader>
 

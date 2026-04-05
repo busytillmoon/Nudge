@@ -1307,7 +1307,7 @@ export function ActionCampaignPage({ actionKind, hideHeader = false, forceDemo =
       : ownConnectionState === "scope_missing"
         ? `Reconnect ${ownXAccountLabel} and approve DM permissions to send campaign DMs. Other connected X accounts can't be used here.`
         : ownConnectionState === "missing_handle"
-          ? "Add your X handle to your Dopamyn profile first, then connect it with DM permissions."
+          ? "Add your X handle to your Nudge profile first, then connect it with DM permissions."
           : `Connect ${ownXAccountLabel} with DM permissions to send campaign DMs. Other connected X accounts can't be used here.`;
   const ownConnectionButtonLabel =
     ownConnectionState === "scope_missing"
@@ -3079,7 +3079,7 @@ export function ActionCampaignPage({ actionKind, hideHeader = false, forceDemo =
                       : ownConnectionState === "scope_missing"
                         ? `Reconnect ${ownXAccountLabel} with DM permissions to send campaign DMs and earn for them.`
                         : ownConnectionState === "missing_handle"
-                          ? "Add your X handle to your Dopamyn profile before using DM actions."
+                          ? "Add your X handle to your Nudge profile before using DM actions."
                           : `Connect ${ownXAccountLabel} with DM permissions to send campaign DMs and earn for them.`;
                 ctaLabel = "Own X required";
                 ctaVariant = "outline";
@@ -3250,13 +3250,13 @@ export function ActionCampaignPage({ actionKind, hideHeader = false, forceDemo =
                 icon: <UserCheckIcon className="h-5 w-5 text-red" />,
                 title: "Open the preset instantly",
                 description:
-                  "Tap the DM button and Dopamyn reserves that participant for you right away, then opens the preset DM with the task details already loaded.",
+                  "Tap the DM button and Nudge reserves that participant for you right away, then opens the preset DM with the task details already loaded.",
               },
               {
                 icon: <MessageSquareIcon className="h-5 w-5 text-red" />,
                 title: "Review and send",
                 description:
-                  "You can make light edits before sending. Dopamyn delivers the DM through your connected X account using XDM.",
+                  "You can make light edits before sending. Nudge delivers the DM through your connected X account using XDM.",
               },
               {
                 icon: <DollarSignIcon className="h-5 w-5 text-red" />,

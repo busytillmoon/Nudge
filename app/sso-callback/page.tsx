@@ -40,14 +40,14 @@ const STATUS_CONFIG: Record<Status, { headline: string; subtext: string }> = {
   },
   signing_up: {
     headline: 'Creating your account',
-    subtext: 'Setting up your Dopamyn profile...',
+    subtext: 'Setting up your Nudge profile...',
   },
   success_signin: {
     headline: 'Welcome back!',
     subtext: 'Taking you to your dashboard.',
   },
   success_signup: {
-    headline: 'Welcome to Dopamyn!',
+    headline: 'Welcome to Nudge!',
     subtext: "Let's get you set up.",
   },
   cancelled: {

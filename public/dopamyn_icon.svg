@@ -1,14 +1,15 @@
-<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-<path d="M18.5481 11.1013C19.8849 9.24377 19.4644 6.69461 17.6085 5.40601C15.7521 4.11906 13.1633 4.58093 11.8248 6.43794L9.5909 9.54055L16.3136 14.2028L18.5475 11.1002L18.5481 11.1013Z" fill="url(#paint0_linear_18366_36158)"/>
-<path d="M11.4873 18.3264C9.65426 19.7127 7.05891 19.3892 5.68802 17.6051C4.31766 15.8194 4.69243 13.2494 6.52385 11.8625L9.58447 9.54713L14.5469 16.0116L11.4862 18.3269L11.4873 18.3264Z" fill="url(#paint1_linear_18366_36158)"/>
-<defs>
-<linearGradient id="paint0_linear_18366_36158" x1="10.9" y1="7.23318" x2="18.2333" y2="11.9999" gradientUnits="userSpaceOnUse">
-<stop stop-color="#8A393A"/>
-<stop offset="1" stop-color="#F0595B"/>
-</linearGradient>
-<linearGradient id="paint1_linear_18366_36158" x1="6.13346" y1="12" x2="11.0496" y2="18.6205" gradientUnits="userSpaceOnUse">
-<stop stop-color="#BFBFBF"/>
-<stop offset="1" stop-color="white"/>
-</linearGradient>
-</defs>
+<svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M33.955 15.9391C37.2718 11.3305 36.2285 5.00579 31.6238 1.80865C27.0179 -1.38437 20.595 -0.238433 17.274 4.36896L11.7315 12.0668L28.411 23.6342L33.9536 15.9364L33.955 15.9391Z" fill="#DB4446"/>
+  <path d="M16.4366 33.8651C11.8885 37.3048 5.44923 36.5023 2.04794 32.0757C-1.35203 27.6451 -0.422197 21.2687 4.1217 17.8278L11.7154 12.0831L24.0275 28.122L16.4338 33.8666L16.4366 33.8651Z" fill="url(#nmSqGrad0)"/>
+  <path d="M23.5615 28.0586L16.2344 33.6025C11.8263 36.9345 5.59668 36.1507 2.31055 31.874C-0.97352 27.5943 -0.081336 21.4259 4.32129 18.0918L11.6523 12.5439L23.5615 28.0586ZM17.542 4.56152C20.76 0.097506 26.9813 -1.00773 31.4355 2.08008C35.8566 5.14983 36.8827 11.205 33.7451 15.6592L33.6855 15.7432L28.332 23.1768L12.1963 11.9863L17.543 4.5625L17.542 4.56152Z" stroke="url(#nmSqGrad1)" stroke-width="0.661695"/>
+  <defs>
+    <linearGradient id="nmSqGrad0" x1="3.15313" y1="18.1689" x2="19.9414" y2="42.7034" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#BBBBBB"/>
+      <stop offset="1" stop-color="#FDF7F3"/>
+    </linearGradient>
+    <linearGradient id="nmSqGrad1" x1="5.21777" y1="15.538" x2="15.3505" y2="34.5949" gradientUnits="userSpaceOnUse">
+      <stop stop-opacity="0"/>
+      <stop offset="1" stop-opacity="0.08"/>
+    </linearGradient>
+  </defs>
 </svg>

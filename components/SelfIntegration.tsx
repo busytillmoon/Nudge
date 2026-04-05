@@ -9,7 +9,7 @@ const userId = uuidv4();
 
 // Create a SelfApp instance using the builder pattern
 const selfApp = new SelfAppBuilder({
-  appName: "Dopamyn",
+  appName: "Nudge",
   scope: "DOPE-communities-application",
   endpoint: "https://api.dopamyn.fun/node/verify",
   endpointType: "https",

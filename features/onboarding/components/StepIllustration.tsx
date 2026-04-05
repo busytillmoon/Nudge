@@ -9,7 +9,7 @@ const STEP_IMAGE_MAP: Record<string, { src: string; alt: string }> = {
   "individual-goals": { src: "/earn.png", alt: "Goal setup preview" },
   "brand-type": { src: "/bb.png", alt: "Brand type preview" },
   "brand-stage": { src: "/baseBatch.png", alt: "Brand stage preview" },
-  "brand-token": { src: "/dope.png", alt: "Token setup preview" },
+  "brand-token": { src: "/icons/nudge/nudge-mark.svg", alt: "Token setup preview" },
   "brand-goals": { src: "/landingPageBg.png", alt: "Brand goals preview" },
   entry: { src: "/onboardingBg.png", alt: "Onboarding preview" },
 };

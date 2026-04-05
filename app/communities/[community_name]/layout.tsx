@@ -73,7 +73,7 @@ export async function generateMetadata({
   const title = community.name || community.project_name || community.project_handle || "Community";
   const handle = community.project_handle || community_name;
   const description = community.description || 
-    `${title}${community.project_symbol ? ` (${community.project_symbol})` : ""} on Dopamyn. ${community.active_quests > 0 ? `${community.active_quests} active campaigns. ` : ""}${community.followers > 0 ? `${community.followers.toLocaleString()} followers. ` : ""}Join this Web3 community and participate in campaigns.`;
+    `${title}${community.project_symbol ? ` (${community.project_symbol})` : ""} on Nudge. ${community.active_quests > 0 ? `${community.active_quests} active campaigns. ` : ""}${community.followers > 0 ? `${community.followers.toLocaleString()} followers. ` : ""}Join this Web3 community and participate in campaigns.`;
 
   // Create OG image URL - use community image if available, otherwise default
   const ogImageUrl = community.image 
@@ -91,7 +91,7 @@ export async function generateMetadata({
       title,
       description,
       url: pageUrl,
-      siteName: "Dopamyn",
+      siteName: "Nudge",
       images: [
         {
           url: ogImageUrl,

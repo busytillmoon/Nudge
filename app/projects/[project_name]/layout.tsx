@@ -20,7 +20,7 @@ export async function generateMetadata({
   const domain = APP_URL;
   const title = `Project | ${formatProjectTitle(project_name)}`;
   const description =
-    "Explore the live project page with campaign, mindshare, and analytics context on Dopamyn.";
+    "Explore the live project page with campaign, mindshare, and analytics context on Nudge.";
   const ogImageUrl = `${domain}/api/og`;
   const pageUrl = `${domain}/projects/${project_name}`;
 
@@ -32,7 +32,7 @@ export async function generateMetadata({
       title,
       description,
       url: pageUrl,
-      siteName: "Dopamyn",
+      siteName: "Nudge",
       images: [
         {
           url: ogImageUrl,

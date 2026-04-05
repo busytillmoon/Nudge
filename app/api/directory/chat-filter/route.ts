@@ -43,7 +43,7 @@ export async function POST(request: Request) {
 
     const availableOptions = body.availableOptions ?? {};
     const prompt = [
-      "You translate Dopamyn directory requests into a flat AND-based search query.",
+      "You translate Nudge directory requests into a flat AND-based search query.",
       "Return only filters that exist in the supported field catalog.",
       "Always prefer the provided option values when they match the user's intent.",
       "Output schema is strict.",

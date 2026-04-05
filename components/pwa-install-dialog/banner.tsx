@@ -4,7 +4,6 @@ import { XIcon } from "@/components/icons";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { DialogTrigger } from "@/components/ui/dialog";
 import { AnimatePresence, motion } from "framer-motion";
-import DopamynIcon from "@/public/icons/DopamynIcon";
 
 const key = "PWA_INSTALL_BANNER";
 const getStorage = () => {
@@ -104,10 +103,10 @@ function Inner({
       exit={{ height: 0 }}
     >
       <div className="flex flex-row items-center gap-2 p-2">
-        <DopamynIcon />
+        <img src="/icons/nudge/nudge-mark.svg" alt="" aria-hidden="true" width={24} height={24} className="h-6 w-6" />
         <div className="flex flex-col items-start">
           <p className="text-xs font-bold ">
-            Add Dopamyn app to home screen.
+            Add Nudge app to home screen.
           </p>
           <p className="text-xs text-left">1-tap access on your phone </p>
         </div>

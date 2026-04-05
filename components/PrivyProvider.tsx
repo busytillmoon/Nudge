@@ -24,7 +24,7 @@ export default function PrivyProvider({ children }: PrivyProviderProps) {
         appearance: {
           theme: "light",
           accentColor: "#676FFF",
-          logo: `${APP_URL}/dope.png`,
+          logo: `${APP_URL}/icons/nudge/nudge-mark.svg`,
           walletChainType: "ethereum-and-solana",
         },
         embeddedWallets: {

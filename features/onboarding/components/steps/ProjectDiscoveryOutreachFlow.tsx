@@ -11,7 +11,7 @@ import { getServiceFeeLabel } from "@/lib/constants";
 import { TransactionModal } from "@/features/campaign/components/transaction-modal";
 import { useUser } from "@/lib/auth/context/user-context";
 import { useOnboardingDmCampaignLauncher } from "@/features/onboarding/hooks/useOnboardingDmCampaignLauncher";
-import DopamynIcon from "@/public/icons/DopamynIcon";
+import { useToast } from "@/hooks/use-toast";
 import {
   calculateOutreachBudgetSummary,
   findOutreachTemplate,
@@ -54,12 +54,18 @@ function AssistantBubble({
     <div className="animate-in fade-in-0 slide-in-from-bottom-4 duration-500">
       <div className="flex gap-3">
         <Avatar className="mt-0.5 h-10 w-10 border border-subtle-border bg-primary-card">
-          <AvatarFallback className="bg-primary-card text-red">
-            <DopamynIcon width="22" height="22" aria-hidden="true" />
+          <AvatarFallback className="bg-primary-card p-0">
+            <img
+              src="/icons/nudge/nudge-mark.svg"
+              alt="Nudge"
+              width={24}
+              height={24}
+              className="h-6 w-6"
+            />
           </AvatarFallback>
         </Avatar>
         <div className="min-w-0 flex-1">
-          <p className="text-sm font-semibold text-primary-text">Dopamyn</p>
+          <p className="text-sm font-semibold text-primary-text">Nudge</p>
           {children}
         </div>
       </div>
@@ -89,6 +95,7 @@ export function ProjectDiscoveryOutreachFlow({
   accountCount,
 }: ProjectDiscoveryOutreachFlowProps) {
   const router = useRouter();
+  const { toast } = useToast();
   const { user } = useUser();
   const dmCampaignLauncher = useOnboardingDmCampaignLauncher();
   const [isPlannerOpen, setIsPlannerOpen] = useState(false);
@@ -186,6 +193,45 @@ export function ProjectDiscoveryOutreachFlow({
       messageTemplate: selectedTemplateBody,
       recipientCount: reachableProfiles,
     });
+  };
+
+  const handleSaveAsDraft = () => {
+    if (!budgetSummary || !selectedTemplateBody) {
+      return;
+    }
+
+    try {
+      const draft = {
+        handle,
+        budgetAmount: budgetSummary.subtotal,
+        serviceFee: budgetSummary.serviceFee,
+        totalAmount: budgetSummary.totalAmount,
+        recipientCount: reachableProfiles,
+        messageTemplate: selectedTemplateBody,
+        templateLabel: selectedTemplateLabel,
+        savedAt: new Date().toISOString(),
+      };
+
+      if (typeof window !== "undefined") {
+        window.localStorage.setItem(
+          "dopamyn.outreach-draft",
+          JSON.stringify(draft)
+        );
+      }
+
+      toast({
+        title: "Draft saved",
+        description: "Your outreach plan is saved. Pick it up any time from Home.",
+      });
+
+      router.push("/home");
+    } catch {
+      toast({
+        title: "Couldn't save draft",
+        description: "Please try again or launch the campaign directly.",
+        variant: "destructive",
+      });
+    }
   };
 
   return (
@@ -470,6 +516,14 @@ export function ProjectDiscoveryOutreachFlow({
                   className="rounded-2xl px-5"
                 >
                   Change budget
+                </Button>
+                <Button
+                  type="button"
+                  variant="ghost"
+                  onClick={handleSaveAsDraft}
+                  className="rounded-2xl px-5"
+                >
+                  Skip and save as draft
                 </Button>
               </div>
             </div>

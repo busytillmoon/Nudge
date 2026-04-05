@@ -53,7 +53,7 @@ export async function GET(request: NextRequest) {
         // ignore parse failures
       }
 
-      console.error("Error fetching common followers v2 from Dopamyn API:", {
+      console.error("Error fetching common followers v2 from Nudge API:", {
         status: response.status,
         short_id,
       });

@@ -138,7 +138,7 @@ export function createSearchDirectoryTool(
 ) {
   return tool({
     description:
-      "Search the Dopamyn directory for accounts matching filters. Use when the user wants to find people, projects, VCs, traders, KOLs, or any accounts by tags, profession, location, events, follower counts, quality score, etc. This is the default tool for general account discovery.",
+      "Search the Nudge directory for accounts matching filters. Use when the user wants to find people, projects, VCs, traders, KOLs, or any accounts by tags, profession, location, events, follower counts, quality score, etc. This is the default tool for general account discovery.",
     inputSchema: z.object({
       summary: z
         .string()

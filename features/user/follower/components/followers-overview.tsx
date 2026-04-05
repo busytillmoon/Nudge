@@ -39,9 +39,9 @@ interface D3Node extends d3.SimulationNodeDatum {
   fy?: number | null;
 }
 
-// Color scheme for tags - Updated for Dopamyn theme with distinctive colors
+// Color scheme for tags - Updated for Nudge theme with distinctive colors
 const TAG_COLORS = {
-  influencer: "#00D992", // Primary Dopamyn green
+  influencer: "#00D992", // Primary Nudge green
   project: "#3B82F6", // Blue for projects
   project_member: "#8B5CF6", // Purple for project members
   project_coin: "#F59E0B", // Amber/orange for project coins

@@ -1,56 +1,62 @@
 type IconProps = {
-  /** Fill for wordmark paths. Defaults to theme brand color (`--logo-wordmark`), not inherited text color. */
+  /** Kept for backwards compatibility — ignored now that the logo is an asset SVG. */
   color?: string;
   width?: string | number;
   height?: string | number;
-} & React.SVGProps<SVGSVGElement>;
+  className?: string;
+  "aria-hidden"?: boolean;
+  "aria-label"?: string;
+  role?: string;
+};
 
+/**
+ * Nudge wordmark + icon. Ships two prerendered SVG assets (light and dark theme)
+ * and swaps between them via the Tailwind `dark:` variant so the logo always has
+ * the right contrast against the current background.
+ */
 const LogoFullIcon: React.FC<IconProps> = ({
   width = "104",
   height = "36",
-  color,
+  color: _color,
   className,
-  role,
   "aria-hidden": ariaHidden,
   "aria-label": ariaLabel,
-  ...props
 }) => {
-  const fill = color ?? "var(--logo-wordmark)";
+  const widthNum = typeof width === "number" ? width : Number.parseFloat(width);
+  const heightNum = typeof height === "number" ? height : Number.parseFloat(height);
+  const safeWidth = Number.isFinite(widthNum) ? widthNum : 104;
+  const safeHeight = Number.isFinite(heightNum) ? heightNum : 36;
 
   return (
-    <svg
-      width={width}
-      height={height}
-      viewBox="48 0 104 36"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
+    <span
       className={className}
-      role={ariaHidden ? undefined : role ?? "img"}
+      style={{
+        display: "inline-flex",
+        alignItems: "center",
+        width: safeWidth,
+        height: safeHeight,
+      }}
+      role={ariaHidden ? undefined : "img"}
       aria-hidden={ariaHidden}
-      aria-label={ariaHidden ? undefined : ariaLabel ?? "Dopamyn"}
-      {...props}
+      aria-label={ariaHidden ? undefined : ariaLabel ?? "Nudge"}
     >
-      <path
-        d="M138.631 33.132V2.86787H151.37V6.28755H142.35V15.8199H150.771V19.0259H142.35V26.6575H151.797V33.132H138.631Z"
-        fill={fill}
+      <img
+        src="/icons/nudge/nudge-36-light.svg"
+        alt=""
+        aria-hidden="true"
+        width={safeWidth}
+        height={safeHeight}
+        className="block h-full w-full object-contain dark:hidden"
       />
-      <path
-        d="M134.947 31.329C133.984 32.0659 132.821 32.6612 131.461 33.1147C130.1 33.5682 128.499 33.7949 126.656 33.7949C124.757 33.7949 123.057 33.4123 121.554 32.647C120.081 31.8817 118.819 30.8188 117.77 29.4582C116.75 28.0694 115.956 26.4112 115.39 24.4838C114.851 22.5563 114.582 20.4163 114.582 18.0637C114.582 15.7111 114.851 13.5711 115.39 11.6437C115.956 9.68793 116.75 8.0156 117.77 6.62671C118.791 5.20949 120.01 4.11822 121.427 3.35291C122.872 2.58761 124.474 2.20496 126.231 2.20496C128.272 2.20496 129.973 2.55927 131.333 3.26789C132.722 3.94815 133.813 4.81266 134.607 5.8614L130.908 10.8359C129.888 9.41865 128.499 8.71003 126.742 8.71003C125.806 8.71003 124.998 8.96513 124.318 9.47533C123.638 9.95719 123.071 10.6233 122.617 11.4736C122.164 12.324 121.824 13.316 121.597 14.4498C121.399 15.5836 121.299 16.7882 121.299 18.0637C121.299 19.3392 121.399 20.5439 121.597 21.6777C121.795 22.8114 122.107 23.8035 122.532 24.6538C122.986 25.5042 123.539 26.1844 124.191 26.6946C124.871 27.2048 125.679 27.4599 126.614 27.4599C127.634 27.4599 128.428 27.2474 128.995 26.8222V21.21H125.764V15.3001H134.947V31.329Z"
-        fill={fill}
+      <img
+        src="/icons/nudge/nudge-36-dark.svg"
+        alt=""
+        aria-hidden="true"
+        width={safeWidth}
+        height={safeHeight}
+        className="hidden h-full w-full object-contain dark:block"
       />
-      <path
-        d="M48.6001 33.132H52.148H61.9368H66.4252V2.86787H62.8773V26.3782H62.749L53.2167 2.86787H48.6001V33.132Z"
-        fill={fill}
-      />
-      <path
-        d="M87.1902 26.6988C87.5037 25.3594 87.6604 23.9203 87.6604 22.3814V2.50454H83.8133H73.5115H69.6643V22.3814C69.6643 23.9203 69.8068 25.3594 70.0918 26.6988C70.4053 28.0381 70.9182 29.2208 71.6306 30.2467C72.3431 31.2441 73.255 32.042 74.3664 32.6404C75.5063 33.2104 76.9169 33.4954 78.5982 33.4954C80.2796 33.4954 81.6902 33.2104 82.8301 32.6404C83.9985 32.042 84.9389 31.2441 85.6513 30.2467C86.3638 29.2208 86.8767 28.0381 87.1902 26.6988Z"
-        fill={fill}
-      />
-      <path
-        d="M112.232 18.085C112.232 20.3525 111.977 22.4075 111.467 24.2499C110.985 26.0923 110.234 27.6654 109.214 28.9693C108.193 30.2731 106.89 31.2794 105.302 31.988C103.743 32.6966 101.887 33.0509 99.7325 33.0509H91.2717V2.94901H99.7325C101.887 2.94901 103.743 3.30331 105.302 4.01193C106.89 4.72054 108.193 5.74095 109.214 7.07314C110.234 8.37699 110.985 9.96428 111.467 11.835C111.977 13.6774 112.232 15.7607 112.232 18.085ZM105.387 18.085C105.387 15.0521 104.863 12.7704 103.814 11.2398C102.794 9.68083 101.462 8.90136 99.8175 8.90136H98.1594V27.0985H99.8175C101.462 27.0985 102.794 26.3332 103.814 24.8026C104.863 23.2437 105.387 21.0045 105.387 18.085Z"
-        fill={fill}
-      />
-    </svg>
+    </span>
   );
 };
 

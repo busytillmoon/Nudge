@@ -8,8 +8,8 @@ type Props = { params: Promise<{ handle: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { handle } = await params;
   return {
-    title: `Creator @${handle} | Studio | Dopamyn`,
-    description: `Creator @${handle} — campaigns, participants, and rewards on Dopamyn.`,
+    title: `Creator @${handle} | Studio | Nudge`,
+    description: `Creator @${handle} — campaigns, participants, and rewards on Nudge.`,
   };
 }
 

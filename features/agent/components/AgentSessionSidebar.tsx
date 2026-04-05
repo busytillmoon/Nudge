@@ -23,7 +23,7 @@ export function AgentSessionSidebar({ sessions, activeSessionId, userProfile, us
         <Bot className="h-5 w-5 shrink-0 text-red" />
         <div className="flex min-w-0 flex-1 flex-col gap-0">
           <span className="truncate text-sm font-semibold text-primary-text">
-            Dopamyn Assistant
+            Nudge Assistant
           </span>
           <span className="truncate text-[11px] text-tertiary-text">
             {userProfile.companyName

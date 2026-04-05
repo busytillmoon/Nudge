@@ -1311,7 +1311,7 @@ export function CopilotChatInterface<TTab extends string = string, TSuggestion e
                                                             <div className="flex-shrink-0 w-8 h-8 rounded-full overflow-hidden bg-subtle-bg border border-neutral-border flex items-center justify-center">
                                                                 <Image
                                                                     src="/dopamyn_icon.svg"
-                                                                    alt="Dopamyn AI"
+                                                                    alt="Nudge AI"
                                                                     width={32}
                                                                     height={32}
                                                                     className="w-full h-full object-contain p-1"
@@ -1520,7 +1520,7 @@ export function CopilotChatInterface<TTab extends string = string, TSuggestion e
                                                 <div className="flex-shrink-0 w-7 h-7 rounded-full overflow-hidden bg-subtle-bg border border-neutral-border flex items-center justify-center">
                                                     <Image
                                                         src="/dopamyn_icon.svg"
-                                                        alt="Dopamyn AI"
+                                                        alt="Nudge AI"
                                                         width={28}
                                                         height={28}
                                                         className="w-full h-full object-contain p-0.5"
@@ -1727,7 +1727,7 @@ export function CopilotChatInterface<TTab extends string = string, TSuggestion e
                                 </div>
                             </div>
                             <div className="text-center p-2 bg-primary-bg min-w-5xl">
-                                <p className="text-xs text-secondary-text">Dopamyn is AI and can make mistakes. Please verify. We're only human... wait, we're not! 🤖</p>
+                                <p className="text-xs text-secondary-text">Nudge is AI and can make mistakes. Please verify. We're only human... wait, we're not! 🤖</p>
                             </div>
                         </div>
                     )}

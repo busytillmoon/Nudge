@@ -100,7 +100,7 @@ export function AgentEmptyState({
     ? "Loading directory filters..."
     : catalogError
       ? "Retry loading filters to start chatting..."
-      : "Ask Dopamyn anything...";
+      : "Ask Nudge anything...";
 
   const dynamicSuggestions = buildDynamicSuggestions(userContext);
 

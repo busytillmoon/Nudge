@@ -1,5 +1,5 @@
 export const LOCALHOST_PRODUCTION_CLERK_MESSAGE =
-  "Localhost is using production Clerk keys, and Clerk blocks pk_live authentication on localhost. Use the test env for local auth, or run the app on a Dopamyn HTTPS subdomain instead of localhost.";
+  "Localhost is using production Clerk keys, and Clerk blocks pk_live authentication on localhost. Use the test env for local auth, or run the app on a Nudge HTTPS subdomain instead of localhost.";
 
 function normalizeHostname(hostname?: string | null) {
   return hostname?.trim().toLowerCase() ?? "";

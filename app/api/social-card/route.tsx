@@ -6,7 +6,7 @@ export const runtime = "edge";
 export async function GET(request: NextRequest) {
   try {
     const { searchParams } = new URL(request.url);
-    const name = searchParams.get("name") || "Dopamyn";
+    const name = searchParams.get("name") || "Nudge";
     const handle = searchParams.get("handle") || "dopamyn_fun";
     const smartFollowers = searchParams.get("smartFollowers") || "0";
     const rewards = searchParams.get("rewards") || "0";
@@ -234,7 +234,7 @@ export async function GET(request: NextRequest) {
                 >
                   Exciting Rewards with
                 </span>
-                {/* Dopamyn Logo SVG */}
+                {/* Nudge Logo SVG */}
                 <svg
                   width="228"
                   height="56"

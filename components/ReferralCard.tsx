@@ -31,10 +31,10 @@ export const ReferralCard = ({ referralCode }: ReferralCardProps) => {
     >
       {isImageLoading && (
         <div className="w-full h-full rounded-lg bg-neutral-900 p-4 flex flex-col justify-between">
-          {/* Header with Dopamyn Logo */}
+          {/* Header with Nudge Logo */}
           <div className="flex items-center gap-3">
             <Skeleton className="w-10 h-10 rounded-lg" /> {/* Logo */}
-            <Skeleton className="h-4 w-24" /> {/* Dopamyn text */}
+            <Skeleton className="h-4 w-24" /> {/* Nudge text */}
           </div>
 
           {/* Main Content */}

@@ -276,10 +276,9 @@ export const STUDIO_DIRECT_LINKS: NavLeaf[] = [];
 
 export const STUDIO_SECTIONS: NavSection[] = [
   {
-    id: "studio-live-campaigns",
-    label: "Live Campaigns",
+    id: "studio-participate-and-earn",
+    label: "Participate and Earn",
     headingOnly: true,
-    hideHeading: true,
     defaultOpen: true,
     children: [
       {
@@ -329,7 +328,7 @@ const PRODUCT_NAV: Record<
   }
 > = {
   dopamyn: {
-    switcherTitle: "Dopamyn",
+    switcherTitle: "Nudge",
     landingHref: "/home",
     directLinks: DOPAMYN_DIRECT_LINKS,
     sections: STUDIO_SECTIONS,

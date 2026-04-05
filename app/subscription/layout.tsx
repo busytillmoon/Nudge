@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { APP_URL } from "@/lib/constants";
 
 export const metadata: Metadata = {
-  title: "Subscribe | VIP Plans | Dopamyn",
+  title: "Subscribe | VIP Plans | Nudge",
   description: "Upgrade to VIP for enhanced features. Pay with crypto via NOWPayments.",
   alternates: {
     canonical: `${APP_URL}/subscription`,

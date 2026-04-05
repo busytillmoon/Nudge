@@ -7,7 +7,7 @@ import { APP_URL } from "@/lib/constants";
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: "Follower Analytics | Dopamyn",
+  title: "Follower Analytics | Nudge",
   description:
     "Analyse your follower base — segment by smart followers, influencers, VCs, and more. Build targeted audience lists for campaigns and outreach.",
   alternates: {

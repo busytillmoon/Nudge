@@ -282,7 +282,7 @@ function SummaryCard({ className }: { className?: string }) {
       )}
     >
       <p className="font-heading text-[15px] md:text-[16px] font-medium tracking-[-0.03em] text-[#2f3138] dark:text-[#f3f1ee]">
-        What Dopamyn found
+        What Nudge found
       </p>
       <p className="mt-1 font-body text-[10px] text-[#858894] dark:text-[#9f9aa4]">
         Signals surfaced this week

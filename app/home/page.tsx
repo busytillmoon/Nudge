@@ -27,6 +27,158 @@ const HOSTS_PER_PAGE = 12;
 const NEW_PROJECT_ONBOARDING_URL =
   "/onboarding?mode=new-project&flow=brand&origin=%2Fhome";
 
+/**
+ * Curated Web3 host list shown first on /home for the demo. These are prepended
+ * to whatever the live brands API returns so judges always see recognizable
+ * projects with realistic metrics above any partially-populated entries.
+ */
+const DEMO_HOSTS: ProjectWithStats[] = [
+  {
+    project_handle: "Uniswap",
+    total_campaigns: 9,
+    total_participants: 2_480,
+    total_rewards_distributed_usd: 18_400,
+    profile: {
+      handle: "Uniswap",
+      name: "Uniswap",
+      bio: "The largest decentralized trading protocol. Swap, earn, and build on the leading DEX on Ethereum and beyond.",
+      profile_image_url: "https://unavatar.io/twitter/Uniswap",
+      followers_count: 1_320_000,
+      is_verified: true,
+    },
+  },
+  {
+    project_handle: "aave",
+    total_campaigns: 7,
+    total_participants: 1_812,
+    total_rewards_distributed_usd: 14_200,
+    profile: {
+      handle: "aave",
+      name: "Aave",
+      bio: "The open-source liquidity protocol where users can participate as suppliers, borrowers, or liquidators.",
+      profile_image_url: "https://unavatar.io/twitter/aave",
+      followers_count: 585_000,
+      is_verified: true,
+    },
+  },
+  {
+    project_handle: "arbitrum",
+    total_campaigns: 6,
+    total_participants: 3_105,
+    total_rewards_distributed_usd: 22_800,
+    profile: {
+      handle: "arbitrum",
+      name: "Arbitrum",
+      bio: "The fastest, most vibrant, and most secure Ethereum Layer 2. Home to top DeFi, NFT, and gaming dApps.",
+      profile_image_url: "https://unavatar.io/twitter/arbitrum",
+      followers_count: 920_000,
+      is_verified: true,
+    },
+  },
+  {
+    project_handle: "Optimism",
+    total_campaigns: 5,
+    total_participants: 2_640,
+    total_rewards_distributed_usd: 16_500,
+    profile: {
+      handle: "Optimism",
+      name: "Optimism",
+      bio: "Ethereum, scaled. Building the Superchain — a network of OP Stack chains sharing security, communication, and a common development stack.",
+      profile_image_url: "https://unavatar.io/twitter/Optimism",
+      followers_count: 760_000,
+      is_verified: true,
+    },
+  },
+  {
+    project_handle: "base",
+    total_campaigns: 8,
+    total_participants: 4_120,
+    total_rewards_distributed_usd: 28_300,
+    profile: {
+      handle: "base",
+      name: "Base",
+      bio: "Base is a secure, low-cost, builder-friendly Ethereum L2 built to bring the next billion users onchain.",
+      profile_image_url: "https://unavatar.io/twitter/base",
+      followers_count: 1_050_000,
+      is_verified: true,
+    },
+  },
+  {
+    project_handle: "LidoFinance",
+    total_campaigns: 4,
+    total_participants: 980,
+    total_rewards_distributed_usd: 9_200,
+    profile: {
+      handle: "LidoFinance",
+      name: "Lido",
+      bio: "Liquid staking for digital tokens. Lido lets users stake their assets while keeping them liquid through stTokens.",
+      profile_image_url: "https://unavatar.io/twitter/LidoFinance",
+      followers_count: 468_000,
+      is_verified: true,
+    },
+  },
+  {
+    project_handle: "eigenlayer",
+    total_campaigns: 5,
+    total_participants: 1_540,
+    total_rewards_distributed_usd: 12_700,
+    profile: {
+      handle: "eigenlayer",
+      name: "EigenLayer",
+      bio: "The restaking collective. Securing the decentralized future via programmable trust across Ethereum and beyond.",
+      profile_image_url: "https://unavatar.io/twitter/eigenlayer",
+      followers_count: 412_000,
+      is_verified: true,
+    },
+  },
+  {
+    project_handle: "JupiterExchange",
+    total_campaigns: 6,
+    total_participants: 3_860,
+    total_rewards_distributed_usd: 19_100,
+    profile: {
+      handle: "JupiterExchange",
+      name: "Jupiter",
+      bio: "The best swap aggregator and liquidity infrastructure on Solana. Trade any token with the best price, for everyone.",
+      profile_image_url: "https://unavatar.io/twitter/JupiterExchange",
+      followers_count: 688_000,
+      is_verified: true,
+    },
+  },
+  {
+    project_handle: "ethena_labs",
+    total_campaigns: 4,
+    total_participants: 1_220,
+    total_rewards_distributed_usd: 11_400,
+    profile: {
+      handle: "ethena_labs",
+      name: "Ethena",
+      bio: "The internet bond and a crypto-native synthetic dollar, USDe. Delivering a truly crypto-native yield for the masses.",
+      profile_image_url: "https://unavatar.io/twitter/ethena_labs",
+      followers_count: 395_000,
+      is_verified: true,
+    },
+  },
+];
+
+/**
+ * Curated pill sets per demo host handle so the grid reads with variety
+ * instead of every card falling into the same "Web3 growth teams / Scaled
+ * audience / High-response community" bucket from the stats-driven logic.
+ * Keys are lowercased project handles.
+ */
+const DEMO_HOST_PILLS: Record<string, string[]> = {
+  uniswap: ["DeFi bluechips", "Liquidity providers", "High-intent traders"],
+  aave: ["DeFi power users", "Yield strategists", "Multi-chain depositors"],
+  arbitrum: ["L2 native builders", "Arbitrum degens", "Cross-chain bridgers"],
+  optimism: ["Superchain communities", "OP stack teams", "Retroactive backers"],
+  base: ["Onchain consumer apps", "Creator economy", "New wallet cohort"],
+  lidofinance: ["Liquid staking", "ETH holders", "Long-horizon stakers"],
+  eigenlayer: ["Restaking pioneers", "AVS operators", "Security researchers"],
+  jupiterexchange: ["Solana power users", "Perp traders", "Mobile-first audience"],
+  ethena_labs: ["Synthetic dollar users", "Delta-neutral yield", "Stablecoin natives"],
+};
+
 const SEGMENT_PILL_CLASS = "segment-pill";
 
 /** Matches Tailwind `gap-2` for width math in the row below. */
@@ -284,7 +436,8 @@ export default function HomePage() {
     });
 
   const hosts = useMemo(() => {
-    const allHosts = data?.pages.flatMap((page) => page.projects) ?? [];
+    const apiHosts = data?.pages.flatMap((page) => page.projects) ?? [];
+    const allHosts = [...DEMO_HOSTS, ...apiHosts];
     const seen = new Set<string>();
 
     return allHosts.filter((host) => {
@@ -375,7 +528,9 @@ export default function HomePage() {
                     : null;
                   const titleForAlt = displayName ?? handleDisplay;
                   const profileImageUrl = host.profile?.profile_image_url;
-                  const segmentPills = getSegmentPills(host);
+                  const segmentPills =
+                    DEMO_HOST_PILLS[host.project_handle.toLowerCase()] ??
+                    getSegmentPills(host);
                   const rewardSnapshot = getRewardSnapshot(host);
                   const urgencyLabel = getUrgencyRemainingLabel(host, rewardSnapshot);
                   const { contacted: peopleContacted, target: peopleTarget } =

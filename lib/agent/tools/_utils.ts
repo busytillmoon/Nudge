@@ -71,7 +71,7 @@ interface FetchBackendOpts {
 }
 
 /**
- * Fetches data from the Dopamyn backend.
+ * Fetches data from the Nudge backend.
  *
  * Returns `{ ok, data, status, error }`.  Callers decide how to surface
  * failures to the LLM — the helper never throws.

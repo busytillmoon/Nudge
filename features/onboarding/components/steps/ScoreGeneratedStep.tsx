@@ -118,8 +118,8 @@ export function ScoreGeneratedStep({
             : undefined;
 
         const tweetText = referralUrl
-            ? `I just got a Dopamyn score of ${formatNumber(score)}/${maxScore}! 🎉\n\nJoin me on @dopamyn_fun and turn your Web3 influence into rewards: ${referralUrl}`
-            : `I just got a Dopamyn score of ${formatNumber(score)}/${maxScore}! 🎉\n\nJoin me on @dopamyn_fun and turn your Web3 influence into rewards!`;
+            ? `I just got a Nudge score of ${formatNumber(score)}/${maxScore}! 🎉\n\nJoin me on @dopamyn_fun and turn your Web3 influence into rewards: ${referralUrl}`
+            : `I just got a Nudge score of ${formatNumber(score)}/${maxScore}! 🎉\n\nJoin me on @dopamyn_fun and turn your Web3 influence into rewards!`;
 
         // Open X in a new tab with the tweet text
         const url = `https://x.com/intent/tweet?text=${encodeURIComponent(tweetText)}`;

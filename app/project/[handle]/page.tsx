@@ -12,8 +12,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const normalizedHandle = normalizeHandle(handle);
 
   return {
-    title: `@${normalizedHandle} | Project | Dopamyn`,
-    description: `Project intelligence for @${normalizedHandle} on Dopamyn.`,
+    title: `@${normalizedHandle} | Project | Nudge`,
+    description: `Project intelligence for @${normalizedHandle} on Nudge.`,
   };
 }
 

@@ -42,15 +42,15 @@ export type ProfileDNAIntelligence = {
 
 const DOPAMYN_PROFILE_DNA_INTELLIGENCE: ProfileDNAIntelligence = {
   handle: "@dopamyn_fun",
-  name: "Dopamyn",
+  name: "Nudge",
   oneLineDescription:
-    "Dopamyn is an AI-powered Web3 marketing copilot that turns audience and market intelligence into quests, campaigns, and outreach with instant USDC rewards.",
+    "Nudge is an AI-powered Web3 marketing copilot that turns audience and market intelligence into quests, campaigns, and outreach with instant USDC rewards.",
   marketPosition:
     "AI marketing copilot for Web3 teams running performance-driven growth on X with automated on-chain rewards.",
   methodology:
     "This section is a structured editorial summary assembled from Profile DNA, public product updates, traction signals, and ecosystem references. It is context for agents and operators, not investment advice.",
   overview: [
-    "Dopamyn appears to be building execution infrastructure for Web3 growth teams that want measurable community actions instead of broad, low-trust distribution tactics.",
+    "Nudge appears to be building execution infrastructure for Web3 growth teams that want measurable community actions instead of broad, low-trust distribution tactics.",
     "The product is centered on rewarded social tasks, audience targeting, and campaign analytics, with AI used to generate quests, check submissions, and support narrative development.",
     "The strongest signal in the profile is execution speed: the team has shipped repeatedly across quest types, analytics, regional targeting, payout rails, and upcoming DM actions while showing early global adoption.",
   ],
@@ -83,12 +83,12 @@ const DOPAMYN_PROFILE_DNA_INTELLIGENCE: ProfileDNAIntelligence = {
     {
       title: "Project identity",
       body:
-        "Dopamyn positions itself as an AI copilot for marketing that replaces spray-and-pray growth with performance-driven quests, creator coordination, and authentic community actions.",
+        "Nudge positions itself as an AI copilot for marketing that replaces spray-and-pray growth with performance-driven quests, creator coordination, and authentic community actions.",
     },
     {
       title: "Business model",
       body:
-        "Projects and AI agents fund campaigns in USDC, creators earn for verified social actions, and Dopamyn sits in the execution loop for campaign creation, verification, analytics, and payout.",
+        "Projects and AI agents fund campaigns in USDC, creators earn for verified social actions, and Nudge sits in the execution loop for campaign creation, verification, analytics, and payout.",
     },
     {
       title: "Distribution rail",
@@ -108,20 +108,20 @@ const DOPAMYN_PROFILE_DNA_INTELLIGENCE: ProfileDNAIntelligence = {
     "Campaign analytics cover performance, follower growth, and before/after lift.",
     "Geo-targeted creator selection supports region and country-level campaign targeting.",
     "The task system supports X actions like follows, retweets, bookmarks, likes, and upcoming DM actions.",
-    "Dopamyn Copilot helps teams curate narratives and craft clearer brand messaging.",
+    "Nudge Copilot helps teams curate narratives and craft clearer brand messaging.",
   ],
   recentMomentum: [
     {
       date: "Mar 2026",
       title: "AI quest creation and new task types",
       description:
-        "Dopamyn shipped AI agents for automated quest creation and added bookmark and like actions to the X task loop.",
+        "Nudge shipped AI agents for automated quest creation and added bookmark and like actions to the X task loop.",
     },
     {
       date: "Mar 2026",
       title: "New platform and DM actions direction",
       description:
-        "The team launched a refreshed Dopamyn platform and signaled DM Actions as the next earning and outreach surface.",
+        "The team launched a refreshed Nudge platform and signaled DM Actions as the next earning and outreach surface.",
     },
     {
       date: "Jan 2026",

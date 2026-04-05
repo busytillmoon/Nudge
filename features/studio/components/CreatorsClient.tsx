@@ -168,7 +168,7 @@ export function CreatorsClient() {
               Participants
             </span>
           }
-          description="Here are the participants from campaigns on Dopamyn."
+          description="Here are the participants from campaigns on Nudge."
           size="md"
           className="mb-0"
           action={

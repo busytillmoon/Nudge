@@ -82,7 +82,7 @@ export function createAnalyzeCompetitorsTool(authHeader: string | null) {
       "including followers, smart followers, engagement score, and quality ratio. " +
       "Use when the user asks 'how do I compare to competitors?', 'competitor analysis', " +
       "'benchmark my account', or mentions wanting to see how they stack up. " +
-      "Pulls the competitor list from the user's saved competitors on Dopamyn.",
+      "Pulls the competitor list from the user's saved competitors on Nudge.",
     inputSchema: z.object({
       handles: z
         .array(z.string())
@@ -126,7 +126,7 @@ export function createAnalyzeCompetitorsTool(authHeader: string | null) {
         return {
           success: false,
           error:
-            "No competitors found. The user hasn't saved any competitors on Dopamyn yet. " +
+            "No competitors found. The user hasn't saved any competitors on Nudge yet. " +
             "Suggest they add competitors from the Competitors page, or provide specific handles to compare.",
         };
       }
@@ -203,7 +203,7 @@ export function createAnalyzeCompetitorsTool(authHeader: string | null) {
         comparison,
         competitorsAnalyzed: comparison.filter((c) => !c.isUser).length,
         ...(failedHandles.length > 0
-          ? { failedHandles, note: "Some handles could not be fetched — they may not exist in the Dopamyn database." }
+          ? { failedHandles, note: "Some handles could not be fetched — they may not exist in the Nudge database." }
           : {}),
       };
     },

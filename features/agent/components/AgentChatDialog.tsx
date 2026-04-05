@@ -342,7 +342,7 @@ export default function AgentChatDialog({
           bgBlur
           className="max-w-5xl gap-0 overflow-hidden rounded-[28px] border-neutral-border bg-primary-bg p-0 text-primary-text"
         >
-          <DialogTitle className="sr-only">Dopamyn Assistant</DialogTitle>
+          <DialogTitle className="sr-only">Nudge Assistant</DialogTitle>
           {chatLayout}
         </DialogContent>
       </Dialog>

@@ -239,7 +239,7 @@ const individualSteps: OnboardingStep[] = [
     id: "individual-role",
     type: "multi-select",
     title: "How do you operate in Web3?",
-    description: "This shapes your entire Dopamyn experience — from your dashboard layout to your first recommended actions.",
+    description: "This shapes your entire Nudge experience — from your dashboard layout to your first recommended actions.",
     microcopy: "You can update this anytime in settings.",
     required: true,
     options: [
@@ -331,7 +331,7 @@ const individualSteps: OnboardingStep[] = [
     id: "individual-goals",
     type: "multi-select",
     title: "What outcome matters most to you right now?",
-    description: "Pick up to 3 — these guide which actions Dopamyn pushes first and which reports get priority on your dashboard.",
+    description: "Pick up to 3 — these guide which actions Nudge pushes first and which reports get priority on your dashboard.",
     microcopy: "You can change your goals anytime as your priorities shift.",
     required: true,
     options: [

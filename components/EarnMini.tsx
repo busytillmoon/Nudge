@@ -86,7 +86,7 @@ export default function EarnMini({
 
   const shareOnTelegram = () => {
     const shareUrl = `${domain}?referral_code=${user?.referral_code}`;
-    const shareText = `Dopamyn is doing great by helping you turn your Web3 Influence into $$$$.\n\nJoin me on @dopamyn_fun and earn 10 DOPE upon joining with my referral URL:\n\n${shareUrl}`;
+    const shareText = `Nudge is doing great by helping you turn your Web3 Influence into $$$$.\n\nJoin me on @dopamyn_fun and earn 10 DOPE upon joining with my referral URL:\n\n${shareUrl}`;
     const url = `https://t.me/share/url?url=${encodeURIComponent(
       shareUrl
     )}&text=${encodeURIComponent(shareText)}`;
@@ -152,7 +152,7 @@ export default function EarnMini({
   };
 
   const copyReferralCode = () => {
-    const shareText = `Dopamyn is doing great by helping you turn your Web3 Influence into $$$$.\n\nJoin me on @dopamyn_fun and earn 10 DOPE points upon joining with my referral URL:\n\n${referralUrl}`;
+    const shareText = `Nudge is doing great by helping you turn your Web3 Influence into $$$$.\n\nJoin me on @dopamyn_fun and earn 10 DOPE points upon joining with my referral URL:\n\n${referralUrl}`;
     navigator.clipboard.writeText(shareText);
     setIsCopied(true);
     setTimeout(() => {
@@ -163,7 +163,7 @@ export default function EarnMini({
   const shareOnX = () => {
     if (!referralUrl) return;
     const text = encodeURIComponent(
-      `Dopamyn is doing great by helping you turn your Web3 Influence into $$$$.\n\nJoin me on @dopamyn_fun and earn 10 DOPE points upon joining with my referral URL:\n\n${referralUrl}`
+      `Nudge is doing great by helping you turn your Web3 Influence into $$$$.\n\nJoin me on @dopamyn_fun and earn 10 DOPE points upon joining with my referral URL:\n\n${referralUrl}`
     );
     window.open(`https://twitter.com/intent/tweet?text=${text}`, "_blank");
   };

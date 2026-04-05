@@ -25,7 +25,7 @@ export function OnboardingGreeting({ className }: { className?: string }) {
     <h1 className={cn("onboarding-question px-4 md:px-6", className)}>
       Welcome, {getDisplayName()}
     </h1>
-    <p className="onboarding-subtitle mt-1 px-4 md:px-6">Let&apos;s set up your Dopamyn profile. Takes less than 2 minutes.</p>
+    <p className="onboarding-subtitle mt-1 px-4 md:px-6">Let&apos;s set up your Nudge profile. Takes less than 2 minutes.</p>
   </>
   );
 }

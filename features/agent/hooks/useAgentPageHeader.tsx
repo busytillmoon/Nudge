@@ -47,7 +47,7 @@ export function useAgentPageHeader({
     if (!activeSessionId || !activeSessionTitle) {
       cbRef.current.setHeaderContent(
         <p className="truncate px-1 text-[13px] font-medium text-primary-text">
-          Dopamyn Assistant
+          Nudge Assistant
         </p>
       );
       return () => cbRef.current.setHeaderContent(null);

@@ -472,7 +472,7 @@ function ExportIcpButton({ persona }: { persona: ConsolePersona }) {
 
   const handleExport = () => {
     const exportText = [
-      "Dopamyn ICP Export",
+      "Nudge ICP Export",
       "",
       `Primary target: ${persona.title}`,
       `Lockline: ${persona.lockline}`,

@@ -4,7 +4,7 @@ const domain = APP_URL ;
 
 export const metadata: Metadata = {
   title: "Profile",
-  description: "View your Twitter profile and wallet information on Dopamyn.",
+  description: "View your Twitter profile and wallet information on Nudge.",
   alternates: {
     canonical: `${domain}/profile`,
   },

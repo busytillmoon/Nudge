@@ -76,7 +76,7 @@ export const TransactionModal = ({
             </DialogTitle>
           </DialogHeader>
           <div className="relative py-4">
-            {/* Vertical timeline line - matching Dopamyn theme */}
+            {/* Vertical timeline line - matching Nudge theme */}
             <div className="absolute left-[18px] top-6 bottom-6 w-[1px] bg-card-border z-0">
               {/* Animated progress line */}
               {(() => {
@@ -109,7 +109,7 @@ export const TransactionModal = ({
 
                 return (
                   <div key={index} className="relative flex items-start gap-4">
-                    {/* Step Icon Container - matching Dopamyn stepper style */}
+                    {/* Step Icon Container - matching Nudge stepper style */}
                     <div className="relative z-20 flex-shrink-0">
                       {/* Pulsing ring for processing state */}
                       {isProcessing && (

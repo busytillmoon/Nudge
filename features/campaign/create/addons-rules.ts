@@ -90,7 +90,7 @@ export const CAMPAIGN_ADDON_RULES: Record<CampaignAddonKey, CampaignAddonRule> =
       "Send campaign DM outreach to all eligible KOLs in your selected list.",
     supportedAudienceModes: ["eligible_kol_list"],
     highlights: [
-      "Dopamyn team executes outreach to your eligible list.",
+      "Nudge team executes outreach to your eligible list.",
       "Only charges for selected eligible KOL count.",
     ],
   },

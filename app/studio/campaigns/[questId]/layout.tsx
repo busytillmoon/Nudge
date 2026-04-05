@@ -48,7 +48,7 @@ export async function generateMetadata({
     };
   }
 
-  const title = quest.title + " | Dopamyn Campaign";
+  const title = quest.title + " | Nudge Campaign";
   const creatorHandle = quest.creator_x_handle || "";
   const rewardPool = quest.reward_pool || 0;
   const totalParticipants = quest.total_participants || 0;
@@ -74,7 +74,7 @@ export async function generateMetadata({
       title,
       description,
       url: pageUrl,
-      siteName: "Dopamyn",
+      siteName: "Nudge",
       images: [
         {
           url: ogImageUrl,

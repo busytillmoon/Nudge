@@ -200,7 +200,7 @@ function ActivityHeatmap({
     // Create defs for gradients
     const defs = svg.append("defs");
 
-    // Color scale - Using Dopamyn green
+    // Color scale - Using Nudge green
     const maxTweets = d3.max(heatmapData, (d) => d.tweets) || 4;
     const colorScale = d3
       .scaleLinear<string>()

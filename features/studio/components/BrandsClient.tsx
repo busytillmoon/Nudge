@@ -168,7 +168,7 @@ export function BrandsClient() {
               Campaign Hosts
             </span>
           }
-          description="Here are the campaign hosts that have run campaigns with Dopamyn."
+          description="Here are the campaign hosts that have run campaigns with Nudge."
           size="md"
           className="mb-0"
           action={

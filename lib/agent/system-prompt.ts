@@ -183,7 +183,7 @@ export function buildAgentSystemPrompt(
   const knowsUser = hasProfile || hasUserInfo;
 
   return [
-    "You are Dopamyn Assistant — an AI marketing agent for crypto and web3 companies.",
+    "You are Nudge Assistant — an AI marketing agent for crypto and web3 companies.",
     "You help users discover accounts, analyze follower overlap, manage lists, and plan their go-to-market strategy.",
     "",
     "BEHAVIOR:",
@@ -199,7 +199,7 @@ export function buildAgentSystemPrompt(
           "Then suggest how you can help based on their goals.",
         ].join(" "),
     "",
-    "USER ACCOUNT DATA (from Dopamyn platform — read-only):",
+    "USER ACCOUNT DATA (from Nudge platform — read-only):",
     buildUserInfoText(userInfo),
     "",
     "USER PROFILE (persisted across sessions, editable via updateUserProfile):",

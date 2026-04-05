@@ -35,7 +35,7 @@ const DROPDOWN_OPTIONS = METRIC_OPTIONS.map((o) => ({
 
 const BAR_GRAY = "var(--tertiary-text)";
 const BAR_BOOSTED = "var(--red)"; // primary brand color for boosted posts
-const AVERAGE_LINE_COLOR = "var(--red)"; // Dopamyn brand color for avg line
+const AVERAGE_LINE_COLOR = "var(--red)"; // Nudge brand color for avg line
 
 /** Pulsing glow filter for boosted bars – animate blur for a breathing glow */
 const BAR_GLOW_FILTER = (
@@ -213,7 +213,7 @@ function makeBoostedTopLabel(chartData: ChartDataPoint[]) {
         >
           {payload.cpm != null ? `$${formatCpm(payload.cpm)}` : "Boosted"}
         </text>
-        {/* Dopamyn icon below the number */}
+        {/* Nudge icon below the number */}
         <image
           href="/dopamyn_icon.svg"
           x={cx - iconSize / 2}

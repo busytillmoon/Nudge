@@ -225,7 +225,7 @@ export async function resolveAgentIntent({
   }
 
   const promptText = [
-    "You route Dopamyn agent requests to the single best tool workflow.",
+    "You route Nudge agent requests to the single best tool workflow.",
     "Return a structured object only.",
     "Prioritize workflow continuity across clarification turns.",
     "If the assistant previously asked clarifying questions for a workflow and the user is now answering them, keep the same workflow.",

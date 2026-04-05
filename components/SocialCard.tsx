@@ -43,7 +43,7 @@ export const SocialCard = forwardRef<HTMLDivElement>((props, ref) => {
               />
               <div>
                 <h3 className=" mb-1 text-sm text-[#DFFCF6]">
-                  {user?.name ?? "Dopamyn"}
+                  {user?.name ?? "Nudge"}
                 </h3>
                 <p className="text-2xs text-[#A9F0DF] font-semibold ">
                   @{user?.x_handle ?? "dopamyn_fun"}

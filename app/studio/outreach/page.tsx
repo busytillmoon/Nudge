@@ -6,8 +6,8 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 
 export const metadata: Metadata = {
-  title: "Outreach | Dopamyn",
-  description: "Outreach workspace in Dopamyn Studio.",
+  title: "Outreach | Nudge",
+  description: "Outreach workspace in Nudge Studio.",
   alternates: { canonical: `${APP_URL}/studio/outreach` },
 };
 

@@ -55,16 +55,16 @@ const themeInitScript = `
 `;
 
 const description =
-  "Dopamyn is the AI engine for creators and Web3 brands — track your content, measure impact, and launch automated on-chain reward campaigns. Build community, boost engagement, and grow with real-time insights.";
+  "Nudge is the AI engine for creators and Web3 brands — track your content, measure impact, and launch automated on-chain reward campaigns. Build community, boost engagement, and grow with real-time insights.";
 
 export const metadata: Metadata = {
   title: {
-    default: "Dopamyn | AI Marketing Engine for Web3 Creators & Brands",
+    default: "Nudge | AI Marketing Engine for Web3 Creators & Brands",
     template: "%s",
   },
   description,
   keywords: [
-    "Dopamyn",
+    "Nudge",
     "Dope",
     "Web3",
     "KOL",
@@ -80,32 +80,32 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: APP_URL,
-    title: "Dopamyn | AI Marketing Engine for Web3 Creators & Brands",
+    title: "Nudge | AI Marketing Engine for Web3 Creators & Brands",
     description,
-    siteName: "Dopamyn",
+    siteName: "Nudge",
     images: [
       {
         url: `${APP_URL}/api/og`,
         width: 1200,
         height: 630,
-        alt: "Dopamyn",
+        alt: "Nudge",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Dopamyn | AI Marketing Engine for Web3 Creators & Brands",
+    title: "Nudge | AI Marketing Engine for Web3 Creators & Brands",
     description,
     creator: "@dopamyn_fun",
     site: "@dopamyn_fun",
     images: [`${APP_URL}/api/og`],
   },
   generator: "Next.js",
-  applicationName: "Dopamyn",
+  applicationName: "Nudge",
   referrer: "origin-when-cross-origin",
-  authors: [{ name: "Dopamyn" }],
-  creator: "Dopamyn",
-  publisher: "Dopamyn",
+  authors: [{ name: "Nudge" }],
+  creator: "Nudge",
+  publisher: "Nudge",
   formatDetection: {
     email: false,
     address: false,
@@ -115,53 +115,29 @@ export const metadata: Metadata = {
   icons: {
     icon: [
       {
-        sizes: "192x192",
-        url: "/icons/icon-192.png",
-      },
-      {
-        sizes: "512x512",
-        url: "/icons/icon-512.png",
+        url: "/favicon-nudge.svg",
+        type: "image/svg+xml",
       },
     ],
-    shortcut: "/favicon.ico",
+    shortcut: "/favicon-nudge.svg",
     apple: [
       {
-        sizes: "120x120",
-        url: "/icons/icon-120.png",
-      },
-      {
-        sizes: "180x180",
-        url: "/icons/icon-180.png",
-      },
-      {
-        sizes: "192x192",
-        url: "/icons/icon-192.png",
-      },
-      {
-        sizes: "512x512",
-        url: "/icons/icon-512.png",
+        url: "/favicon-nudge.svg",
+        type: "image/svg+xml",
       },
     ],
     other: [
       {
-        url: "/favicon.ico",
+        url: "/favicon-nudge.svg",
         rel: "icon",
-        sizes: "any",
-        type: "image/x-icon",
-      },
-      {
-        url: "/favicon-dope.svg",
-        rel: "icon",
-        sizes: "any",
         type: "image/svg+xml",
-        media: "(min-width: 768px)",
       },
     ],
   },
   appleWebApp: {
     capable: true,
     statusBarStyle: "black",
-    title: "Dopamyn",
+    title: "Nudge",
   },
   robots: {
     index: true,
@@ -204,9 +180,9 @@ export default async function RootLayout({
       <head>
         <meta
           name="keywords"
-          content="Dopamyn, Dope, Web3, KOL, Influencer Marketing, Crypto, Blockchain, Decentralized, AI, Campaign Management, Mindshare"
+          content="Nudge, Dope, Web3, KOL, Influencer Marketing, Crypto, Blockchain, Decentralized, AI, Campaign Management, Mindshare"
         />
-        <meta name="author" content="Dopamyn" />
+        <meta name="author" content="Nudge" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         {/* Web App Manifest - using crossOrigin to handle 401 auth issues */}
         <link
@@ -220,8 +196,7 @@ export default async function RootLayout({
         <link rel="preconnect" href="https://auth.privy.io" />
         <link rel="preconnect" href="https://oauth.telegram.org" />
         {/* Fonts loaded via @font-face in globals.css */}
-        <link rel="icon" href="/favicon.ico" sizes="any" />
-        <link rel="icon" href="/favicon-dope.svg" type="image/svg+xml" />
+        <link rel="icon" href="/favicon-nudge.svg" type="image/svg+xml" />
 
         {/* Structured Data - Organization Schema */}
         <script
@@ -230,11 +205,11 @@ export default async function RootLayout({
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "Organization",
-              name: "Dopamyn",
+              name: "Nudge",
               url: domain,
               logo: `${domain}/brand/dopamyn-wordmark-light.svg`,
               description:
-                "Dopamyn is the AI engine for creators and Web3 brands — track your content, measure impact, and launch automated on-chain reward campaigns. Build community, boost engagement, and grow with real-time insights.",
+                "Nudge is the AI engine for creators and Web3 brands — track your content, measure impact, and launch automated on-chain reward campaigns. Build community, boost engagement, and grow with real-time insights.",
               sameAs: [
                 "https://x.com/dopamyn_fun",
                 "https://www.youtube.com/@dopamynfun",
@@ -258,13 +233,13 @@ export default async function RootLayout({
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "WebSite",
-              name: "Dopamyn",
+              name: "Nudge",
               url: domain,
               description:
-                "Dopamyn is the AI engine for creators and Web3 brands — track your content, measure impact, and launch automated on-chain reward campaigns. Build community, boost engagement, and grow with real-time insights.",
+                "Nudge is the AI engine for creators and Web3 brands — track your content, measure impact, and launch automated on-chain reward campaigns. Build community, boost engagement, and grow with real-time insights.",
               publisher: {
                 "@type": "Organization",
-                name: "Dopamyn",
+                name: "Nudge",
                 logo: {
                   "@type": "ImageObject",
                   url: `${domain}/brand/dopamyn-wordmark-light.svg`,

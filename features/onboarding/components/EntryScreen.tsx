@@ -357,7 +357,7 @@ export function EntryScreen({ onFlowSelect }: EntryScreenProps) {
             <div className="mb-6 text-center">
               <h1 className="onboarding-question mb-2">Tell us about yourself</h1>
               <p className="onboarding-subtitle">
-                This takes under a minute and customizes everything you see on Dopamyn.
+                This takes under a minute and customizes everything you see on Nudge.
               </p>
             </div>
 

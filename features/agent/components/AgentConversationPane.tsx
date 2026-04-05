@@ -117,7 +117,7 @@ export function AgentConversationPane({
     ? "Loading directory filters..."
     : catalogError
       ? "Retry loading filters to start chatting..."
-      : "Ask Dopamyn anything...";
+      : "Ask Nudge anything...";
   const lastUserMessage = [...messages].reverse().find((message) => message.role === "user");
   const lastUserMessageText =
     lastUserMessage?.parts

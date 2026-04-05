@@ -1850,7 +1850,7 @@ export function DopamynSettings({
         >
           <DialogPrimitive.Title className="sr-only">Account Settings</DialogPrimitive.Title>
           <DialogPrimitive.Description className="sr-only">
-            Manage your Dopamyn profile, sessions, and subscription settings.
+            Manage your Nudge profile, sessions, and subscription settings.
           </DialogPrimitive.Description>
           {loadingState ? (
             <>
