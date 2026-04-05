@@ -22,6 +22,7 @@ const mocks = vi.hoisted(() => ({
   getIcpJobStatus: vi.fn(),
   getIcpDirectoryFilters: vi.fn(),
   submitOnboardingData: vi.fn(),
+  launchOnboardingDmCampaign: vi.fn(),
 }));
 
 vi.mock("next/navigation", () => ({
@@ -53,6 +54,18 @@ vi.mock("@/features/onboarding/api", () => ({
   getIcpJobStatus: mocks.getIcpJobStatus,
   getIcpDirectoryFilters: mocks.getIcpDirectoryFilters,
   submitOnboardingData: mocks.submitOnboardingData,
+}));
+
+vi.mock("@/features/onboarding/hooks/useOnboardingDmCampaignLauncher", () => ({
+  useOnboardingDmCampaignLauncher: () => ({
+    closeTransactionModal: vi.fn(),
+    isSubmitting: false,
+    isTransactionModalOpen: false,
+    launchCampaign: mocks.launchOnboardingDmCampaign,
+    retryLaunch: vi.fn(),
+    transactionError: null,
+    transactionSteps: [],
+  }),
 }));
 
 describe("Onboarding page", () => {
@@ -143,6 +156,7 @@ describe("Onboarding page", () => {
     mocks.submitOnboardingData.mockReset().mockResolvedValue({
       success: true,
     });
+    mocks.launchOnboardingDmCampaign.mockReset().mockResolvedValue(undefined);
   });
 
   it("[onboarding-page-project-details-required] requires a twitter handle and website before continuing, then shows inline ICP coverage after analysis without another continue CTA", async () => {
@@ -342,7 +356,7 @@ describe("Onboarding page", () => {
     expect(screen.getByRole("button", { name: "Connect wallet" })).toBeInTheDocument();
   }, 15000);
 
-  it("[onboarding-page-icp-outreach-planner-launch-cta] switches the final planner action to launch-campaign when the user already has a wallet", async () => {
+  it("[onboarding-page-icp-outreach-planner-launch-cta] switches the final planner action to launch-campaign and starts the direct onboarding DM launch flow when the user already has a wallet", async () => {
     const user = userEvent.setup();
     mocks.currentUser = {
       evm_wallet: "0xabc123",
@@ -375,8 +389,13 @@ describe("Onboarding page", () => {
 
     await user.click(launchButton);
 
-    expect(mocks.push).toHaveBeenCalledWith(
-      "/studio/outreach/create?source=onboarding&handle=dopamynhq"
-    );
+    expect(mocks.launchOnboardingDmCampaign).toHaveBeenCalledWith({
+      handle: "dopamynhq",
+      budgetAmount: 50,
+      messageTemplate:
+        "Hey {{handle}}, love the work you're doing. We're opening a focused campaign and thought you could be a strong fit. Open to a quick look?",
+      recipientCount: 500,
+    });
+    expect(mocks.push).not.toHaveBeenCalled();
   }, 15000);
 });

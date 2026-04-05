@@ -8,7 +8,9 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { getServiceFeeLabel } from "@/lib/constants";
+import { TransactionModal } from "@/features/campaign/components/transaction-modal";
 import { useUser } from "@/lib/auth/context/user-context";
+import { useOnboardingDmCampaignLauncher } from "@/features/onboarding/hooks/useOnboardingDmCampaignLauncher";
 import DopamynIcon from "@/public/icons/DopamynIcon";
 import {
   calculateOutreachBudgetSummary,
@@ -88,6 +90,7 @@ export function ProjectDiscoveryOutreachFlow({
 }: ProjectDiscoveryOutreachFlowProps) {
   const router = useRouter();
   const { user } = useUser();
+  const dmCampaignLauncher = useOnboardingDmCampaignLauncher();
   const [isPlannerOpen, setIsPlannerOpen] = useState(false);
   const [selectedBudget, setSelectedBudget] = useState<number | null>(null);
   const [customBudget, setCustomBudget] = useState("");
@@ -173,9 +176,16 @@ export function ProjectDiscoveryOutreachFlow({
   };
 
   const handleLaunchCampaign = () => {
-    router.push(
-      `/studio/outreach/create?source=onboarding&handle=${encodeURIComponent(handle)}`
-    );
+    if (!budgetSummary || !selectedTemplateBody) {
+      return;
+    }
+
+    void dmCampaignLauncher.launchCampaign({
+      handle,
+      budgetAmount: budgetSummary.subtotal,
+      messageTemplate: selectedTemplateBody,
+      recipientCount: reachableProfiles,
+    });
   };
 
   return (
@@ -447,6 +457,7 @@ export function ProjectDiscoveryOutreachFlow({
                   <Button
                     type="button"
                     onClick={handleLaunchCampaign}
+                    disabled={dmCampaignLauncher.isSubmitting}
                     className="rounded-2xl px-5"
                   >
                     Launch campaign
@@ -465,6 +476,14 @@ export function ProjectDiscoveryOutreachFlow({
           </AssistantBubble>
         </>
       ) : null}
+
+      <TransactionModal
+        isOpen={dmCampaignLauncher.isTransactionModalOpen}
+        onClose={dmCampaignLauncher.closeTransactionModal}
+        steps={dmCampaignLauncher.transactionSteps}
+        error={dmCampaignLauncher.transactionError}
+        onRetry={dmCampaignLauncher.retryLaunch}
+      />
     </div>
   );
 }

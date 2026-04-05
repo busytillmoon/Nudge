@@ -158,7 +158,63 @@ function buildDmServiceAddonCreatePayload({
   };
 }
 
+function buildStandaloneDmActionCreatePayload({
+  creatorXHandle,
+  title,
+  startDate,
+  endDate,
+  rewardPool,
+  selectedChain,
+  tokenAddress,
+  defaultMessage,
+  totalUsersToReward,
+}: {
+  creatorXHandle: string;
+  title: string;
+  startDate: string;
+  endDate: string;
+  rewardPool: number;
+  selectedChain: "base" | "solana";
+  tokenAddress: string;
+  defaultMessage?: string;
+  totalUsersToReward: number;
+}) {
+  return {
+    parent_id: null,
+    creator_x_handle: normalizeXHandle(creatorXHandle),
+    title: title.trim(),
+    reward_pool: rewardPool,
+    total_users_to_reward: Math.max(1, Math.floor(totalUsersToReward)),
+    start_date: startDate,
+    end_date: endDate,
+    reward_system: "first_come",
+    status: "draft",
+    blockchain: selectedChain,
+    token_address: tokenAddress,
+    eligibility_type: "filters",
+    min_followers: 0,
+    min_smart_followers: 0,
+    is_smart_account: false,
+    is_verified_account: false,
+    target_locations: [],
+    service_fee: calculateServiceFee(rewardPool),
+    fee_percentage: SERVICE_FEE_PERCENT,
+    action_config: {
+      action_kind: "x_dm",
+      reward_timing: "pending_claim",
+      assignment_mode: "exclusive_target",
+      config_json: {
+        instructions: "Mention this is community-driven outreach.",
+        default_message:
+          defaultMessage?.trim() ||
+          "Hey! We are reaching out from the campaign community.",
+      },
+    },
+  };
+}
+
 export {
   buildDmServiceAddonCreatePayload,
+  buildStandaloneDmActionCreatePayload,
   resolveDmServiceTargetHandles,
 };

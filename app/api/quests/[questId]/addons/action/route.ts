@@ -35,7 +35,12 @@ function normalizeXdmAddonPayload(body: any) {
   return {
     ...body,
     // Backward-compatible field for older backend validators.
-    task_xdm_target_handle: primaryTarget || body.task_xdm_target_handle,
+    ...(primaryTarget || body.task_xdm_target_handle
+      ? {
+          task_xdm_target_handle:
+            primaryTarget || body.task_xdm_target_handle,
+        }
+      : {}),
     // Backward-compatible task payload for older backend add-on handlers.
     tasks:
       Array.isArray(body.tasks) && body.tasks.length > 0
@@ -43,7 +48,9 @@ function normalizeXdmAddonPayload(body: any) {
         : [
             {
               task_type: "x_dm",
-              task_xdm_target_handle: primaryTarget,
+              ...(primaryTarget
+                ? { task_xdm_target_handle: primaryTarget }
+                : {}),
               task_xdm_guidelines: guidelines,
               task_xdm_verification_mode: "platform_only",
               task_description: guidelines,
@@ -59,7 +66,11 @@ export async function POST(
   try {
     const { questId } = await params;
     const rawBody = await request.json();
-    const body = normalizeXdmAddonPayload(rawBody);
+    const isNullParentQuestId = questId.trim().toLowerCase() === "null";
+    const body = normalizeXdmAddonPayload({
+      ...rawBody,
+      ...(isNullParentQuestId ? { parent_id: null } : {}),
+    });
     const authHeader =
       request.headers.get("authorization") ??
       request.headers.get("Authorization");
@@ -79,7 +90,9 @@ export async function POST(
     headers.Authorization = authHeader;
 
     const response = await fetch(
-      `${EXTERNAL_API_BASE}/quests/${questId}/addons/action`,
+      isNullParentQuestId
+        ? `${EXTERNAL_API_BASE}/quests/addons/action`
+        : `${EXTERNAL_API_BASE}/quests/${questId}/addons/action`,
       {
         method: "POST",
         headers,

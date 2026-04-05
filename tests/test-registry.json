@@ -2128,7 +2128,23 @@
       "file": "tests/app/onboarding.page.dom.test.tsx",
       "layer": "page-smoke",
       "area": "onboarding",
-      "description": "When the signed-in user already has a wallet, the onboarding outreach planner switches the final action from Connect wallet to Launch campaign and routes the launch handoff to the outreach create page."
+      "description": "When the signed-in user already has a wallet, the onboarding outreach planner switches the final action from Connect wallet to Launch campaign and starts the direct onboarding DM launch flow with the selected budget and template."
+    },
+    {
+      "id": "quest-addons-action-route-null-parent-proxies-standalone-xdm",
+      "addedOn": "2026-04-05",
+      "file": "tests/app/api/quest-addons-action.route.test.ts",
+      "layer": "route-contract",
+      "area": "campaign",
+      "description": "The existing dynamic add-ons action route accepts a null parent quest id, proxies the X DM create request as a parent-less add-on, and synthesizes the fallback DM task payload for the backend."
+    },
+    {
+      "id": "campaign-dm-service-standalone-onboarding-payload",
+      "addedOn": "2026-04-05",
+      "file": "tests/features/campaign/dm-service.test.ts",
+      "layer": "feature-unit",
+      "area": "campaign",
+      "description": "The standalone onboarding DM payload builder omits eligible KOL targeting fields while preserving the DM action config, reward pool, and requested recipient count."
     },
     {
       "id": "project-handle-defaults-to-icp-coverage-tab",
