@@ -2088,7 +2088,7 @@
       "file": "tests/app/onboarding.page.dom.test.tsx",
       "layer": "page-smoke",
       "area": "onboarding",
-      "description": "The onboarding page blocks continue until both project fields are provided, then keeps the user in the inline Dopamyn chat after the live ICP coverage is ready without showing a second Continue CTA."
+      "description": "The onboarding page blocks continue until both project fields are provided, then keeps the user in the inline Dopamyn chat until the live ICP coverage is ready."
     },
     {
       "id": "onboarding-page-project-icp-cache-hit-redirect",

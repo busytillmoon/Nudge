@@ -2,12 +2,11 @@
 
 import { useEffect, useRef, useState } from "react";
 import {
-  Building2,
   MessageCircle,
   Repeat2,
 } from "@/components/icons";
+import { XLogo } from "@/components/icons/x-logo";
 import { Badge } from "@/components/ui/badge";
-import { PageHeader } from "@/components/ui/page-header";
 import { ActionCampaignPage } from "@/features/action-campaigns/components/ActionCampaignPage";
 import {
   ICP_COVERAGE_SNAPSHOT,
@@ -76,67 +75,106 @@ async function resolveProjectHeaderProfile(handle: string) {
 }
 
 
-// ── Campaign Hero ─────────────────────────────────────────────────────────────
-function CampaignHero({ heroRef }: { heroRef: React.RefObject<HTMLDivElement | null> }) {
+// ── App-Store-style header + stats ────────────────────────────────────────────
+function CampaignHero({
+  heroRef,
+  avatarSrc,
+  headerTitle,
+  handle,
+}: {
+  heroRef: React.RefObject<HTMLDivElement | null>;
+  avatarSrc: string | null;
+  headerTitle: string;
+  handle: string;
+}) {
   const snap = ICP_COVERAGE_SNAPSHOT;
   const contacted = snap.contactedAccounts;
   const replied = snap.repliedAccounts;
   const total = snap.totalAddressableUsers;
-  const moneyEarned = replied * REWARD_DM;
-  const moneyLeft = Math.max(CAMPAIGN_POOL - moneyEarned, 0);
+  const moneyLeft = Math.max(CAMPAIGN_POOL - replied * REWARD_DM, 0);
   const progressPct = Math.min(Math.round((contacted / total) * 100), 100);
 
-  return (
-    <div ref={heroRef} className="space-y-5 pb-8" data-testid="campaign-hero">
+  const secondaryStats = [
+    { label: "Budget Left", value: formatUsd(moneyLeft), sub: `of ${formatUsd(CAMPAIGN_POOL)} pool` },
+    { label: "Total ICP", value: formatFull(total), sub: "addressable accounts" },
+    { label: "DMs Sent", value: formatFull(contacted), sub: `${Math.round((contacted / total) * 100)}% of ICP` },
+    { label: "Replied", value: formatFull(replied), sub: `${Math.round((replied / contacted) * 100)}% reply rate` },
+    { label: "Progress", value: `${progressPct}%`, sub: `${contacted.toLocaleString()} contacted` },
+  ];
 
-      {/* Top line */}
-      <div className="flex flex-wrap items-center gap-3">
-        <Badge variant="red" className="px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em]">
-          ETHCC Edition
-        </Badge>
-        <span className="text-xs text-tertiary-text">{snap.segmentLabel}</span>
+  return (
+    <div ref={heroRef} data-testid="campaign-hero">
+      {/* ── App header ── */}
+      <div className="flex items-start gap-6 pb-6">
+        {/* Icon */}
+        {avatarSrc ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={avatarSrc}
+            alt={headerTitle}
+            width={108}
+            height={108}
+            className="h-[108px] w-[108px] shrink-0 rounded-[24px] border border-subtle-border bg-secondary-bg object-cover shadow-sm"
+          />
+        ) : (
+          <div className="h-[108px] w-[108px] shrink-0 rounded-[24px] border border-subtle-border bg-secondary-bg" aria-hidden />
+        )}
+
+        {/* Name + subtitle + action */}
+        <div className="min-w-0 flex-1 pt-1">
+          <div className="flex items-center gap-2.5">
+            <h1 className="font-seasonMix text-[28px] font-medium leading-tight tracking-[-0.02em] text-primary-text">
+              {headerTitle}
+            </h1>
+            <Badge variant="outline" className="shrink-0 border-subtle-border bg-transparent px-2.5 py-1 text-[13px] font-medium normal-case tracking-normal text-secondary-text">
+              {snap.segmentLabel ?? "ETHCC Edition"}
+            </Badge>
+          </div>
+          <p className="mt-1 text-[15px] text-secondary-text">
+            Campaign status, outreach targets, and actions you can take to earn.
+          </p>
+
+          <div className="mt-4 flex items-center gap-3">
+            <button
+              type="button"
+              className="inline-flex h-8 items-center rounded-full bg-red px-5 text-[13px] font-semibold text-white transition-opacity hover:opacity-90"
+            >
+              Earn {formatUsd(REWARD_DM)} per DM
+            </button>
+            <p className="text-[12px] text-tertiary-text">Join campaign to start earning</p>
+          </div>
+        </div>
+
+        {/* ── Action area — X link + future buttons ── */}
+        <div className="flex shrink-0 items-start gap-2 pt-1">
+          <a
+            href={`https://x.com/${handle}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="View on X"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-subtle-border bg-subtle-bg text-secondary-text transition-all duration-150 hover:border-primary-border hover:bg-secondary-bg hover:text-primary-text"
+          >
+            <XLogo width={17} height={17} />
+          </a>
+        </div>
       </div>
 
-      {/* Stat row */}
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-        {[
-          { label: "Total ICP", value: formatFull(total), sub: "addressable accounts" },
-          { label: "DMs Sent", value: formatFull(contacted), sub: `${Math.round((contacted / total) * 100)}% of ICP` },
-          { label: "Replied", value: formatFull(replied), sub: `${Math.round((replied / contacted) * 100)}% reply rate` },
-          { label: "Budget Left", value: formatUsd(moneyLeft), sub: `of ${formatUsd(CAMPAIGN_POOL)} pool` },
-        ].map(({ label, value, sub }) => (
-          <div key={label} className="table-surface flex flex-col gap-1 rounded-2xl p-4">
-            <span className="text-[11px] font-medium uppercase tracking-wide text-tertiary-text">{label}</span>
-            <span className="text-2xl font-semibold tabular-nums text-primary-text">{value}</span>
-            <span className="text-xs text-secondary-text">{sub}</span>
+      {/* ── Divider ── */}
+      <div className="border-t border-subtle-border" />
+
+      {/* ── Secondary stats strip ── */}
+      <div className="flex divide-x divide-subtle-border overflow-x-auto py-6">
+        {secondaryStats.map(({ label, value, sub }) => (
+          <div key={label} className="flex min-w-0 flex-1 flex-col items-center gap-0.5 px-4 first:pl-0 last:pr-0">
+            <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-tertiary-text">{label}</span>
+            <span className="font-seasonMix tabular-nums text-[26px] font-medium leading-tight text-primary-text">{value}</span>
+            <span className="text-center text-[11px] text-secondary-text">{sub}</span>
           </div>
         ))}
       </div>
 
-      {/* Progress bar */}
-      <div className="table-surface rounded-2xl p-4">
-        <div className="mb-2 flex items-center justify-between text-xs text-secondary-text">
-          <span>Outreach progress</span>
-          <span className="tabular-nums font-medium text-primary-text">{contacted.toLocaleString()} / {total.toLocaleString()}</span>
-        </div>
-        <div className="h-2 w-full overflow-hidden rounded-full bg-secondary-bg">
-          <div className="h-full rounded-full bg-red transition-all duration-500" style={{ width: `${progressPct}%` }} />
-        </div>
-        <div className="mt-3 flex gap-4 text-xs text-secondary-text">
-          <span className="flex items-center gap-1.5">
-            <span className="inline-block h-2 w-2 rounded-full bg-red" />
-            Contacted <strong className="text-primary-text">{contacted}</strong>
-          </span>
-          <span className="flex items-center gap-1.5">
-            <span className="inline-block h-2 w-2 rounded-full bg-yellow-400" />
-            Replied <strong className="text-primary-text">{replied}</strong>
-          </span>
-          <span className="flex items-center gap-1.5">
-            <span className="inline-block h-2 w-2 rounded-full bg-green-500" />
-            Engaged <strong className="text-primary-text">{snap.engagedAccounts}</strong>
-          </span>
-        </div>
-      </div>
+      {/* ── Divider ── */}
+      <div className="border-t border-subtle-border" />
     </div>
   );
 }
@@ -250,33 +288,13 @@ export function ProjectHandlePageClient({ handle }: { handle: string }) {
   return (
     <>
       <div className="page-stack pb-24 sm:pb-8">
-        <PageHeader
-          leading={
-            avatarSrc ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
-                src={avatarSrc}
-                alt={headerTitle}
-                width={56}
-                height={56}
-                className="h-14 w-14 shrink-0 rounded-2xl border border-subtle-border bg-secondary-bg object-cover"
-              />
-            ) : (
-              <div className="h-14 w-14 shrink-0 rounded-2xl border border-subtle-border bg-secondary-bg" aria-hidden />
-            )
-          }
-          title={headerTitle}
-          description="Campaign status, outreach targets, and actions you can take to earn."
-          action={
-            <Badge variant="red" className="gap-1.5 px-4 py-[9px] text-[13px]">
-              <Building2 className="h-3.5 w-3.5" aria-hidden />
-              <span>Campaign</span>
-            </Badge>
-          }
-        />
-
-        <div className="mt-2 space-y-6">
-          <CampaignHero heroRef={heroRef} />
+        <div className="space-y-10">
+          <CampaignHero
+            heroRef={heroRef}
+            avatarSrc={avatarSrc}
+            headerTitle={headerTitle}
+            handle={normalizedHandle}
+          />
           <StickyActionTabs isSticky={tabsSticky} />
         </div>
       </div>
