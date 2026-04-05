@@ -111,15 +111,6 @@ const EMPTY_NAVIGATION_HISTORY: NavigationHistoryState = {
 const BREADCRUMB_TREE: BreadcrumbNode[] = [
   { label: "Home", href: "/home" },
   {
-    label: "Profile reports",
-    children: [
-      { label: "ICP Coverage", href: "/data-room/target-users" },
-      { label: "Target token buyers", href: "/data-room/target-token-buyers" },
-      { label: "Engagement", href: "/data-room/engagement" },
-      { label: "Content", href: "/data-room/content" },
-    ],
-  },
-  {
     label: "Strategies",
     children: [
       { label: "New strategy", href: "/studio/workflows/new" },
@@ -135,7 +126,7 @@ const BREADCRUMB_TREE: BreadcrumbNode[] = [
         href: "/studio/campaigns",
         children: [
           { label: "Create", href: "/studio/campaigns/strategies" },
-          { label: "My Campaigns", href: "/studio/campaigns/my-campaigns" },
+          { label: "My Campaigns", href: "/my-campaigns" },
         ],
       },
       { label: "Brands", href: "/studio/brands" },

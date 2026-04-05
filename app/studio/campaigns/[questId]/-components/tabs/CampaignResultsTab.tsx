@@ -1068,11 +1068,9 @@ export default function CampaignResultsTab({
     [totalKols, resultsData.length, paymentFilter],
   );
 
-  /* TODO: Remove after demo */
   if (1) {
     return (
       <div className="table-region-fill flex min-h-0 flex-1 flex-col">
-        {/* TODO: Remove after demo */}
         {(false as boolean) && <Table2.ActionBar table={table} />}
 
         {/* Filter Dropdowns */}

@@ -294,12 +294,6 @@ export const STUDIO_SECTIONS: NavSection[] = [
         href: "/studio/reply-actions",
         icon: "/icons/dopamyn-sidebar-04.svg",
       },
-      // {
-      //   id: "studio-integrations",
-      //   label: "X Integration",
-      //   href: "/studio/integrations",
-      //   icon: "/icons/dopamyn-sidebar-05.svg",
-      // },
     ],
   },
   {

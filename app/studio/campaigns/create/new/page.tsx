@@ -12,7 +12,7 @@ type Props = {
 
 function createNewCampaign() {
   const campaign: TCampaign = {
-    title: "ragalo",
+    title: "",
     blockchain: "base",
     creator_x_handle: "",
     reward_pool: 10,

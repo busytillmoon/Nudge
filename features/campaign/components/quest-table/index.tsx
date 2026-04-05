@@ -1047,7 +1047,6 @@ export function QuestsTable({
   }
   return (
     <>
-      {/* TODO: Remove after demo */}
       {(false as boolean) && (
         <Table.ActionBar
           table={table}
