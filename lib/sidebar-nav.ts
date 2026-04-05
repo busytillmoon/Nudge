@@ -10,6 +10,6 @@ export const DOPAMYN_DIRECT_LINKS: SidebarDirectLink[] = [
     id: "home",
     label: "Home",
     href: "/home",
-    icon: "/icons/dopamyn-sidebar-01.svg",
+    icon: "/icons/house.fill.svg",
   },
 ];

@@ -27,8 +27,7 @@ const HOSTS_PER_PAGE = 12;
 const NEW_PROJECT_ONBOARDING_URL =
   "/onboarding?mode=new-project&flow=brand&origin=%2Fhome";
 
-const SEGMENT_PILL_CLASS =
-  "inline-flex shrink-0 items-center whitespace-nowrap rounded-full border border-subtle-border bg-subtle-bg px-2.5 py-1 text-[11px] font-medium text-secondary-text";
+const SEGMENT_PILL_CLASS = "segment-pill";
 
 /** Matches Tailwind `gap-2` for width math in the row below. */
 const SEGMENT_PILL_ROW_GAP_PX = 8;
@@ -236,15 +235,14 @@ function stableHash(input: string): number {
 
 function formatUrgencyHoursRemaining(totalHours: number): string {
   if (totalHours < 24) {
-    const h = totalHours;
-    return `${h} ${h === 1 ? "hour" : "hours"} remaining`;
+    return `${totalHours}h`;
   }
   const days = Math.floor(totalHours / 24);
   const rest = totalHours % 24;
   if (rest === 0) {
-    return `${days} ${days === 1 ? "day" : "days"} remaining`;
+    return `${days}d`;
   }
-  return `${days} ${days === 1 ? "day" : "days"} ${rest} ${rest === 1 ? "hour" : "hours"} remaining`;
+  return `${days}d ${rest}h`;
 }
 
 /** Display-only urgency window; stable per host. Shorter when the modeled pool is almost gone. */
@@ -369,7 +367,7 @@ export default function HomePage() {
             </div>
           ) : hosts.length > 0 ? (
             <div className="space-y-6">
-              <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
+              <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
                 {hosts.map((host) => {
                   const handleDisplay = `@${host.project_handle}`;
                   const displayName = host.profile?.name?.trim()
@@ -396,38 +394,58 @@ export default function HomePage() {
                     <Link
                       key={host.project_handle}
                       href={`/project/${encodeURIComponent(host.project_handle)}`}
-                      className="group flex h-full flex-col overflow-hidden rounded-[24px] border border-card-border/70 bg-white px-6 py-6 shadow-[0_14px_36px_rgba(15,23,42,0.08)] transition-all duration-200 hover:-translate-y-0.5 hover:border-primary-border hover:shadow-[0_22px_44px_rgba(15,23,42,0.12)] dark:border-[rgba(146,164,187,0.14)] dark:bg-[rgba(20,22,26,0.92)] dark:hover:shadow-[0_20px_40px_rgba(0,0,0,0.3)]"
+                      className="group relative flex h-full flex-col overflow-hidden rounded-[28px] border border-black/[0.06] bg-gradient-to-br from-white via-white to-[#f4f6fa] px-6 py-6 shadow-[0_2px_8px_rgba(15,23,42,0.04),0_8px_28px_rgba(15,23,42,0.06)] transition-all duration-250 hover:-translate-y-1 hover:border-black/[0.10] hover:shadow-[0_8px_36px_rgba(15,23,42,0.12)] dark:border-white/[0.07] dark:bg-none dark:bg-[rgba(22,22,22,0.96)] dark:[background-image:linear-gradient(135deg,rgba(28,28,28,0.98),rgba(18,18,18,0.96))] dark:hover:shadow-[0_8px_36px_rgba(0,0,0,0.44)]"
                     >
                       <div className="flex h-full min-h-0 flex-col gap-5">
-                        <div className="flex justify-end">
-                          <span className="text-[12px] font-medium leading-snug text-red">
-                            {urgencyLabel}
-                          </span>
-                        </div>
-
-                        <div className="flex items-center gap-3.5">
+                        {/* Header: avatar + name + urgency */}
+                        <div className="flex items-center gap-3">
                           {profileImageUrl ? (
                             <img
                               src={profileImageUrl}
                               alt={`${titleForAlt} profile image`}
-                              className="h-10 w-10 shrink-0 rounded-2xl border border-black/[0.08] object-cover dark:border-white/[0.08]"
+                              className="h-11 w-11 shrink-0 rounded-full border border-black/[0.08] object-cover shadow-sm dark:border-white/[0.08]"
                               loading="lazy"
                             />
                           ) : (
-                            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-black/[0.08] bg-secondary-bg text-[11px] font-semibold leading-none text-primary-text dark:border-white/[0.08] dark:bg-[#171c23]">
+                            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-black/[0.08] bg-secondary-bg text-[12px] font-semibold leading-none text-primary-text dark:border-white/[0.08] dark:bg-[#1a1a1a]">
                               {getProjectInitials(host.project_handle)}
                             </div>
                           )}
 
                           <div className="min-w-0 flex-1">
-                            <h2 className="truncate text-[15px] font-bold leading-tight tracking-normal text-primary-text">
-                              {displayName ?? handleDisplay}
-                            </h2>
+                            <div className="flex items-baseline justify-between gap-2">
+                              <h2 className="truncate text-[15px] font-semibold leading-tight tracking-[-0.01em] text-primary-text">
+                                {displayName ?? handleDisplay}
+                              </h2>
+                              {urgencyLabel ? (
+                                <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-red/[0.08] px-2 py-0.5">
+                                  <span
+                                    className="h-[11px] w-[11px] shrink-0 bg-red"
+                                    style={{
+                                      maskImage: "url(/icons/clock.fill.svg)",
+                                      WebkitMaskImage: "url(/icons/clock.fill.svg)",
+                                      maskSize: "contain",
+                                      WebkitMaskSize: "contain",
+                                      maskRepeat: "no-repeat",
+                                      WebkitMaskRepeat: "no-repeat",
+                                      maskPosition: "center",
+                                      WebkitMaskPosition: "center",
+                                    }}
+                                  />
+                                  <span className="text-[12px] font-[600] leading-none text-red">{urgencyLabel}</span>
+                                </span>
+                              ) : null}
+                            </div>
+                            {displayName ? (
+                              <p className="mt-0.5 truncate text-[12px] leading-none text-tertiary-text">
+                                {handleDisplay}
+                              </p>
+                            ) : null}
                           </div>
                         </div>
 
                         <p
-                          className="min-w-0 truncate text-[13px] italic leading-snug text-secondary-text"
+                          className="line-clamp-1 min-w-0 text-[13px] leading-relaxed text-secondary-text"
                           title={summaryText}
                         >
                           {summaryText}
@@ -435,11 +453,15 @@ export default function HomePage() {
 
                         <HostSegmentPillsRow pills={segmentPills} />
 
-                        <div className="flex flex-col gap-2.5">
-                          <div className="flex flex-wrap items-baseline gap-x-1 gap-y-0.5">
+                        {/* Reward / budget section — no box */}
+                        <div className="space-y-3 border-t border-black/[0.05] pt-4 dark:border-white/[0.06]">
+                          <p className="text-[10px] font-medium uppercase tracking-[0.18em] text-tertiary-text">
+                            Distributed&ensp;/&ensp;Pool
+                          </p>
+                          <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
                             <span
                               className={cn(
-                                "text-[1.5rem] font-bold leading-none tracking-tight",
+                                "font-seasonMix text-[2rem] font-medium leading-none tracking-[-0.02em]",
                                 rewardSnapshot.isLowRemaining
                                   ? "text-red"
                                   : "text-primary-text",
@@ -451,17 +473,17 @@ export default function HomePage() {
                               className={cn(
                                 "text-base font-normal leading-none",
                                 rewardSnapshot.isLowRemaining
-                                  ? "text-red/60"
-                                  : "text-tertiary-text dark:text-secondary-text",
+                                  ? "text-red/40"
+                                  : "text-tertiary-text",
                               )}
                             >
                               /
                             </span>
                             <span
                               className={cn(
-                                "text-base font-medium leading-none tracking-tight",
+                                "font-seasonMix text-[1.1rem] font-normal leading-none tracking-tight",
                                 rewardSnapshot.isLowRemaining
-                                  ? "text-red/60"
+                                  ? "text-red/50"
                                   : "text-tertiary-text dark:text-secondary-text",
                               )}
                             >
@@ -469,32 +491,26 @@ export default function HomePage() {
                             </span>
                           </div>
                           <div
-                            className="h-1 w-full overflow-hidden rounded-full bg-[#f0f0f2] dark:bg-white/[0.08]"
+                            className="h-[3px] w-full overflow-hidden rounded-full bg-black/[0.06] dark:bg-white/[0.08]"
                             role="progressbar"
                             aria-valuemin={0}
                             aria-valuemax={100}
                             aria-valuenow={Math.round(rewardProgressPct)}
                           >
                             <div
-                              className="h-full rounded-full bg-red transition-[width] duration-500 dark:bg-red"
+                              className="h-full rounded-full bg-red transition-[width] duration-500"
                               style={{ width: `${rewardProgressPct}%` }}
                             />
                           </div>
-                          <p className="text-[12px] leading-snug text-secondary-text">
-                            {peopleContacted.toLocaleString()} out of{" "}
-                            {peopleTarget.toLocaleString()} people contacted
-                          </p>
                         </div>
 
-                        <div className="mt-auto flex items-center justify-between gap-3 border-t border-subtle-border pt-4">
-                          <span className="flex items-center gap-2 text-[13px] font-medium text-secondary-text">
-                            <Users className="h-[14px] w-[14px] shrink-0" />
-                            {host.total_participants.toLocaleString()} participants
+                        <div className="mt-auto flex items-center justify-between gap-3 pt-1">
+                          <span className="flex items-center gap-1.5 text-[13px] text-secondary-text">
+                            <Users className="h-[13px] w-[13px] shrink-0 text-secondary-text" />
+                            <span className="font-medium">{host.total_participants.toLocaleString()}</span>
+                            &nbsp;participants
                           </span>
-                          <span className="inline-flex shrink-0 items-center gap-1 text-[13px] font-medium text-red opacity-0 transition-[opacity,transform] duration-200 group-hover:translate-x-0.5 group-hover:opacity-100 group-focus-within:translate-x-0.5 group-focus-within:opacity-100">
-                            Open ICP coverage
-                            <ArrowUpRight className="h-[14px] w-[14px] shrink-0" />
-                          </span>
+                          <ArrowUpRight className="h-4 w-4 shrink-0 text-tertiary-text transition-colors duration-200 group-hover:text-red" />
                         </div>
                       </div>
                     </Link>

@@ -239,24 +239,56 @@ function DemoRowStatus({
 }) {
   if (row.rowStatus === "sent" || sent) {
     return (
-      <span className="inline-flex h-8 items-center gap-1.5 rounded-full border border-subtle-border bg-secondary-card px-3 text-sm font-medium leading-none text-secondary-text">
-        <span className="h-1.5 w-1.5 rounded-full bg-tertiary-text" />
+      <span className="inline-flex h-8 items-center gap-2 rounded-full border border-subtle-border bg-secondary-card px-3 text-[13px] font-medium leading-none text-secondary-text">
+        <span
+          className="h-[13px] w-[13px] shrink-0 bg-tertiary-text"
+          style={{
+            maskImage: "url(/icons/checkmark.svg)",
+            WebkitMaskImage: "url(/icons/checkmark.svg)",
+            maskSize: "contain",
+            WebkitMaskSize: "contain",
+            maskRepeat: "no-repeat",
+            WebkitMaskRepeat: "no-repeat",
+            maskPosition: "center",
+            WebkitMaskPosition: "center",
+          }}
+        />
         Sent
       </span>
     );
   }
   if (row.rowStatus === "sending" || submitting) {
     return (
-      <span className="inline-flex h-8 items-center gap-1.5 rounded-full border border-red/25 bg-red-bg px-3 text-sm font-medium leading-none text-red">
-        <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-red" />
+      <span className="inline-flex h-8 items-center gap-2 rounded-full border border-subtle-border bg-secondary-card px-3 text-[13px] font-medium leading-none text-secondary-text">
+        <svg className="h-3.5 w-3.5 animate-spin text-tertiary-text" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" aria-hidden>
+          <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="3" />
+          <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
+        </svg>
         Sending
       </span>
     );
   }
   return (
-    <Button type="button" size="sm" variant="default" onClick={onOpenCompose} className="h-9 px-3 text-[12px] font-medium">
+    <button
+      type="button"
+      onClick={onOpenCompose}
+      className="inline-flex h-8 items-center gap-2 rounded-full bg-red px-3.5 text-[13px] font-semibold text-white transition-opacity hover:opacity-90"
+    >
+      <span
+        className="h-[15px] w-[15px] shrink-0 bg-white"
+        style={{
+          maskImage: "url(/icons/plus.bubble.fill.svg)",
+          WebkitMaskImage: "url(/icons/plus.bubble.fill.svg)",
+          maskSize: "contain",
+          WebkitMaskSize: "contain",
+          maskRepeat: "no-repeat",
+          WebkitMaskRepeat: "no-repeat",
+          maskPosition: "center",
+          WebkitMaskPosition: "center",
+        }}
+      />
       Send DM
-    </Button>
+    </button>
   );
 }
 
@@ -292,14 +324,13 @@ function DmCampaignGroup({
             <span className="inline-flex h-7 shrink-0 items-center rounded-full border border-table-chip-border bg-table-chip-bg px-2.5 text-sm font-medium leading-4 text-secondary-text shadow-[var(--table-chip-shadow)]">
               {campaign.rows.length} tasks
             </span>
-            <span className="inline-flex h-7 shrink-0 items-center gap-1.5 rounded-full border border-red/20 bg-red-bg px-2.5 text-sm font-medium leading-4 text-red">
+            <span className="inline-flex h-7 shrink-0 items-center gap-1.5 rounded-full bg-red/[0.08] px-2.5 text-sm font-medium leading-4 text-red">
               <span className="relative flex h-2 w-2">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-red opacity-60" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-red" />
               </span>
               Live · {sentCount}/{campaign.rows.length} sent
             </span>
-            <span className="text-xs text-tertiary-text">@{campaign.projectHandle}</span>
           </div>
         </button>
         <button
@@ -321,17 +352,17 @@ function DmCampaignGroup({
                 key={row.id}
                 className="overflow-hidden rounded-xl border border-subtle-border bg-primary-card shadow-[0_2px_8px_rgba(0,0,0,0.07),0_1px_2px_rgba(0,0,0,0.04)] dark:shadow-[0_4px_20px_rgba(0,0,0,0.35),0_1px_0_rgba(255,255,255,0.03)_inset]"
               >
-                <div className="grid grid-cols-[19%_31%_15%_17%_18%] items-center">
+                <div className="grid grid-cols-[19%_31%_15%_17%_18%] items-start">
                   <div className="min-w-0 px-4 py-2.5">
                     <div className="flex min-w-0 items-center gap-2.5">
                       <Avatar className="h-6 w-6 shrink-0">
-                        <AvatarFallback className="bg-secondary-card text-[11px] font-semibold text-primary-text">
+                        <AvatarFallback className="bg-secondary-card text-[13px] font-semibold text-primary-text">
                           {row.initials}
                         </AvatarFallback>
                       </Avatar>
                       <div className="min-w-0">
                         <p className="truncate text-[13px] font-medium leading-none text-primary-text">{row.handle}</p>
-                        <p className="mt-0.5 truncate text-[11px] text-tertiary-text">{row.followers} · {row.matchPct}%</p>
+                        <p className="mt-0.5 truncate text-[13px] text-tertiary-text">{row.followers} · {row.matchPct}%</p>
                       </div>
                     </div>
                   </div>
