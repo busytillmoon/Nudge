@@ -1,6 +1,7 @@
 import { useToast } from "@/hooks/use-toast";
 import { ChainConfig, getChainConfig } from "@/lib/chain-config";
 import { useBaseQuestManager } from "@/hooks/useBaseQuestManager";
+import { useHederaQuestManager } from "@/hooks/useHederaQuestManager";
 import { useEthereumQuestManager } from "@/hooks/useEthereumQuestManager";
 import { usePolygonQuestManager } from "@/hooks/usePolygonQuestManager";
 import { useSolanaContract } from "@/hooks/useSolanaContract";
@@ -43,6 +44,7 @@ export const useMultiChainQuest = (selectedChainId: string): MultiChainQuestHook
   
   // Initialize appropriate hook based on chain type
   const baseQuestManager = useBaseQuestManager();
+  const hederaQuestManager = useHederaQuestManager();
   const ethereumQuestManager = useEthereumQuestManager();
   const polygonQuestManager = usePolygonQuestManager();
   const solanaMainnet = useSolanaContract("mainnet");
@@ -54,6 +56,9 @@ export const useMultiChainQuest = (selectedChainId: string): MultiChainQuestHook
   switch (selectedChainId) {
     case "base-mainnet":
       activeHook = baseQuestManager;
+      break;
+    case "hedera-testnet":
+      activeHook = hederaQuestManager;
       break;
     case "ethereum-mainnet":
       activeHook = ethereumQuestManager;

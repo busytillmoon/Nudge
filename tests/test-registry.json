@@ -2131,6 +2131,14 @@
       "description": "When the signed-in user already has a wallet, the onboarding outreach planner switches the final action from Connect wallet to Launch campaign and starts the direct onboarding DM launch flow with the selected budget and template."
     },
     {
+      "id": "onboarding-dm-launcher-uses-hedera-testnet",
+      "addedOn": "2026-04-05",
+      "file": "tests/features/onboarding/use-onboarding-dm-campaign-launcher.test.tsx",
+      "layer": "feature-unit",
+      "area": "onboarding",
+      "description": "The onboarding DM launcher creates the standalone DM quest with Hedera metadata, funds it through Hedera testnet USDC, and finalizes the quest as a Hedera campaign."
+    },
+    {
       "id": "quest-addons-action-route-null-parent-proxies-standalone-xdm",
       "addedOn": "2026-04-05",
       "file": "tests/app/api/quest-addons-action.route.test.ts",
@@ -2145,6 +2153,22 @@
       "layer": "feature-unit",
       "area": "campaign",
       "description": "The standalone onboarding DM payload builder omits eligible KOL targeting fields while preserving the DM action config, reward pool, and requested recipient count."
+    },
+    {
+      "id": "campaign-create-network-matches-selected-evm-chain",
+      "addedOn": "2026-04-05",
+      "file": "tests/features/campaign/create-network.test.ts",
+      "layer": "feature-unit",
+      "area": "campaign",
+      "description": "The campaign create flow treats Hedera and other EVM chains as selected-network specific instead of hard-coding Base when validating the connected wallet network."
+    },
+    {
+      "id": "campaign-create-network-switch-label-uses-selected-chain",
+      "addedOn": "2026-04-05",
+      "file": "tests/features/campaign/create-network.test.ts",
+      "layer": "feature-unit",
+      "area": "campaign",
+      "description": "The review-step switch-network CTA uses the selected chain name so Hedera campaigns prompt for Hedera instead of Base."
     },
     {
       "id": "project-handle-defaults-to-icp-coverage-tab",
@@ -2225,6 +2249,14 @@
       "layer": "feature-unit",
       "area": "auth",
       "description": "isPrivyAppIdWellFormed matches the Privy SDK requirement of exactly 25 characters."
+    },
+    {
+      "id": "privy-provider-supports-hedera-testnet",
+      "addedOn": "2026-04-05",
+      "file": "tests/components/privy-provider.test.ts",
+      "layer": "component-unit",
+      "area": "auth",
+      "description": "The Privy provider config keeps the existing Base chains and also exposes Hedera testnet so EVM wallet connections can switch to Hedera."
     },
     {
       "id": "hackathon-ethcc-campaign-card-landing-preview",

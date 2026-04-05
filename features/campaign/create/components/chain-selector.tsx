@@ -39,6 +39,8 @@ export const ChainSelector: React.FC<ChainSelectorProps> = ({
   const getChainDescription = (chain: ChainConfig) => {
     if (chain.id === "base-mainnet") {
       return "Mainnet - Recommended";
+    } else if (chain.id === "hedera-testnet") {
+      return "Testnet";
     } else if (chain.id === "ethereum-mainnet") {
       return "Coming soon";
     } else if (chain.id === "polygon-mainnet") {

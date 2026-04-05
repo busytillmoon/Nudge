@@ -218,7 +218,7 @@ export function QuestsClient() {
         const tokensEarned: number | undefined = data?.data?.user_tokens_earned;
         if (txHash) {
           const explorerUrl = getTransactionUrl(
-            quest.chain === "base" ? "base" : "solana",
+            quest.chain || "base",
             txHash,
           );
           toast({

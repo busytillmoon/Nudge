@@ -456,13 +456,13 @@ export const getRequiredWalletForChain = (chain: string): 'evm_wallet' | 'solana
   
   // Handle chain IDs (e.g., "solana-devnet", "solana-mainnet", "base-mainnet")
   if (chainLower.includes('solana')) return 'solana_wallet';
-  if (chainLower.includes('base') || chainLower.includes('ethereum') || chainLower.includes('polygon') || chainLower.includes('celo')) {
+  if (chainLower.includes('base') || chainLower.includes('ethereum') || chainLower.includes('polygon') || chainLower.includes('celo') || chainLower.includes('hedera')) {
     return 'evm_wallet';
   }
   
   // Handle blockchain names (legacy support)
   if (chainLower === 'solana') return 'solana_wallet';
-  if (['base', 'ethereum', 'celo'].includes(chainLower)) return 'evm_wallet';
+  if (['base', 'ethereum', 'celo', 'hedera'].includes(chainLower)) return 'evm_wallet';
   
   return null;
 };

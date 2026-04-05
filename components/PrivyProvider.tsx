@@ -5,7 +5,7 @@ import { toSolanaWalletConnectors } from "@privy-io/react-auth/solana";
 import { createSolanaRpc, createSolanaRpcSubscriptions } from "@solana/kit";
 import { ReactNode } from "react";
 // Replace this with any of the networks listed at https://viem.sh/docs/chains/introduction#chains
-import { base, baseSepolia } from 'viem/chains';
+import { base, baseSepolia, hederaTestnet } from 'viem/chains';
 import { APP_URL } from "@/lib/constants";
 interface PrivyProviderProps {
   children: ReactNode;
@@ -17,7 +17,7 @@ export default function PrivyProvider({ children }: PrivyProviderProps) {
       appId={process.env.NEXT_PUBLIC_PRIVY_APP_ID || ""}
       config={{
         // Supported EVM chains (Base Sepolia + Base mainnet)
-        supportedChains: [baseSepolia, base],
+        supportedChains: [baseSepolia, base, hederaTestnet],
         defaultChain: base,
         // Only enable wallet connections, disable social auth
         loginMethods: ["wallet"],
@@ -75,5 +75,5 @@ export default function PrivyProvider({ children }: PrivyProviderProps) {
     >
       {children}
     </PrivyAuthProvider>
-  );
+  )
 }

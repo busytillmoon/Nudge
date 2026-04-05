@@ -11,6 +11,7 @@ import { getChainConfig } from "@/lib/chain-config";
 import { calculateTotalWithFee } from "@/lib/constants";
 import { buildStandaloneDmActionCreatePayload } from "@/features/campaign/addons/dm-service";
 import { Step } from "@/features/campaign/components/transaction-modal";
+import { readHackathonIcpSession } from "@/features/onboarding/icp-session";
 
 type LaunchOnboardingDmCampaignInput = {
   handle: string;
@@ -33,12 +34,16 @@ type FlowStepTitles = {
   finalize: string;
 };
 
-const SELECTED_CHAIN_ID = "base-mainnet";
+const SELECTED_CHAIN_ID = "hedera-testnet";
+const SELECTED_CHAIN = "hedera";
+const SELECTED_CHAIN_LABEL = "Hedera Testnet";
 const FINAL_SUCCESS_STEP_TITLE = "DM campaign publishing complete";
-const DM_ADDON_CREATE_OPERATION_SCOPE = "quest_dm_addon_create";
+
+// WHBAR on Hedera uses 8 decimals (same as native HBAR), not 6 like USDC.
+const WHBAR_DECIMALS = 8;
 
 function getRewardAmount(amount: number) {
-  return ethers.parseUnits(calculateTotalWithFee(amount).toFixed(6), 6);
+  return ethers.parseUnits(calculateTotalWithFee(amount).toFixed(WHBAR_DECIMALS), WHBAR_DECIMALS);
 }
 
 function getFlowStepTitles(): FlowStepTitles {
@@ -228,14 +233,13 @@ export function useOnboardingDmCampaignLauncher() {
         const headers: Record<string, string> = {
           "Content-Type": "application/json",
           "x-idempotency-key": idempotencyKey,
-          "x-operation-scope": DM_ADDON_CREATE_OPERATION_SCOPE,
         };
 
         if (token) {
           headers.Authorization = `Bearer ${token}`;
         }
 
-        const response = await fetch("/api/quests/null/addons/action", {
+        const response = await fetch("/api/quests/create", {
           method: "POST",
           headers,
           body: JSON.stringify(createPayload),
@@ -291,7 +295,7 @@ export function useOnboardingDmCampaignLauncher() {
       setTransactionStepStatus(
         flowSteps.launch,
         "processing",
-        "Creating DM campaign on Base..."
+        `Creating DM campaign on ${SELECTED_CHAIN_LABEL}...`
       );
 
       let txHash = "";
@@ -337,7 +341,7 @@ export function useOnboardingDmCampaignLauncher() {
           status: "active",
           txn_hash: txHash,
           contract_status: 1,
-          blockchain: "base",
+          blockchain: SELECTED_CHAIN,
         }),
       });
 
@@ -363,7 +367,7 @@ export function useOnboardingDmCampaignLauncher() {
       setTransactionError(null);
       toast({
         title: "DM campaign launched",
-        description: "Your onboarding DM campaign is live on Base.",
+        description: `Your onboarding DM campaign is live on ${SELECTED_CHAIN_LABEL}.`,
       });
     },
     [
@@ -402,16 +406,22 @@ export function useOnboardingDmCampaignLauncher() {
 
       const startDate = new Date();
       const endDate = new Date(startDate.getTime() + 3 * 24 * 60 * 60 * 1000);
+      const icpSession = readHackathonIcpSession(handle);
+      const icpBioSearchQuery =
+        icpSession?.directoryFilters?.status === "ready"
+          ? (icpSession.directoryFilters.bioSearchQuery ?? null)
+          : null;
       const createPayload = buildStandaloneDmActionCreatePayload({
         creatorXHandle: handle,
         title: `DM outreach for @${handle.replace(/^@+/, "")}`,
         startDate: startDate.toISOString(),
         endDate: endDate.toISOString(),
         rewardPool: budgetAmount,
-        selectedChain: "base",
         tokenAddress: chainConfig.tokens.usdc,
+        selectedChain: SELECTED_CHAIN,
         defaultMessage: messageTemplate,
         totalUsersToReward: recipientCount,
+        icpBioSearchQuery,
       });
       const pendingLaunch = {
         createPayload,

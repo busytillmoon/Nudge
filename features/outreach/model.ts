@@ -1,6 +1,6 @@
 import { calculateServiceFee, calculateTotalWithFee } from "@/lib/constants";
 
-export const OUTREACH_PRICE_PER_DM = 0.1;
+export const OUTREACH_PRICE_PER_DM = 0.2;
 
 export const OUTREACH_BUDGET_PRESETS = [50, 200, 1000, 2000] as const;
 

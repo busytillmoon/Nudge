@@ -83,7 +83,7 @@ function buildDmServiceAddonCreatePayload({
 }: {
   campaign: DmServiceAddonSource;
   rewardPool: number;
-  selectedChain: "base" | "solana";
+  selectedChain: "base" | "solana" | "hedera";
   tokenAddress: string;
   defaultMessage?: string;
   submitValues?: {
@@ -168,48 +168,58 @@ function buildStandaloneDmActionCreatePayload({
   tokenAddress,
   defaultMessage,
   totalUsersToReward,
+  icpBioSearchQuery,
 }: {
   creatorXHandle: string;
   title: string;
   startDate: string;
   endDate: string;
   rewardPool: number;
-  selectedChain: "base" | "solana";
+  selectedChain: "base" | "solana" | "hedera";
   tokenAddress: string;
   defaultMessage?: string;
   totalUsersToReward: number;
+  icpBioSearchQuery?: string | null;
 }) {
+  const clampedCount = Math.max(1, Math.floor(totalUsersToReward));
+  const rewardPerAction = rewardPool / clampedCount;
+  const bioSearchQuery = icpBioSearchQuery?.trim() || null;
+
   return {
-    parent_id: null,
     creator_x_handle: normalizeXHandle(creatorXHandle),
     title: title.trim(),
     reward_pool: rewardPool,
-    total_users_to_reward: Math.max(1, Math.floor(totalUsersToReward)),
+    total_users_to_reward: clampedCount,
     start_date: startDate,
     end_date: endDate,
     reward_system: "first_come",
     status: "draft",
     blockchain: selectedChain,
     token_address: tokenAddress,
-    eligibility_type: "filters",
-    min_followers: 0,
-    min_smart_followers: 0,
-    is_smart_account: false,
-    is_verified_account: false,
-    target_locations: [],
     service_fee: calculateServiceFee(rewardPool),
     fee_percentage: SERVICE_FEE_PERCENT,
     action_config: {
       action_kind: "x_dm",
+      reward_per_action: rewardPerAction,
+      dope_points_per_action: 200,
       reward_timing: "pending_claim",
       assignment_mode: "exclusive_target",
+      required_actions_per_target: 1,
       config_json: {
-        instructions: "Mention this is community-driven outreach.",
-        default_message:
+        instructions:
           defaultMessage?.trim() ||
           "Hey! We are reaching out from the campaign community.",
       },
     },
+    ...(bioSearchQuery
+      ? {
+          action_targets_filter: {
+            filter: { bio_search_key: bioSearchQuery },
+            sort_by: "quality_score_desc",
+            max_targets: clampedCount,
+          },
+        }
+      : {}),
   };
 }
 

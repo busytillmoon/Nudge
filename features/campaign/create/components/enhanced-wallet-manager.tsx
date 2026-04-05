@@ -26,7 +26,7 @@ type WalletInfo = {
 };
 
 interface EnhancedWalletManagerProps {
-  selectedBlockchain: "base" | "solana";
+  selectedBlockchain: string;
   onWalletChange?: (wallet: WalletInfo | null) => void;
   onBalancesChange?: (
     balances: {
@@ -90,10 +90,15 @@ const EnhancedWalletManager = ({
 
   // Resolve active chain config based on selected chain and environment flags
   const chainConfig = useMemo(() => {
+    console.log("selectedBlockchain",selectedBlockchain)
     if (selectedBlockchain === "solana") {
       const useMainnet = isChainEnabled("solana-mainnet");
       const targetId = useMainnet ? "solana-mainnet" : "solana-devnet";
       return getChainConfig(targetId);
+    }
+    else if (selectedBlockchain === 'hedera-testnet') {
+      const targetId = 'hedera-testnet'
+      return getChainConfig(selectedBlockchain)
     }
     // default to Base mainnet for EVM path currently supported here
     return getChainConfig("base-mainnet");

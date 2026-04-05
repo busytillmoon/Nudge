@@ -477,14 +477,14 @@ function Step2({ selectedChainId, setSelectedChainId }: Props) {
                         disabled={isUpdateAction}
                         selectedChainId={selectedChainId}
                         onChainChange={(chainId) => {
-                          // todo
+                          console.log('onChainChange',chainId)
                           setSelectedChainId(chainId);
                           // Update form blockchain value based on selected chain
                           if (chainId.includes("base")) {
                             form.setValue("blockchain", "base");
                           } else if (chainId.includes("solana")) {
                             form.setValue("blockchain", "solana");
-                          }
+                          } else { form.setValue("blockchain",  chainId )}
                         }}
                       />
 
@@ -938,6 +938,7 @@ function Step2({ selectedChainId, setSelectedChainId }: Props) {
                       <ChainSelector
                         selectedChainId={selectedChainId}
                         onChainChange={(chainId) => {
+                          console.log('onchainchange',chainId)
                           setSelectedChainId(chainId);
                           if (chainId.includes("base")) {
                             form.setValue("blockchain", "base");

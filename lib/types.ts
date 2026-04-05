@@ -23,7 +23,7 @@ export interface Campaign {
   payment_token_address: string;
   payment_token_decimals?: number;
   amount: number;
-  chain: "Base" | "Solana";
+  chain: "Base" | "Solana" | "Hedera";
   offer_end_date: string;
   counter?: number;
   project_wallet: string;
@@ -87,7 +87,7 @@ export type QuestEarningEntry = {
   rewards_earned?: number | null;
   xp_earned?: number; // Optional since new API doesn't provide this
   completed_at: string;
-  chain: "base" | "solana";
+  chain: "base" | "solana" | "hedera";
   tx_hash?: string; // Legacy field
   transaction?: string; // New API field
   profile_image_url?: string;
@@ -109,7 +109,7 @@ export type TransactionEntry = {
    */
   amount: number;
   token_symbol: string;
-  chain: "base" | "solana" | "ethereum";
+  chain: "base" | "solana" | "ethereum" | "hedera";
   status: "completed" | "pending" | "failed";
   created_at: string;
   tx_hash?: string;
@@ -317,7 +317,7 @@ export interface Quest {
   criteria?: QuestCriteria[];
   celebrated?: boolean; // Changed from is_celebrated
   is_raffle?: boolean;
-  chain: "base" | "solana";
+  chain: "base" | "solana" | "hedera";
   is_user_eligible?: boolean; // From list API
   user_reward?: number; // From list API
   eligibility_reason?: string; // From list API - reason for eligibility/ineligibility (legacy)
@@ -356,7 +356,7 @@ export interface QuestDetails {
     eligibility_message?: string;
     user_reward?: number;
   };
-  chain?: "base" | "solana";
+  chain?: "base" | "solana" | "hedera";
   token_address?: string;
   addons?: string[] | { dm_service?: boolean };
   has_dm_service_addon?: boolean;
@@ -371,7 +371,7 @@ export interface QuestAddonDetails {
   status?: string;
   start_date?: string | null;
   end_date?: string | null;
-  chain?: "base" | "solana" | string;
+  chain?: "base" | "solana" | "hedera" | string;
   reward_pool?: number | null;
   total_users_to_reward?: number | null;
   action_kind?: string | null;

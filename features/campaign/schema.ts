@@ -148,7 +148,7 @@ const campaignSchema = z.object({
     .min(1, "Title is required")
     .max(100, "Title must be less than 100 characters"),
 
-  blockchain: z.enum(["base", "solana"]).default("base"),
+  blockchain: z.enum(["base", "solana","hedera-testnet"]).default("base"),
 
   creator_x_handle: z
     .string()
